@@ -1,0 +1,8 @@
+# schema 2
+# family n4_k3_RLLR  ncol 4  k 3  rule RLLR  period 52  cap 200000  grid 16384
+# enumeration bounds lo 0 hi 262144 (exhaustive, nothing sampled)
+# configurations counted 262144 of 262144 (complete)
+# statistic completion: steps at which the certificate completed
+# a configuration for which the statistic is not computable is counted under na
+completion,count
+na,262144
