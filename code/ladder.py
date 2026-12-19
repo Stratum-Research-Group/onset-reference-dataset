@@ -44,10 +44,10 @@ PLAN = [
          total=43046721, chunk=6000000, note="three colours k=4, exhaustive, rule LLR"),
     # ---- four colours, k = 3, cap 5,000, grid 16384 (recovered 19 Dec 2026: cap
     #      5,000 reproduces the published RRRL row exactly, 260,142 certified) ----
-    dict(name="n4_k3_RRRL", ncol=4, k=3, rule="RRRL", period=52, cap=5000, grid=16384,
-         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRRL"),
-    dict(name="n4_k3_LLLR", ncol=4, k=3, rule="LLLR", period=52, cap=5000, grid=16384,
-         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLLR"),
+    dict(name="n4_k3_RRRL", ncol=4, k=3, rule="RRRL", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRRL, cap 200,000"),
+    dict(name="n4_k3_LLLR", ncol=4, k=3, rule="LLLR", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLLR, cap 200,000"),
     dict(name="n4_k3_RLRL", ncol=4, k=3, rule="RLRL", period=104, cap=5000, grid=16384,
          total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RLRL"),
     dict(name="n4_k3_LRLR", ncol=4, k=3, rule="LRLR", period=104, cap=5000, grid=16384,
@@ -56,6 +56,33 @@ PLAN = [
          total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRLR"),
     dict(name="n4_k3_LLRL", ncol=4, k=3, rule="LLRL", period=384, cap=5000, grid=16384,
          total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLRL"),
+    # ---- four colours, k = 3, the ten rules the earlier census skipped. Cap
+    #      200,000, grid 16384. Period 52 is carried over from the RRRL screen
+    #      and is never exercised here: no configuration of any of these ten
+    #      families certifies at cap 200,000, so no period decided anything.
+    #      Two of them, LLLL and RRRR, are non-travelling for every one of
+    #      their 262,144 configurations; the other eight are still travelling
+    #      when the cap hits.
+    dict(name="n4_k3_LLLL", ncol=4, k=3, rule="LLLL", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLLL, cap 200,000"),
+    dict(name="n4_k3_RRRR", ncol=4, k=3, rule="RRRR", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRRR, cap 200,000"),
+    dict(name="n4_k3_LLRR", ncol=4, k=3, rule="LLRR", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLRR, cap 200,000"),
+    dict(name="n4_k3_RRLL", ncol=4, k=3, rule="RRLL", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRLL, cap 200,000"),
+    dict(name="n4_k3_LRLL", ncol=4, k=3, rule="LRLL", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LRLL, cap 200,000"),
+    dict(name="n4_k3_RLRR", ncol=4, k=3, rule="RLRR", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RLRR, cap 200,000"),
+    dict(name="n4_k3_LRRL", ncol=4, k=3, rule="LRRL", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LRRL, cap 200,000"),
+    dict(name="n4_k3_RLLR", ncol=4, k=3, rule="RLLR", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RLLR, cap 200,000"),
+    dict(name="n4_k3_LRRR", ncol=4, k=3, rule="LRRR", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LRRR, cap 200,000"),
+    dict(name="n4_k3_RLLL", ncol=4, k=3, rule="RLLL", period=52, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RLLL, cap 200,000"),
     # ---- five colours, k = 3, period 68, cap 20,000, grid 16384 ----
     dict(name="n5_k3_RRRRL", ncol=5, k=3, rule="RRRRL", period=68, cap=20000, grid=16384,
          total=1953125, chunk=250000, note="five colours k=3, exhaustive, rule RRRRL (period 68)"),

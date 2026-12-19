@@ -1,36 +1,70 @@
 ONSET REFERENCE DATASET: COVERAGE, SCHEMA AND WHAT IS STILL OUTSTANDING
 19 December 2026. This file states coverage exactly. Where something is not
 finished it says so and gives the measured number, not an estimate dressed up.
-It is regenerated whenever a family or a sweep finishes; the numbers here, the
-numbers in README.md and the numbers in data/records_index.tsv are the same.
+Every family carries the step cap it was measured at: a family that certifies
+nothing is empty AT THAT CAP, not empty.
 
-1. WHAT IS EXHAUSTIVE
+1. WHAT IS EXHAUSTIVE, AND AT WHAT CAP
 
-  Seventeen families, every colouring of the k by k box enumerated, no draws.
-  125232420 configurations in total, and every one of them has a certificate.
+  Twenty-seven families, every colouring of the k by k box enumerated, no draws.
+  127,853,860 configurations in total.
 
-    family       rule  configurations  data rows  files     gz bytes  onset histogram sha256
+    family       rule  configurations         cap   certified  not cert.  files  onset hist sha256
 
-    n2_k1        RL               2        2      1          138  9ad0aef5032e637b
-    n2_k2        RL              16       16      1          432  bb6235776d337ea5
-    n2_k3        RL             512      512      1         9016  b9ff2f6382d1480b
-    n2_k4        RL           65536    65536      1      1075767  f8085fcf05637a7d
-    n2_k5        RL        33554432 33554432     26    559744643  19316143505a9596
-    n3_k3_RRL    RRL          19683    19683      1       128868  587f796ec6153454
-    n3_k3_LLR    LLR          19683    19683      1       129119  6746331384bd1e3f
-    n3_k4_RRL    RRL       43046721 43046721      8    244513932  1b26b079ff3261f7
-    n3_k4_LLR    LLR       43046721 43046721      8    228550145  e13d0e0fb8f183ce
-    n4_k3_RRRL   RRRL        262144   262144      1      1690604  53b503e649259087
-    n4_k3_LLLR   LLLR        262144   262144      1      1621592  b23ee74bfa3366d8
-    n4_k3_RLRL   RLRL        262144   262144      1      1032220  05aaef012f3e6202
-    n4_k3_LRLR   LRLR        262144   262144      1      1032471  4969cd69f58849f0
-    n4_k3_RRLR   RRLR        262144   262144      1      2495854  50fddc35955af89d
-    n4_k3_LLRL   LLRL        262144   262144      1      2431296  76e88639f49361e1
-    n5_k3_RRRRL  RRRRL      1953125  1953125      8     11674170  d647e3cafb3ac999
-    n5_k3_LLLLR  LLLLR      1953125  1953125      8     11240048  40ea75046d17893f
+    n2_k1        RL              2     5000000           2           0          1  9ad0aef5032e637b
+    n2_k2        RL             16     5000000          16           0          1  bb6235776d337ea5
+    n2_k3        RL            512     5000000         512           0          1  b9ff2f6382d1480b
+    n2_k4        RL          65536     5000000       65536           0          1  f8085fcf05637a7d
+    n2_k5        RL       33554432     5000000    33554432           0         26  19316143505a9596
+    n3_k3_RRL    RRL         19683       20000       19683           0          1  587f796ec6153454
+    n3_k3_LLR    LLR         19683       20000       19683           0          1  6746331384bd1e3f
+    n3_k4_RRL    RRL      43046721       20000    43046721           0          8  1b26b079ff3261f7
+    n3_k4_LLR    LLR      43046721       20000    43046721           0          8  e13d0e0fb8f183ce
+    n4_k3_RRRL   RRRL       262144      200000      260177        1967          1  012726c5e1e3b9dc
+    n4_k3_LLLR   LLLR       262144      200000      260177        1967          1  efd3241f64e17358
+    n4_k3_RLRL   RLRL       262144        5000      158720      103424          1  05aaef012f3e6202
+    n4_k3_LRLR   LRLR       262144        5000      158720      103424          1  4969cd69f58849f0
+    n4_k3_RRLR   RRLR       262144        5000           0      262144          1  50fddc35955af89d
+    n4_k3_LLRL   LLRL       262144        5000           0      262144          1  76e88639f49361e1
+    n4_k3_LLLL   LLLL       262144      200000           0      262144          1  614d8049aa9426e0
+    n4_k3_RRRR   RRRR       262144      200000           0      262144          1  b0a788f57b03a962
+    n4_k3_LLRR   LLRR       262144      200000           0      262144          1  9e6575ba809e7912
+    n4_k3_RRLL   RRLL       262144      200000           0      262144          1  b942bf04d0e407ec
+    n4_k3_LRLL   LRLL       262144      200000           0      262144          1  1d5d972624391dfa
+    n4_k3_RLRR   RLRR       262144      200000           0      262144          1  c4197923ed43c6ed
+    n4_k3_LRRL   LRRL       262144      200000           0      262144          1  5b3cfac163638cc5
+    n4_k3_RLLR   RLLR       262144      200000           0      262144          1  9676259950ae9254
+    n4_k3_LRRR   LRRR       262144      200000           0      262144          1  9948493200939deb
+    n4_k3_RLLL   RLLL       262144      200000           0      262144          1  127d27e1479430a1
+    n5_k3_RRRRL  RRRRL     1953125       20000     1953125           0          8  d647e3cafb3ac999
+    n5_k3_LLLLR  LLLLR     1953125       20000     1953125           0          8  40ea75046d17893f
 
-  Records: 70 files, 125,232,420 data rows, 7,052,850,270 bytes uncompressed,
-  1,067,370,315 bytes compressed, largest single compressed file 37,569,200 bytes
+  Two of them certify nothing at all, and the sentence they carry is the one in
+  the table: n4_k3_RRLR and n4_k3_LLRL were run at a 5,000-step cap, every one of
+  their 262,144 configurations capped, and the onset is undefined for all of
+  them. There is no highway within 5,000 steps for any configuration of either
+  family. That is a statement about the cap as much as about the rule, and a
+  probe of 1,000 configurations per family at a 1,000,000-step cap found 743 and
+  763 of 1,000 certifying, rising to 972 and 979 at 5,000,000. So the zeros are
+  the cap, and a re-run at a higher cap replaces them; until that re-run lands,
+  these two rows read zero at 5,000 and nothing more.
+
+  Ten more families were added on 20 December 2026, the ten n4_k3 rules the
+  earlier census did not carry, each at a 200,000-step cap: n4_k3_LLLL, RRRR,
+  LLRR, RRLL, LRLL, RLRR, LRRL, RLLR, LRRR, RLLL. Every one of their 2,621,440
+  configurations is enumerated, nothing sampled. None of them certifies at the
+  cap, and the split matters: LLLL and RRRR are non-travelling for all 262,144
+  configurations, the ant never leaves a bounded region, so there is no
+  travelling row to test and the zero is a property of the rule. The other
+  eight are still travelling when the cap hits - 262,144 capped configurations
+  each, none certified, none at the grid boundary - so their sentence is no
+  highway within 200,000 steps, which is a statement about the cap as much as
+  about the rule. LRRR and RLLL were seen travelling past 200,000 in the
+  1,000,000-step probe; that probe stands beside the census as a separate,
+  labelled observation and is not the cap.
+
+  Records: 80 files, 127,853,860 data rows, 7,200,317,321 bytes uncompressed,
+  1,089,083,185 bytes compressed, largest single compressed file 37,569,200 bytes
   (data/n3_k4_RRL.c005.csv.gz). Every file's row count, raw bytes, compressed bytes
   and both SHA-256 values are in data/records_index.tsv.
 
@@ -44,16 +78,15 @@ numbers in README.md and the numbers in data/records_index.tsv are the same.
   https://github.com/Stratum-Research-Group/onset-reference-dataset/releases ,
   with data/records_index_release.tsv beside them giving the SHA-256 of each asset
   as published. A reader fetches and checks the whole set with one command,
-  `sh code/fetch_records.sh`, which downloads the newest records-* release into
-  data/ and checks both hashes for every file; it was run against the local set
-  and reported 70 files, 0 bad. Until that workflow has been run there is no asset to download and
-  the index is the manifest of what the run will produce.
+  `sh code/fetch_records.sh`. Until that workflow has been run there is no asset
+  to download and the index is the manifest of what the run will produce.
 
 2. WHAT IS NOT DONE YET
 
-  Nothing in the census. All seventeen families are enumerated and all of them
-  have their records in data/ and their six histograms rebuilt from those
-  records. The only work left is verification, which section 3 states.
+  Nothing in the enumeration. All twenty-seven families are enumerated and all
+  of them have their records in data/ and their six histograms rebuilt from
+  those records. The only work left is the sweep of the ten families added at
+  cap 200,000 on 20 December 2026, which section 3 states.
 
 3. WHAT HAS ACTUALLY BEEN VERIFIED
 
@@ -62,15 +95,26 @@ numbers in README.md and the numbers in data/records_index.tsv are the same.
   the onset, completion, drift, box, period and displacement onset, and it
   enforces na in both directions.
 
-  Every certificate in the census has been swept: 125,232,420 verified, 0
-  failed, 0 skipped. Measured verifier wall time, summed over the runs as each
-  chunk finished: about 3,121 s on one core, of which 130 s is the fourteen
-  smaller families, 2,496 s is two colours k = 5 and 495 s is the two three
-  colour k = 4 families.
+  Seventeen of the twenty-seven families are swept: 125,232,420 of 127,853,860
+  rows verified, 0 failed, 0 skipped. Measured verifier wall time, summed over
+  the runs as each chunk finished: about 3,121 s on one core, of which 130 s is
+  the fourteen smaller families, 2,496 s is two colours k = 5 and 495 s is the
+  two three colour k = 4 families.
 
-  There is no sampled or partial verification anywhere in this census. The
-  sweep is complete and this paragraph replaces the earlier one that reported
-  31.3 per cent.
+  The ten n4_k3 families added at cap 200,000 on 20 December 2026 are enumerated
+  and their records are in data/, and they are NOT yet swept. The sweep started
+  on 20 December 2026 at 00:16 SAST. It runs in fixed 45,000-row chunks, and each
+  chunk's boundary and its result are appended to out/verify_screen4/progress.tsv
+  as it finishes: a chunked run that cannot resume is one power cut away from an
+  unverifiable claim, so the boundaries and the partial sums are the record and
+  the sum of the chunks is the family. Measured cost of the whole gap: about 83
+  minutes of verifier time on one core, 19 s per 10,000 rows on an all-capped
+  family, expected to finish on 20 December 2026.
+
+  There is no sampled verification anywhere in this census, and no family is
+  partially verified: a family is either swept row by row or it is named above
+  as not yet swept. For the seventeen original families the sweep is complete
+  and this paragraph replaces the earlier one that reported 31.3 per cent.
 
 4. THE SAMPLE, AND WHY IT IS NOT THE CENSUS
 
@@ -103,8 +147,10 @@ numbers in README.md and the numbers in data/records_index.tsv are the same.
   -k/2 .. k/2-1 for even k, whose centre is not the ant's cell. For even k the
   reflection that maps the box onto itself sends (0,0) to (-1,0).
 
-  Orbits under the mirror: twelve. Seventeen families, twelve inequivalent
-  objects.
+  Orbits under the mirror: twelve among the seventeen original families, plus
+  five pairs among the ten added at cap 200,000 that are listed but not tested.
+  Twenty-seven families, seventeen inequivalent objects if those five pairs
+  hold.
 
     family        rule    maps to
     n2_k1         RL      itself (mirror gives LR, not enumerated)
@@ -124,6 +170,21 @@ numbers in README.md and the numbers in data/records_index.tsv are the same.
     n4_k3_LLRL    LLRL    n4_k3_RRLR, under the mirror
     n5_k3_RRRRL   RRRRL   n5_k3_LLLLR, under the mirror
     n5_k3_LLLLR   LLLLR   n5_k3_RRRRL, under the mirror
+    n4_k3_LLLL    LLLL    n4_k3_RRRR, under the mirror (not tested)
+    n4_k3_RRRR    RRRR    n4_k3_LLLL, under the mirror (not tested)
+    n4_k3_LLRR    LLRR    n4_k3_RRLL, under the mirror (not tested)
+    n4_k3_RRLL    RRLL    n4_k3_LLRR, under the mirror (not tested)
+    n4_k3_LRLL    LRLL    n4_k3_RLRR, under the mirror (not tested)
+    n4_k3_RLRR    RLRR    n4_k3_LRLL, under the mirror (not tested)
+    n4_k3_LRRL    LRRL    n4_k3_RLLR, under the mirror (not tested)
+    n4_k3_RLLR    RLLR    n4_k3_LRRL, under the mirror (not tested)
+    n4_k3_LRRR    LRRR    n4_k3_RLLL, under the mirror (not tested)
+    n4_k3_RLLL    RLLL    n4_k3_LRRR, under the mirror (not tested)
+
+  The five pairs added on 20 December 2026 are listed as pairs only, and are not
+  demonstrated. Their onset histogram is na for every one of the 262,144
+  configurations, so the histogram test below has nothing to compare on them and
+  the mirror is neither shown nor refuted for those five.
 
   Demonstrated, not assumed. For each of the four odd-k pairs the onset,
   completion, displacement onset, period and class histograms are identical, and
@@ -140,6 +201,8 @@ numbers in README.md and the numbers in data/records_index.tsv are the same.
   mirror(RL) = LR and k is odd. At k = 4 the mirror is unavailable and complement
   fails on a direct measurement, not only on the argument about the exterior.
 
-  The counts are unchanged by any of this. The census still holds 125,232,420
-  configurations in seventeen families; what the symmetry says is that those
-  seventeen families describe twelve distinct objects.
+  The counts are unchanged by any of this. The census still holds 127,853,860
+  configurations in twenty-seven families; what the symmetry says is that the
+  seventeen families examined in this section describe twelve distinct objects,
+  and the ten added at cap 200,000 are listed as five pairs that the mirror does
+  not yet demonstrate.

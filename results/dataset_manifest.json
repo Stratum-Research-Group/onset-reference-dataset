@@ -783,58 +783,58 @@
    "k": 3,
    "rule": "RRRL",
    "period": 52,
-   "cap": 5000,
+   "cap": 200000,
    "grid": 16384,
    "total": 262144,
-   "note": "four colours k=3, exhaustive, rule RRRL",
+   "note": "four colours k=3, exhaustive, rule RRRL, cap 200,000",
    "chunks": [
     {
      "path": "out/n4_k3_RRRL/c000_records.csv",
      "rows": 262145,
-     "sha256": "654785ceae22b24ee0627140f255dbe8fd30a46ccc8a0a98da5afb8727b00e1d",
-     "command": "build/onset_a enum 4 3 0 262144 5000 52 16384 /downloads/onset-ref/out/n4_k3_RRRL/c000 0 2 RRRL"
+     "sha256": "2fa0f72d220d201ef08b4cd1fb642a52c657162dcb7c81f62a96919c6fd67208",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_RRRL/c000 0 2 RRRL"
     }
    ],
    "histograms": [
     {
      "path": "results/hist_class_n4_k3_RRRL.csv",
      "rows": 9,
-     "sha256": "b8a6776ebdd3c87620fce11e7f866c068ba510901c8fbf1dc6bd61fa80eace83",
+     "sha256": "36a7df55a59f618a51b42411776e9edf32e3504fa70a033cad04076318755146",
      "command": "python3 code/hist_from_records.py n4_k3_RRRL"
     },
     {
      "path": "results/hist_completion_n4_k3_RRRL.csv",
-     "rows": 2232,
-     "sha256": "8e253fe3a7a4135208f735622b3c82b5fa46ffad1a75a45c046064e03d481498",
+     "rows": 2266,
+     "sha256": "4ba5983a5a391d2386465cc95b099416972e6b37f2dc48c1a1248501342d70f7",
      "command": "python3 code/hist_from_records.py n4_k3_RRRL"
     },
     {
      "path": "results/hist_disp_onset_n4_k3_RRRL.csv",
-     "rows": 2232,
-     "sha256": "6b175a67c3b3f9928a0c018a586149a5f3d0d0f9a49fd78f1e3e0afa33b3be0d",
+     "rows": 2266,
+     "sha256": "7bc994d56167769e41afdc176ddc13f6542a3548e0fa03b5820dcc81be970112",
      "command": "python3 code/hist_from_records.py n4_k3_RRRL"
     },
     {
      "path": "results/hist_drift_n4_k3_RRRL.csv",
      "rows": 12,
-     "sha256": "2aee5fb5cb853e05130c9f304d28d750c0ae15b97db3ab74467b4e6174ab0a8d",
+     "sha256": "083a65b3fdd61381523e01b1041fe1c8b02ec28bc3c567b28569a99a8da8105d",
      "command": "python3 code/hist_from_records.py n4_k3_RRRL"
     },
     {
      "path": "results/hist_onset_n4_k3_RRRL.csv",
-     "rows": 2232,
-     "sha256": "53b503e6492590878894e8ed4e220eeecaddb8a3d9dfbfda33dd4563f4cd303b",
+     "rows": 2266,
+     "sha256": "012726c5e1e3b9dc5e4123e62bc8bda5f64dae4f2c3b2e50e28db4921032aa9a",
      "command": "python3 code/hist_from_records.py n4_k3_RRRL"
     },
     {
      "path": "results/hist_period_n4_k3_RRRL.csv",
      "rows": 9,
-     "sha256": "a83ae693f48c7d436509ffff64af519dfc830e26013e9c2e3c79150acd8420fe",
+     "sha256": "17bc45c353a8bd63c83ad1888f59778e9090e963ebd7906714239c16aae8406b",
      "command": "python3 code/hist_from_records.py n4_k3_RRRL"
     }
    ],
    "configs_counted": 262144,
-   "wall_s": 3.79,
+   "wall_s": 8.08,
    "complete": true
   },
   {
@@ -843,58 +843,58 @@
    "k": 3,
    "rule": "LLLR",
    "period": 52,
-   "cap": 5000,
+   "cap": 200000,
    "grid": 16384,
    "total": 262144,
-   "note": "four colours k=3, exhaustive, rule LLLR",
+   "note": "four colours k=3, exhaustive, rule LLLR, cap 200,000",
    "chunks": [
     {
      "path": "out/n4_k3_LLLR/c000_records.csv",
      "rows": 262145,
-     "sha256": "fa69e12bd3ff5fd738ed3da673379202af0753a01ebdc4bb6854517a831842c1",
-     "command": "build/onset_a enum 4 3 0 262144 5000 52 16384 /downloads/onset-ref/out/n4_k3_LLLR/c000 0 2 LLLR"
+     "sha256": "1abcb009f64b7ad6c392fa938d0a72714290b836adb0ec15637d6cb94bb2130a",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_LLLR/c000 0 2 LLLR"
     }
    ],
    "histograms": [
     {
      "path": "results/hist_class_n4_k3_LLLR.csv",
      "rows": 9,
-     "sha256": "f87baf3d44a0b413dce2252d98605a21f8d0ce33dd51deb8f59123668b8f42d2",
+     "sha256": "f8d65a4d7bf49a99e14b717b8ed9e7fc228be9a8a29feef06f0e7e15c58bc9a1",
      "command": "python3 code/hist_from_records.py n4_k3_LLLR"
     },
     {
      "path": "results/hist_completion_n4_k3_LLLR.csv",
-     "rows": 2232,
-     "sha256": "abc2a06f4de236a1c5cc62e1389c6faebd18f947957af46f4d158403844ca680",
+     "rows": 2266,
+     "sha256": "41f744697e6a1e76189744ce057825b4150d0c11d91c5fdbf93ff48265dbf32e",
      "command": "python3 code/hist_from_records.py n4_k3_LLLR"
     },
     {
      "path": "results/hist_disp_onset_n4_k3_LLLR.csv",
-     "rows": 2232,
-     "sha256": "61b9d4f6b52cf89fd5a463046e8e005c42a17d08ccae71e5626f47dff11d2499",
+     "rows": 2266,
+     "sha256": "54614fdee86374a2398be028c14e42b7bb60f2fc90388bbde412c281553be57b",
      "command": "python3 code/hist_from_records.py n4_k3_LLLR"
     },
     {
      "path": "results/hist_drift_n4_k3_LLLR.csv",
      "rows": 12,
-     "sha256": "032234e4d69be6699763f552316d8e6118226e01ef99b23c61a37dbdfcbf0756",
+     "sha256": "94432c603fff4522bdc6dcd92e48926ad2d2f70243b850ddcd2826420b2106c2",
      "command": "python3 code/hist_from_records.py n4_k3_LLLR"
     },
     {
      "path": "results/hist_onset_n4_k3_LLLR.csv",
-     "rows": 2232,
-     "sha256": "b23ee74bfa3366d880667bf08273fab08dfd9a83a018f5427ee7d9e029e893b8",
+     "rows": 2266,
+     "sha256": "efd3241f64e17358bb8eb3a3c5c7e0b9749674b967bd7460663ebd84b7622cfa",
      "command": "python3 code/hist_from_records.py n4_k3_LLLR"
     },
     {
      "path": "results/hist_period_n4_k3_LLLR.csv",
      "rows": 9,
-     "sha256": "b0e9665e281a5ab5ba02a59dda22a1895cc4153437bcb9ce2fe61abddf0e8400",
+     "sha256": "5376e202928ca9e859ca4ddb13514358b69015b8dee6cb1b14981dc8cdbb8c0e",
      "command": "python3 code/hist_from_records.py n4_k3_LLLR"
     }
    ],
    "configs_counted": 262144,
-   "wall_s": 3.85,
+   "wall_s": 8.06,
    "complete": true
   },
   {
@@ -1135,6 +1135,606 @@
    ],
    "configs_counted": 262144,
    "wall_s": 16.04,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_LLLL",
+   "ncol": 4,
+   "k": 3,
+   "rule": "LLLL",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule LLLL, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_LLLL/c000_records.csv",
+     "rows": 262145,
+     "sha256": "5276d599256be1975785455840e6a2ec36a84a043dc4029b5834edbf6ccc60eb",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_LLLL/c000 0 2 LLLL"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_LLLL.csv",
+     "rows": 8,
+     "sha256": "fb764728aa2ae37665ebcb9f52c490ccd481466f81226e76569e2c0846ab6c33",
+     "command": "python3 code/hist_from_records.py n4_k3_LLLL"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_LLLL.csv",
+     "rows": 8,
+     "sha256": "389bb03b66a4b94f47f1bb20e40ac14f9fb721fd320335c329cf6147623f935e",
+     "command": "python3 code/hist_from_records.py n4_k3_LLLL"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_LLLL.csv",
+     "rows": 8,
+     "sha256": "fa0c983aaff8b54cf691b4116112a00a49f847d492ad737f05e074583edd198a",
+     "command": "python3 code/hist_from_records.py n4_k3_LLLL"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_LLLL.csv",
+     "rows": 8,
+     "sha256": "3778578f1404c4ae113f6f76dc2a7815c52cdaa0d4636c9e7a8d41eb678fe9bb",
+     "command": "python3 code/hist_from_records.py n4_k3_LLLL"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_LLLL.csv",
+     "rows": 8,
+     "sha256": "614d8049aa9426e0437861de5144f8f3ae10d73ab84cf0838b5e93b0d7019647",
+     "command": "python3 code/hist_from_records.py n4_k3_LLLL"
+    },
+    {
+     "path": "results/hist_period_n4_k3_LLLL.csv",
+     "rows": 8,
+     "sha256": "a69c8f266a157008c63af2290ce49e05bf0fcd80ec473a5e537a1c45983d40a7",
+     "command": "python3 code/hist_from_records.py n4_k3_LLLL"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 89.25,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_RRRR",
+   "ncol": 4,
+   "k": 3,
+   "rule": "RRRR",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule RRRR, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_RRRR/c000_records.csv",
+     "rows": 262145,
+     "sha256": "5276d599256be1975785455840e6a2ec36a84a043dc4029b5834edbf6ccc60eb",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_RRRR/c000 0 2 RRRR"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_RRRR.csv",
+     "rows": 8,
+     "sha256": "9b5b86fd56ed5c6838d99c4e432d93761c4328e5fc7cd31b098b3b6109663268",
+     "command": "python3 code/hist_from_records.py n4_k3_RRRR"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_RRRR.csv",
+     "rows": 8,
+     "sha256": "a68b9a7e37593e1d968421b055eea1394f26bdadd9619ce6a38e676aebad73e8",
+     "command": "python3 code/hist_from_records.py n4_k3_RRRR"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_RRRR.csv",
+     "rows": 8,
+     "sha256": "8dc3b2a666f02bd313bbe275c13089058c2e67b9fee8097b25d3da793e56820a",
+     "command": "python3 code/hist_from_records.py n4_k3_RRRR"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_RRRR.csv",
+     "rows": 8,
+     "sha256": "4ddc3981c4616e32af862671260bfd694e121d6a3466a2e23c5cc99599500bbb",
+     "command": "python3 code/hist_from_records.py n4_k3_RRRR"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_RRRR.csv",
+     "rows": 8,
+     "sha256": "b0a788f57b03a962b8c7a688e9036438eb26287c77c029a87e2fe180221f92ee",
+     "command": "python3 code/hist_from_records.py n4_k3_RRRR"
+    },
+    {
+     "path": "results/hist_period_n4_k3_RRRR.csv",
+     "rows": 8,
+     "sha256": "ae146d10863f233c2d7d83e8a24abf8b926da0a293727fc0d0a728a94b3b0e37",
+     "command": "python3 code/hist_from_records.py n4_k3_RRRR"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 98.16,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_LLRR",
+   "ncol": 4,
+   "k": 3,
+   "rule": "LLRR",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule LLRR, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_LLRR/c000_records.csv",
+     "rows": 262145,
+     "sha256": "ef119c76d345b8b322c0a201144a330a52332c546a8bc976e9a52395f67a4433",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_LLRR/c000 0 2 LLRR"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_LLRR.csv",
+     "rows": 8,
+     "sha256": "4438c4ce7ce5124f385c119b29ea6ecda71c59b919b5a0b2213bbc06d5e215d6",
+     "command": "python3 code/hist_from_records.py n4_k3_LLRR"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_LLRR.csv",
+     "rows": 8,
+     "sha256": "edea44323259f1536be2efbd90bfde3c9763b0b753c76ae16d53925d80f44326",
+     "command": "python3 code/hist_from_records.py n4_k3_LLRR"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_LLRR.csv",
+     "rows": 8,
+     "sha256": "5f55f3f7b259d0490d839ec5cc841fe8d28cc0c9b2f55e5250f42a94101ebfc5",
+     "command": "python3 code/hist_from_records.py n4_k3_LLRR"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_LLRR.csv",
+     "rows": 8,
+     "sha256": "d2c46f840d2180c6ae4df7780e07e9f1b5892cd69cef288cfc320937aeb3513a",
+     "command": "python3 code/hist_from_records.py n4_k3_LLRR"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_LLRR.csv",
+     "rows": 8,
+     "sha256": "9e6575ba809e79126a101fda4ae188a7468b3b6bbd2fef674705965314c2214a",
+     "command": "python3 code/hist_from_records.py n4_k3_LLRR"
+    },
+    {
+     "path": "results/hist_period_n4_k3_LLRR.csv",
+     "rows": 8,
+     "sha256": "40b4db4f1f9822174aa244953c82fd6841e6c9603f9275c325dc58ad0a1939b7",
+     "command": "python3 code/hist_from_records.py n4_k3_LLRR"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 36.99,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_RRLL",
+   "ncol": 4,
+   "k": 3,
+   "rule": "RRLL",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule RRLL, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_RRLL/c000_records.csv",
+     "rows": 262145,
+     "sha256": "484497d3ee8caffdda1e8244fda86fa3ef87b73802d93c00b85cbab7c3e09b81",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_RRLL/c000 0 2 RRLL"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_RRLL.csv",
+     "rows": 8,
+     "sha256": "de6633021df9649e9c8a1cea8c559df31f02dcac9502480d3bc0eb712d4d892d",
+     "command": "python3 code/hist_from_records.py n4_k3_RRLL"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_RRLL.csv",
+     "rows": 8,
+     "sha256": "8eb0045fd799bbb37bef56b1a2bc6252e7da42cb2707944e58d1ba93517c977e",
+     "command": "python3 code/hist_from_records.py n4_k3_RRLL"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_RRLL.csv",
+     "rows": 8,
+     "sha256": "bc29b0e57c4380caa9d4e252b3f4b8241ab31914232225cb9aed8adc2a4a4634",
+     "command": "python3 code/hist_from_records.py n4_k3_RRLL"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_RRLL.csv",
+     "rows": 8,
+     "sha256": "0ac49e7bfafa0c07f7d681b1c884a5710e1d60158c012fdacd9d54c6a68d0627",
+     "command": "python3 code/hist_from_records.py n4_k3_RRLL"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_RRLL.csv",
+     "rows": 8,
+     "sha256": "b942bf04d0e407ec15bab32811ced0c3f4821d73174099368e40a674ad2c437e",
+     "command": "python3 code/hist_from_records.py n4_k3_RRLL"
+    },
+    {
+     "path": "results/hist_period_n4_k3_RRLL.csv",
+     "rows": 8,
+     "sha256": "33df976c8a42542278c21dac6ee9081d55922887a9acc23111b92e09cbe5ea7b",
+     "command": "python3 code/hist_from_records.py n4_k3_RRLL"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 33.91,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_LRLL",
+   "ncol": 4,
+   "k": 3,
+   "rule": "LRLL",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule LRLL, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_LRLL/c000_records.csv",
+     "rows": 262145,
+     "sha256": "87febd2f3f80f3f3a9496b73fa4bbc4bb69728dc6dc5ba46fa3c3fff7a3d96ca",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_LRLL/c000 0 2 LRLL"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_LRLL.csv",
+     "rows": 8,
+     "sha256": "9468c7ee63f1e6ca4e1f7ad06115a87646dcbe0801304c92026450b205da34c1",
+     "command": "python3 code/hist_from_records.py n4_k3_LRLL"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_LRLL.csv",
+     "rows": 8,
+     "sha256": "f4ce5a94126884d68e2e972f1cdd40f2f7b7fdfb3c3429f215a02c3b66f52c3f",
+     "command": "python3 code/hist_from_records.py n4_k3_LRLL"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_LRLL.csv",
+     "rows": 8,
+     "sha256": "699c5cdf61ff5f1a3973b9b64dbf53b63a5a0ef8dc28331168d027534234ef71",
+     "command": "python3 code/hist_from_records.py n4_k3_LRLL"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_LRLL.csv",
+     "rows": 8,
+     "sha256": "85ad4105c8a44f7603ace2a12c2756aa09813e61edf8bb2458ff784167d33600",
+     "command": "python3 code/hist_from_records.py n4_k3_LRLL"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_LRLL.csv",
+     "rows": 8,
+     "sha256": "1d5d972624391dfa72d7a0bc551753bca3f47119cf386346a5470e9668425696",
+     "command": "python3 code/hist_from_records.py n4_k3_LRLL"
+    },
+    {
+     "path": "results/hist_period_n4_k3_LRLL.csv",
+     "rows": 8,
+     "sha256": "2cfe0737ee0cb7fc246250b164bee26e9d7bc49c61841966a005b52e8c846a7b",
+     "command": "python3 code/hist_from_records.py n4_k3_LRLL"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 78.29,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_RLRR",
+   "ncol": 4,
+   "k": 3,
+   "rule": "RLRR",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule RLRR, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_RLRR/c000_records.csv",
+     "rows": 262145,
+     "sha256": "e3f0dd108b25808cbf290c4edd1679b7272263cc8ab73b148fe145cbcbdabc29",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_RLRR/c000 0 2 RLRR"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_RLRR.csv",
+     "rows": 8,
+     "sha256": "164a7ab9cd0f78e052d2a8a48009c91a2b9006a1ef4a93047586d93af7cca1c4",
+     "command": "python3 code/hist_from_records.py n4_k3_RLRR"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_RLRR.csv",
+     "rows": 8,
+     "sha256": "1a320bf95ebe9baca805d63b0dafb48c4654226ad47324ff6e48dda70b29f0cc",
+     "command": "python3 code/hist_from_records.py n4_k3_RLRR"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_RLRR.csv",
+     "rows": 8,
+     "sha256": "6de2bdb110ae557e5f519fd9fd0f96595c048b917e51266dc229fd244807995d",
+     "command": "python3 code/hist_from_records.py n4_k3_RLRR"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_RLRR.csv",
+     "rows": 8,
+     "sha256": "4ea2ab69595cbb753adb2b72ad14d6b3f7dc62b6e6151f25ccc1d49a3b43521e",
+     "command": "python3 code/hist_from_records.py n4_k3_RLRR"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_RLRR.csv",
+     "rows": 8,
+     "sha256": "c4197923ed43c6ed3fe9c390a27400731da08914f85dd05a83d4bef3c5302659",
+     "command": "python3 code/hist_from_records.py n4_k3_RLRR"
+    },
+    {
+     "path": "results/hist_period_n4_k3_RLRR.csv",
+     "rows": 8,
+     "sha256": "10068371d336fad72a4e3b180375c531215ff5df94ffff49fa40b8ca35290689",
+     "command": "python3 code/hist_from_records.py n4_k3_RLRR"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 76.68,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_LRRL",
+   "ncol": 4,
+   "k": 3,
+   "rule": "LRRL",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule LRRL, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_LRRL/c000_records.csv",
+     "rows": 262145,
+     "sha256": "8ffe941ff4334e062e37398dbb1125a2f2e2a0442ec83eca20b7e303198d3b68",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_LRRL/c000 0 2 LRRL"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_LRRL.csv",
+     "rows": 8,
+     "sha256": "1412a43f9d3b65f332b3394b09027c86cbd82f6b4b36135aedb511d9ef2fe94e",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRL"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_LRRL.csv",
+     "rows": 8,
+     "sha256": "4f9e27ca0131ebfb77f417ee235aaa0d876366a1ffefd3b153ac11e3d8b28692",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRL"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_LRRL.csv",
+     "rows": 8,
+     "sha256": "8a67f53d42393a9113de28b7d33a1431b1a4dcc9cd398a57fef85628a1af66e4",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRL"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_LRRL.csv",
+     "rows": 8,
+     "sha256": "df5a6f6e4ceb0737ba016a7ef33ee4e10bf49fa093065c3e8e24079410c4aefc",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRL"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_LRRL.csv",
+     "rows": 8,
+     "sha256": "5b3cfac163638cc5e7da21ff482cae3f0437596351bcc0c39758d8ed751b760e",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRL"
+    },
+    {
+     "path": "results/hist_period_n4_k3_LRRL.csv",
+     "rows": 8,
+     "sha256": "4e9f08c673b0c3f5be5f2c4a7ea71bfa021b0ee974785c1a9ccd086f4a04b351",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRL"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 17.6,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_RLLR",
+   "ncol": 4,
+   "k": 3,
+   "rule": "RLLR",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule RLLR, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_RLLR/c000_records.csv",
+     "rows": 262145,
+     "sha256": "e0a3b9b24860374bf64c74318a20940ee9bd5534d46cee0d96bdd2abb303c755",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_RLLR/c000 0 2 RLLR"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_RLLR.csv",
+     "rows": 8,
+     "sha256": "923c4563ec61721771284b9d2acf96aaec0aedaaf6d0fe2016f785b5a5c33847",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLR"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_RLLR.csv",
+     "rows": 8,
+     "sha256": "d8bfff990714d1792bb867a82e5df69212bda28a1e158eed7205eca9f03b8c67",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLR"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_RLLR.csv",
+     "rows": 8,
+     "sha256": "9813d89f1efa8bfa7e54ade4cfe892c29552673861b88b5008210dc09ca603e4",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLR"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_RLLR.csv",
+     "rows": 8,
+     "sha256": "2502b158a29a8787bd2581420aecf20693ee3e3e09a118fc5313c17d8a174527",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLR"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_RLLR.csv",
+     "rows": 8,
+     "sha256": "9676259950ae9254b06ab2dad9f26834f429dd4bf62cd42f81d02ee2a44e4a77",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLR"
+    },
+    {
+     "path": "results/hist_period_n4_k3_RLLR.csv",
+     "rows": 8,
+     "sha256": "508452a72ed038e7227b51f2d5dfa78335ac523a858384ee3d5248afb6a01d8e",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLR"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 20.69,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_LRRR",
+   "ncol": 4,
+   "k": 3,
+   "rule": "LRRR",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule LRRR, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_LRRR/c000_records.csv",
+     "rows": 262145,
+     "sha256": "168b9985e20b612ba45edd4aa229acf7bd426bde08368939269753985a64693d",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_LRRR/c000 0 2 LRRR"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_LRRR.csv",
+     "rows": 8,
+     "sha256": "a6af95f3d31a8117a8cd290aca579687a3dfcb67cce20ba2cc2c5149346e1c42",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRR"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_LRRR.csv",
+     "rows": 8,
+     "sha256": "f0005b5da96a858639208e40d40028fcbd7d25d7e650eec253da02785fea9284",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRR"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_LRRR.csv",
+     "rows": 8,
+     "sha256": "b0ac1f7402b4c75a6bca160d04c9247f5d816315e7c328e566c130ba10a3d2ef",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRR"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_LRRR.csv",
+     "rows": 8,
+     "sha256": "fb5ccdc046487620eb0efa3f32d21501bbdf1f8e6de8363860f02966bbe65398",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRR"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_LRRR.csv",
+     "rows": 8,
+     "sha256": "9948493200939debb730adec46cfc5ccfa8dbbcbf0c3d3581b8f1deed06bd1d2",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRR"
+    },
+    {
+     "path": "results/hist_period_n4_k3_LRRR.csv",
+     "rows": 8,
+     "sha256": "8fcbc06fa23e29d2dd8edf5f6b4086e0e37144d3ce7aec1c49a14f9f895acb49",
+     "command": "python3 code/hist_from_records.py n4_k3_LRRR"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 6.33,
+   "complete": true
+  },
+  {
+   "name": "n4_k3_RLLL",
+   "ncol": 4,
+   "k": 3,
+   "rule": "RLLL",
+   "period": 52,
+   "cap": 200000,
+   "grid": 16384,
+   "total": 262144,
+   "note": "four colours k=3, exhaustive, rule RLLL, cap 200,000",
+   "chunks": [
+    {
+     "path": "out/n4_k3_RLLL/c000_records.csv",
+     "rows": 262145,
+     "sha256": "633da0b6bba23de41621d54f2ef1c92696c1f50cc446449d2208ad8859c91cb8",
+     "command": "build/onset_a enum 4 3 0 262144 200000 52 16384 /downloads/onset-ref/out/n4_k3_RLLL/c000 0 2 RLLL"
+    }
+   ],
+   "histograms": [
+    {
+     "path": "results/hist_class_n4_k3_RLLL.csv",
+     "rows": 8,
+     "sha256": "3a049ae4ea9ef894ff5be19543440997a800a868f191b390eaa024bb1c02c412",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLL"
+    },
+    {
+     "path": "results/hist_completion_n4_k3_RLLL.csv",
+     "rows": 8,
+     "sha256": "04e5a6918904a5edfa4818858a6d2954d04b3d09a8b0c57ee7963ac763cbfa5b",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLL"
+    },
+    {
+     "path": "results/hist_disp_onset_n4_k3_RLLL.csv",
+     "rows": 8,
+     "sha256": "0bfb41fdb6be10f3c4d62a1b350cb1e43711e44ae29366f8860dfc20822a326e",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLL"
+    },
+    {
+     "path": "results/hist_drift_n4_k3_RLLL.csv",
+     "rows": 8,
+     "sha256": "b1f8db7aa629c7ca2132f27553e0ea1263d3a38d71c10407fcecc09bea596808",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLL"
+    },
+    {
+     "path": "results/hist_onset_n4_k3_RLLL.csv",
+     "rows": 8,
+     "sha256": "127d27e1479430a10390351bbd792878dc39c34524d7ce41eebdde61e799a792",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLL"
+    },
+    {
+     "path": "results/hist_period_n4_k3_RLLL.csv",
+     "rows": 8,
+     "sha256": "4357652f24cee8d75b8b69f36e22c923c0df239d95c93993f8a2e8d45ae36bdf",
+     "command": "python3 code/hist_from_records.py n4_k3_RLLL"
+    }
+   ],
+   "configs_counted": 262144,
+   "wall_s": 4.65,
    "complete": true
   },
   {
