@@ -79,7 +79,7 @@ def num(d, key, default=None):
 
 def find_hist(name):
     cands = [
-        'results/onset_hist_%s.csv' % name,
+        'results/hist_onset_%s.csv' % name,
         'results/%s_hist.csv' % name,
         'out/%s__hist.csv' % name,
         'out/%s_hist.csv' % name,

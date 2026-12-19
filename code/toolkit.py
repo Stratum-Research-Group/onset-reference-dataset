@@ -244,7 +244,7 @@ if __name__ == "__main__":
     hashes = {}
     for k in (1, 2, 3, 4):
         bins = load_hist(f"{OUT}/val_k{k}_hist.bin", 5000000)
-        h = hist_csv(bins, f"{OUT}/onset_hist_n2_k{k}.csv")
+        h = hist_csv(bins, f"{OUT}/hist_onset_n2_k{k}.csv")
         hashes[f"n2_k{k}"] = h
         report[f"n2_k{k}"] = {"total": int(bins.sum()), "bins": int((bins > 0).sum()),
                              "sha256_csv": h, "max_onset": int(np.nonzero(bins)[0].max()) if bins.any() else None}
@@ -253,7 +253,7 @@ if __name__ == "__main__":
         acc = np.zeros(5000001, dtype=np.uint64)
         for p in k5parts:
             acc += load_hist(p, 5000000)
-        h = hist_csv(acc, f"{OUT}/onset_hist_n2_k5_partial.csv")
+        h = hist_csv(acc, f"{OUT}/hist_onset_n2_k5_partial.csv")
         report["n2_k5_partial"] = {"chunks": [os.path.basename(p) for p in k5parts],
                                    "configs": int(acc.sum()), "max_onset_so_far": int(np.nonzero(acc)[0].max()),
                                    "sha256_csv": h}

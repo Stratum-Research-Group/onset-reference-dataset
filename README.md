@@ -47,8 +47,8 @@ classic `RL` and P = 104; the multi-colour rules and their periods are printed w
 | two colours, k = 5 | RL | 33,554,432 | 33,554,432 | 32 .. 233,232 | 233,232 | `hist_onset_n2_k5.csv` `19316143505a9596` |
 | three colours, k = 3 | RRL | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `hist_onset_n3_k3_RRL.csv` `587f796ec6153454` |
 | three colours, k = 3 | LLR | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `hist_onset_n3_k3_LLR.csv` `6746331384bd1e3f` |
-| three colours, k = 4 | RRL | 43,046,721 | 6,000,000 enumerated, 0 certificates shipped | not final | not final | `none yet: earlier run reported 0 .. 9,032` `-` |
-| three colours, k = 4 | LLR | 43,046,721 | 0 enumerated, 0 certificates shipped | not final | not final | `none yet: earlier run reported 0 .. 8,439` `-` |
+| three colours, k = 4 | RRL | 43,046,721 | 43,046,721 | 0 .. 9,032 | 9,032 | `hist_onset_n3_k4_RRL.csv` `1b26b079ff3261f7` |
+| three colours, k = 4 | LLR | 43,046,721 | 43,046,721 | 0 .. 8,439 | 8,439 | `hist_onset_n3_k4_LLR.csv` `e13d0e0fb8f183ce` |
 | four colours, k = 1..2 | all 16 rules | 16 x (4 + 256) = 4,160 | earlier run, not rebuilt | earlier run | earlier run | `no current histogram` `-` |
 | four colours, k = 3 | RRRL | 262,144 | 260,142 (2,002 capped) | 0 .. 3,899 | 3,899 | `hist_onset_n4_k3_RRRL.csv` `53b503e649259087` |
 | four colours, k = 3 | LLLR | 262,144 | 260,142 (2,002 capped) | 0 .. 3,899 | 3,899 | `hist_onset_n4_k3_LLLR.csv` `b23ee74bfa3366d8` |
@@ -60,9 +60,8 @@ classic `RL` and P = 104; the multi-colour rules and their periods are printed w
 | five colours, k = 3 | LLLLR | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `hist_onset_n5_k3_LLLLR.csv` `40ea75046d17893f` |
 
 Every hash above is of `results/<file>`, computed with `sha256sum`. These are the current
-histograms, rebuilt from the records in `data/`. `results/onset_hist_*.csv` is the earlier run
-and is kept only for the two three-colour k = 4 families, which have no current histogram yet;
-its values are the ones labelled "earlier run" above.
+histograms, rebuilt from the records in `data/`. `results/earlier_run/onset_hist_*.csv` is the earlier run, kept for the two
+three-colour k = 4 families so the rebuilt values above can be compared against it.
 
 Full SHA-256 values are in `results/results_checksums.json`, `results/checksums_five_colour.txt`
 and `results/checksums_three_colour_k4.txt`. The per-dataset table with certified, capped,

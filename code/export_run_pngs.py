@@ -38,7 +38,7 @@ def rel(p):
 
 
 def find_hist(name):
-    for c in ('results/onset_hist_%s.csv' % name, 'results/%s_hist.csv' % name,
+    for c in ('results/hist_onset_%s.csv' % name, 'results/%s_hist.csv' % name,
               'out/%s__hist.csv' % name, 'out/%s_hist.csv' % name):
         p = os.path.join(ROOT, c)
         if os.path.exists(p):

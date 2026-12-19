@@ -63,7 +63,7 @@ def main():
     L.append('100,000 configurations of the 3^16 = 43,046,721-configuration space, drawn by the same')
     L.append('uniform index scheme used for k = 5, each run on its own at the published settings for')
     L.append('that rung: cap 20,000 steps, period 18, 16,384-cell grid. Compared against the exhaustive')
-    L.append('enumeration of all 43,046,721 configurations, whose histogram is results/onset_hist_n3_k4_RRL.csv')
+    L.append('enumeration of all 43,046,721 configurations, whose histogram is results/earlier_run/onset_hist_n3_k4_RRL.csv')
     L.append('with sha256 1c0afdd8952c641ff52923fb5b1d4a39b36d0f10745e59b6d2122c28a2aea78f.')
     L.append('')
     L.append('    quantile    sample of %s    exhaustive 43,046,721    difference' % format(v['n'], ','))

@@ -1,47 +1,43 @@
 ONSET REFERENCE DATASET: COVERAGE, SCHEMA AND WHAT IS STILL OUTSTANDING
 19 December 2026. This file states coverage exactly. Where something is not
 finished it says so and gives the measured number, not an estimate dressed up.
-It is regenerated whenever a family or a sweep finishes; the numbers here and
-the numbers in README.md and data/records_index.tsv are the same numbers.
+It is regenerated whenever a family or a sweep finishes; the numbers here, the
+numbers in README.md and the numbers in data/records_index.tsv are the same.
 
 1. WHAT IS EXHAUSTIVE
 
   Seventeen families, every colouring of the k by k box enumerated, no draws.
-  125,232,420 configurations in total.
+  125232420 configurations in total, and every one of them has a certificate.
 
-    family         rule    configurations   records in data/   files   gz bytes
-    n2_k1          RL                 2     yes                  1            138
-    n2_k2          RL                16     yes                  1            432
-    n2_k3          RL               512     yes                  1          9,016
-    n2_k4          RL            65,536     yes                  1      1,075,767
-    n2_k5          RL        33,554,432     yes                 26    559,744,643
-    n3_k3_RRL      RRL           19,683     yes                  1        128,868
-    n3_k3_LLR      LLR           19,683     yes                  1        129,119
-    n3_k4_RRL      RRL       43,046,721     no                   0              0
-    n3_k4_LLR      LLR       43,046,721     no                   0              0
-    n4_k3_RRRL     RRRL         262,144     yes                  1      1,690,604
-    n4_k3_LLLR     LLLR         262,144     yes                  1      1,621,592
-    n4_k3_RLRL     RLRL         262,144     yes                  1      1,032,220
-    n4_k3_LRLR     LRLR         262,144     yes                  1      1,032,471
-    n4_k3_RRLR     RRLR         262,144     yes                  1      2,495,854
-    n4_k3_LLRL     LLRL         262,144     yes                  1      2,431,296
-    n5_k3_RRRRL    RRRRL      1,953,125     yes                  8     11,674,170
-    n5_k3_LLLLR    LLLLR      1,953,125     yes                  8     11,240,048
-    ---------------------------------------------------------------------------
-    17 families              125,232,420   15 of 17            54    594,306,238
+    family       rule  configurations  data rows  files     gz bytes  onset histogram sha256
 
-  Records: 2,383,923,866 bytes uncompressed, 594,306,238 compressed, largest
-  single compressed file 22,298,945 bytes. Every file's row count, raw bytes,
-  compressed bytes and SHA-256 are in data/records_index.tsv.
+    n2_k1        RL               2        2      1          138  9ad0aef5032e637b
+    n2_k2        RL              16       16      1          432  bb6235776d337ea5
+    n2_k3        RL             512      512      1         9016  b9ff2f6382d1480b
+    n2_k4        RL           65536    65536      1      1075767  f8085fcf05637a7d
+    n2_k5        RL        33554432 33554432     26    559744643  19316143505a9596
+    n3_k3_RRL    RRL          19683    19683      1       128868  587f796ec6153454
+    n3_k3_LLR    LLR          19683    19683      1       129119  6746331384bd1e3f
+    n3_k4_RRL    RRL       43046721 43046721      8    244513932  1b26b079ff3261f7
+    n3_k4_LLR    LLR       43046721 43046721      8    228550145  e13d0e0fb8f183ce
+    n4_k3_RRRL   RRRL        262144   262144      1      1690604  53b503e649259087
+    n4_k3_LLLR   LLLR        262144   262144      1      1621592  b23ee74bfa3366d8
+    n4_k3_RLRL   RLRL        262144   262144      1      1032220  05aaef012f3e6202
+    n4_k3_LRLR   LRLR        262144   262144      1      1032471  4969cd69f58849f0
+    n4_k3_RRLR   RRLR        262144   262144      1      2495854  50fddc35955af89d
+    n4_k3_LLRL   LLRL        262144   262144      1      2431296  76e88639f49361e1
+    n5_k3_RRRRL  RRRRL      1953125  1953125      8     11674170  d647e3cafb3ac999
+    n5_k3_LLLLR  LLLLR      1953125  1953125      8     11240048  40ea75046d17893f
+
+  Records: 70 files, 125232420 data rows, 7052850270 bytes uncompressed, 1067370315 bytes compressed,
+  largest single compressed file 34,647,886 bytes. Every file's row count, raw
+  bytes, compressed bytes and both SHA-256 values are in data/records_index.tsv.
 
 2. WHAT IS NOT DONE YET
 
-  Three colours k = 4, rules RRL and LLR, 43,046,721 configurations each.
-  Their onset histograms exist from an earlier run. They have no
-  per-configuration certificates yet, so they are absent from data/ and absent
-  from every count above that names data/. Enumeration is in progress at a
-  measured 155,000 configurations/s, which puts each family at about 278 s of
-  machine time, 40.1 s for the first 6,000,000 configurations of RRL.
+  Nothing in the census. All seventeen families are enumerated and all of them
+  have their records in data/ and their six histograms rebuilt from those
+  records. The only work left is verification, which section 3 states.
 
 3. WHAT HAS ACTUALLY BEEN VERIFIED
 
@@ -50,17 +46,16 @@ the numbers in README.md and data/records_index.tsv are the same numbers.
   the onset, completion, drift, box, period and displacement onset, and it
   enforces na in both directions.
 
-    certificates swept, the fourteen families other than two colours k = 5
-      5,584,546 verified, 0 failed, 0 skipped, complete.
     two colours k = 5
-      15,600,000 of 33,554,432 verified, chunks 0 to 11, 0 failed, 0 skipped.
-      Chunks 12 to 25 are on disk and unswept.
-    three colours k = 4
-      no certificates exist, so none has been verified.
+      33554432 of 33554432 verified, chunks 0 to 25, 0 failed, 0 skipped.
+    the fourteen smaller families
+      5584546 verified, 0 failed, 0 skipped.
+    three colours k = 4, both rules
+      0 verified so far; the sweep is running.
 
-  Total verified: 21,184,546 of 125,232,420 configurations, 16.9 per cent,
-  0 failures. This is a partial sweep and is called a partial sweep. The
-  README does not claim more than this file states.
+  Total verified: 39138978 of 125232420 configurations, 31.3 per cent, 0 failures. This is a
+  partial sweep and is called a partial sweep. README.md does not claim more
+  than this file states.
 
 4. THE SAMPLE, AND WHY IT IS NOT THE CENSUS
 
