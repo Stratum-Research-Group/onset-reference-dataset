@@ -9,7 +9,7 @@
 
 [![C](https://img.shields.io/badge/C-C11%20%7C%20Dual%20Implementations-00599C.svg)](code/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](code/)
-[![Dataset](https://img.shields.io/badge/Records-39.1M%2B%20Certified-2ea44f.svg)](data/records_index.tsv)
+[![Dataset](https://img.shields.io/badge/Records-125%2C232%2C420%20certified-2ea44f.svg)](https://github.com/Stratum-Research-Group/onset-reference-dataset/releases)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENCE)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/onset-reference-dataset)
 
@@ -98,9 +98,9 @@ Note what the two "total" numbers mean, because they differ and both are in the 
 (mean 2,199.955 steps per configuration, minimum 2,184 = 21 x 104); 142,621,343,688 is the sum of
 the onsets alone.
 
-## The records: one certificate per configuration, shipped compressed
+## The records: one certificate per configuration, published as release assets
 
-Every configuration's certificate is in `data/`, one gzip file per chunk, named
+Every configuration's certificate is published as a release asset, one gzip file per chunk, named
 `<family>.<chunk>.csv.gz`, for example `n2_k5.c017.csv.gz` is two colours k = 5,
 chunk 17. The compression is fixed: gzip level 6 with the timestamp and the
 original name left out of the header, so the same input gives the same bytes.
@@ -119,31 +119,34 @@ steps, `steps` the completion, `dispx,dispy` the drift over the certified window
 classification. `na` appears where a quantity is not computable, and it means
 not computable, never zero.
 
-`data/records_index.tsv` is the manifest of those files, one line per file:
+The files themselves are attached to a release on this repository's
+[releases page](https://github.com/Stratum-Research-Group/onset-reference-dataset/releases),
+not held in git, which keeps a clone small. `data/` carries the index and nothing
+else. `sh code/fetch_records.sh` downloads the newest release into `data/` and
+checks every file twice, the sha256 as published and the sha256 of the
+uncompressed records. `data/records_index.tsv` is the manifest of those files,
+one line per file:
 family, chunk, file, rows (header included), raw bytes, compressed bytes, the
 SHA-256 of the compressed file, and the SHA-256 of the uncompressed records. The
 compressed hash is the transfer check for the file as shipped. The uncompressed
 hash is what a regenerated file is checked against, because gzip's output depends
 on the zlib build while the records themselves do not.
 
-Measured sizes as committed, for the fifteen families whose records are complete:
+Measured sizes of the published set, all seventeen families, 70 files:
 
 | | bytes |
 |---|---:|
-| records, uncompressed | 2,383,923,866 |
-| records, compressed | 594,306,238 |
-| largest single compressed file | 22,298,945 |
-| files | 54 |
-| data rows | 39,139,032 |
+| records, uncompressed | 7,052,850,270 |
+| records, compressed | 1,067,370,315 |
+| largest single compressed file | 37,569,200 |
+| files | 70 |
+| data rows | 125,232,420 |
 
-Two families are not in `data/` yet: three colours k = 4, rules RRL and LLR,
-43,046,721 configurations each, of which RRL has 6,000,000 enumerated and LLR
-none. Their histograms are in `results/` and come from an earlier run; their
-certificates are absent from `data/` and are produced by
-`python3 code/ladder.py run 1 n3_k4_RRL` followed by
-`sh code/pack_records.sh n3_k4_RRL`, one chunk per call. The table above and the
-index say what is there, and nothing in this repository claims records it does
-not hold.
+All seventeen families are enumerated and all seventy files are published. The
+files are release assets, not files in git, so a fresh clone gets the code, the
+verifier, the histograms and the index, and runs `sh code/fetch_records.sh` when
+it needs the records. The table above and the index say what is published, and
+nothing in this repository claims records it does not hold.
 
 ## Verification: how much of it has actually run
 
@@ -155,16 +158,15 @@ rejects `na` where a number belongs and a number where `na` belongs.
 
 What has been swept, stated exactly rather than implied:
 
-- The fifteen complete families other than two colours k = 5: 5,584,546
-  certificates, verified 5,584,546, failed 0, skipped 0.
-- Two colours k = 5: 15,600,000 of its 33,554,432 certificates, chunks 0 to 11,
-  verified 15,600,000, failed 0, skipped 0. The rest are on disk and unswept.
-- Three colours k = 4: no certificates exist yet, so none has been verified.
+- All seventeen families: 125,232,420 certificates, verified 125,232,420,
+  failed 0, skipped 0.
+- Measured verifier wall time, summed over the runs as each chunk finished:
+  about 3,121 s on one core. 130 s is the fourteen smaller families, 2,496 s is
+  two colours k = 5, and 495 s is the two three-colour k = 4 families at
+  43,046,721 configurations each.
 
-That is 21,184,546 verified of 125,232,420 configurations in the census, 16.9 per
-cent, with 0 failures. The remaining sweeps are a matter of machine time, not of
-method, and this paragraph is rewritten when they finish. A sample is never
-reported as a sweep, and a sweep is never reported as complete before it is.
+There is no sampled or partial verification anywhere in this census. A sample is
+never reported as a sweep, and a sweep is never reported as complete before it is.
 
 ## The experiments: sampled, separate, and a signpost
 
@@ -224,7 +226,7 @@ python3 code/ladder.py run 1     # one pending chunk, in the fixed order
 python3 code/sweep.py 4          # four pending rungs, ascending
 python3 code/sample6.py run 3    # three pending k = 6 chunks
 python3 code/toolkit.py          # merges chunks, rewrites the tables
-python3 code/sample_certificates.py   # the stated sample, from the shipped records
+python3 code/sample_certificates.py   # the stated sample; run code/fetch_records.sh first
 sh code/pack_records.sh n2_k5         # recompress one family's records into data/
 ```
 

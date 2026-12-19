@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""A stated sample of certificates, drawn from the shipped compressed records.
+"""A stated sample of certificates, drawn from the published record files.
+
+Run it where the record files are: the release assets unpacked into data/ (the
+repository itself carries data/records_index.tsv, the manifest, and not the files).
 
 The rule, in full: for each family, order its chunks by chunk number and
 concatenate their data rows (the header line of each chunk is dropped). With n
