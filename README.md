@@ -36,21 +36,33 @@ classic `RL` and P = 104; the multi-colour rules and their periods are printed w
 **Multi-colour here means a turn table on a 2D box.** It is not the same object as the 3D
 24-rotations-per-colour lattice used elsewhere in this programme, and the two must not be mixed.
 
-## The dataset: complete over these families
+## The dataset: coverage, family by family
 
-| family | rule | configurations | certified | onset range | max onset | histogram SHA-256 |
+| family | rule | configurations | certified | onset range | max onset | histogram (SHA-256, first 16) |
 |---|---|---:|---:|---|---:|---|
-| two colours, k = 1..5 | RL | 33,620,498 | all | 32 .. 233,232 | 233,232 | see `results/onset_hist_n2_k*.csv`, one file per k |
-| three colours, k = 3 | RRL | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `cb40ad95...` |
-| three colours, k = 3 | LLR | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `cb40ad95...` (identical to RRL) |
-| three colours, k = 4 | RRL | 43,046,721 | 6,000,000 enumerated, 0 certificates shipped | not final: an earlier run reported 0 .. 9,032, not rebuilt | not final | none shipped |
-| three colours, k = 4 | LLR | 43,046,721 | 0 enumerated, 0 certificates shipped | not final: an earlier run reported 0 .. 8,439, not rebuilt | not final | none shipped |
-| four colours, k = 1..2 | all 16 rules | 16 x (4 + 256) = 4,160 | see `results/summary_all.txt` | earlier run, not rebuilt | earlier run | `results/summary_all.txt`, no records in `data/` |
-| four colours, k = 3 | RRRL, LLLR | 262,144 each | 260,142 | 0 .. 3,899 | 3,899 | `c5e626c3...` |
-| four colours, k = 3 | RLRL, LRLR | 262,144 each | 158,720 | 200 .. 2,804 | 2,804 | `results/summary_all.txt` |
-| four colours, k = 3 | RRLR, LLRL | 262,144 each | 0 | none within 5,000 steps | - | empty |
-| five colours, k = 3 | RRRRL | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `74aa5381...` |
-| five colours, k = 3 | LLLLR | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `74aa5381...` (identical) |
+| two colours, k = 1 | RL | 2 | 2 | 9,977 .. 9,978 | 9,978 | `hist_onset_n2_k1.csv` `9ad0aef5032e637b` |
+| two colours, k = 2 | RL | 16 | 16 | 275 .. 11,386 | 11,386 | `hist_onset_n2_k2.csv` `bb6235776d337ea5` |
+| two colours, k = 3 | RL | 512 | 512 | 200 .. 43,264 | 43,264 | `hist_onset_n2_k3.csv` `b9ff2f6382d1480b` |
+| two colours, k = 4 | RL | 65,536 | 65,536 | 155 .. 119,673 | 119,673 | `hist_onset_n2_k4.csv` `f8085fcf05637a7d` |
+| two colours, k = 5 | RL | 33,554,432 | 33,554,432 | 32 .. 233,232 | 233,232 | `hist_onset_n2_k5.csv` `19316143505a9596` |
+| three colours, k = 3 | RRL | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `hist_onset_n3_k3_RRL.csv` `587f796ec6153454` |
+| three colours, k = 3 | LLR | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `hist_onset_n3_k3_LLR.csv` `6746331384bd1e3f` |
+| three colours, k = 4 | RRL | 43,046,721 | 6,000,000 enumerated, 0 certificates shipped | not final | not final | `none yet: earlier run reported 0 .. 9,032` `-` |
+| three colours, k = 4 | LLR | 43,046,721 | 0 enumerated, 0 certificates shipped | not final | not final | `none yet: earlier run reported 0 .. 8,439` `-` |
+| four colours, k = 1..2 | all 16 rules | 16 x (4 + 256) = 4,160 | earlier run, not rebuilt | earlier run | earlier run | `no current histogram` `-` |
+| four colours, k = 3 | RRRL | 262,144 | 260,142 (2,002 capped) | 0 .. 3,899 | 3,899 | `hist_onset_n4_k3_RRRL.csv` `53b503e649259087` |
+| four colours, k = 3 | LLLR | 262,144 | 260,142 (2,002 capped) | 0 .. 3,899 | 3,899 | `hist_onset_n4_k3_LLLR.csv` `b23ee74bfa3366d8` |
+| four colours, k = 3 | RLRL | 262,144 | 158,720 (103,424 capped) | 200 .. 2,804 | 2,804 | `hist_onset_n4_k3_RLRL.csv` `05aaef012f3e6202` |
+| four colours, k = 3 | LRLR | 262,144 | 158,720 (103,424 capped) | 200 .. 2,804 | 2,804 | `hist_onset_n4_k3_LRLR.csv` `4969cd69f58849f0` |
+| four colours, k = 3 | RRLR | 262,144 | 0 | none within the step cap | - | `empty (hist_onset_n4_k3_RRLR.csv)` `50fddc35955af89d` |
+| four colours, k = 3 | LLRL | 262,144 | 0 | none within the step cap | - | `empty (hist_onset_n4_k3_LLRL.csv)` `76e88639f49361e1` |
+| five colours, k = 3 | RRRRL | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `hist_onset_n5_k3_RRRRL.csv` `d647e3cafb3ac999` |
+| five colours, k = 3 | LLLLR | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `hist_onset_n5_k3_LLLLR.csv` `40ea75046d17893f` |
+
+Every hash above is of `results/<file>`, computed with `sha256sum`. These are the current
+histograms, rebuilt from the records in `data/`. `results/onset_hist_*.csv` is the earlier run
+and is kept only for the two three-colour k = 4 families, which have no current histogram yet;
+its values are the ones labelled "earlier run" above.
 
 Full SHA-256 values are in `results/results_checksums.json`, `results/checksums_five_colour.txt`
 and `results/checksums_three_colour_k4.txt`. The per-dataset table with certified, capped,
