@@ -1,4 +1,21 @@
-# Langton-ant highway onsets
+<p align="center">
+  <img src="assets/onset_reference_dataset_logo.jpg" alt="Onset Reference Dataset — Stratum Research Group" width="700" />
+</p>
+
+# Onset Reference Dataset
+
+**Exhaustive Langton-Ant Highway Onset Census, Certificates & Verification Harness**  
+*Developed and maintained by **Stratum Research Group**.*
+
+[![C](https://img.shields.io/badge/C-C11%20%7C%20Dual%20Implementations-00599C.svg)](code/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](code/)
+[![Dataset](https://img.shields.io/badge/Records-39.1M%2B%20Certified-2ea44f.svg)](data/records_index.tsv)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENCE)
+[![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/onset-reference-dataset)
+
+---
+
+## Overview
 
 Two halves, and the front of this file says which is which.
 
