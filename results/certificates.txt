@@ -94,9 +94,9 @@ CONFIGURATION n2_k5
   CENSUS MAXIMUM ONSET     233,232
   smallest onset           32
   distinct onsets          75,898
-  histogram file           results/onset_hist_n2_k5.csv
-  histogram sha256         de91bd78e40d7f4985725c74966d4d11a4ed4ee221352a0ce4bf990740998584
-  run records              34 chunk summaries, out/n2_k5/c000_summary.txt to out/n2_k5/tail_33500000_33554432_summary.txt
+  histogram file           results/hist_onset_n2_k5.csv
+  histogram sha256         19316143505a959696767597c7dcdc3f4382196a5bf0033951b7cf2386a8a03a
+  run records              26 chunk summaries, out/n2_k5/c000_summary.txt to out/n2_k5/c025_summary.txt
   run record hashes        listed in results/certificates.json
 
 CONFIGURATION n3_k1_LLL
@@ -366,8 +366,8 @@ CONFIGURATION n3_k3_LLR
   CENSUS MAXIMUM ONSET     3,383
   smallest onset           0
   distinct onsets          871
-  histogram file           results/n3_k3_LLR_hist.csv
-  histogram sha256         cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+  histogram file           results/hist_onset_n3_k3_LLR.csv
+  histogram sha256         6746331384bd1e3f36ae9c166ee3518dd85f8c7461db609216cb6b0ea094be8c
   run record               out/mc/n3_k3_LLR_summary.txt
   run record sha256        6bd01a698e82a07ef463bbe6b86448cca1ba3b33252335c83a34894399215fee
 
@@ -440,8 +440,8 @@ CONFIGURATION n3_k3_RRL
   CENSUS MAXIMUM ONSET     3,383
   smallest onset           0
   distinct onsets          871
-  histogram file           results/n3_k3_RRL_hist.csv
-  histogram sha256         cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+  histogram file           results/hist_onset_n3_k3_RRL.csv
+  histogram sha256         587f796ec61534544c4851289681f047a2c640c9e7f82479f9fc8080ba1519a0
   run record               out/mc/n3_k3_RRL_summary.txt
   run record sha256        e7aff04d9815fc96b52278f292faf01d3effd7fc20c8a2da44c95ef1c95c0b26
 
@@ -472,8 +472,8 @@ CONFIGURATION n3_k4_LLR
   CENSUS MAXIMUM ONSET     8,439
   smallest onset           0
   distinct onsets          4,836
-  histogram file           results/onset_hist_n3_k4_LLR.csv
-  histogram sha256         dba95aecfce8fb0f99452c6fac49e5e071b80cb1bdc616ecb442f6e539131726
+  histogram file           results/hist_onset_n3_k4_LLR.csv
+  histogram sha256         e13d0e0fb8f183ceb56f1b9566cdf2c750ca59fbad5d6506878e8c2e3bf3f7f2
   run records              8 chunk summaries, out/n3_k4_LLR/c000_summary.txt to out/n3_k4_LLR/c007_summary.txt
   run record hashes        listed in results/certificates.json
 
@@ -490,8 +490,8 @@ CONFIGURATION n3_k4_RRL
   CENSUS MAXIMUM ONSET     9,032
   smallest onset           0
   distinct onsets          4,808
-  histogram file           results/onset_hist_n3_k4_RRL.csv
-  histogram sha256         1c0afdd8952c641ff52923fb5b1d4a39b36d0f10745e59b6d2122c28a2aea78f
+  histogram file           results/hist_onset_n3_k4_RRL.csv
+  histogram sha256         1b26b079ff3261f7dc40d1462223f79974d9fff1aec1ba56ea372173c3a7894d
   run records              8 chunk summaries, out/n3_k4_RRL/c000_summary.txt to out/n3_k4_RRL/c007_summary.txt
   run record hashes        listed in results/certificates.json
 
@@ -996,8 +996,8 @@ CONFIGURATION n4_k3_LLLR
   CENSUS MAXIMUM ONSET     3,899
   smallest onset           0
   distinct onsets          2,224
-  histogram file           results/n4_k3_LLLR_hist.csv
-  histogram sha256         c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+  histogram file           results/hist_onset_n4_k3_LLLR.csv
+  histogram sha256         b23ee74bfa3366d880667bf08273fab08dfd9a83a018f5427ee7d9e029e893b8
   cap-raise sample        results/cap_raise_n4_k3.txt: of the 2,002 configurations that hit the 5,000-step cap, 35 certified at 5,000,000 steps and 1,967 left the grid without a period
   run record               out/mc/n4_k3_LLLR_summary.txt
   run record sha256        39a17dfaf7451dd33dc22072cd3dacdd090a09a412122cb7677d32e2b3040571
@@ -1030,8 +1030,8 @@ CONFIGURATION n4_k3_LRLR
   CENSUS MAXIMUM ONSET     2,804
   smallest onset           200
   distinct onsets          261
-  histogram file           results/n4_k3_LRLR_hist.csv
-  histogram sha256         15568372e44d9c3f8a6e44e3083fa591c53d557a612d0f273aeb11e5d26bc811
+  histogram file           results/hist_onset_n4_k3_LRLR.csv
+  histogram sha256         4969cd69f58849f0037ccbb260dcf4543e945d0d9cad50f4b4cc5770817b5d5f
   cap-raise sample        results/cap_raise_n4_k3.txt: all 5,000 sampled configurations certified at a 5,000,000-step cap, so this rule settles and the 5,000-step cap was binding
   run record               out/mc/n4_k3_LRLR_summary.txt
   run record sha256        16e977f3a90d77ba9387cb5055c94e0c03fefc6b403f3b4bfd507d5bb0fd48f7
@@ -1049,8 +1049,8 @@ CONFIGURATION n4_k3_RLRL
   CENSUS MAXIMUM ONSET     2,804
   smallest onset           200
   distinct onsets          261
-  histogram file           results/n4_k3_RLRL_hist.csv
-  histogram sha256         15568372e44d9c3f8a6e44e3083fa591c53d557a612d0f273aeb11e5d26bc811
+  histogram file           results/hist_onset_n4_k3_RLRL.csv
+  histogram sha256         05aaef012f3e62021427a5687caf51f0d94b01eb1edf5267fb1c7ede92ebffd7
   cap-raise sample        results/cap_raise_n4_k3.txt: all 5,000 sampled configurations certified at a 5,000,000-step cap, so this rule settles and the 5,000-step cap was binding
   run record               out/mc/n4_k3_RLRL_summary.txt
   run record sha256        9ad4cfe482bb41e19c379eec8a17d9abf4c404e62b2bbdeed0fe95082e66de43
@@ -1083,8 +1083,8 @@ CONFIGURATION n4_k3_RRRL
   CENSUS MAXIMUM ONSET     3,899
   smallest onset           0
   distinct onsets          2,224
-  histogram file           results/n4_k3_RRRL_hist.csv
-  histogram sha256         c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+  histogram file           results/hist_onset_n4_k3_RRRL.csv
+  histogram sha256         53b503e6492590878894e8ed4e220eeecaddb8a3d9dfbfda33dd4563f4cd303b
   cap-raise sample        results/cap_raise_n4_k3.txt: of the 2,002 configurations that hit the 5,000-step cap, 35 certified at 5,000,000 steps and 1,967 left the grid without a period
   run record               out/mc/n4_k3_RRRL_summary.txt
   run record sha256        e496703ce926c8e28704d7fa38b55b7e5cd7f4dfa1b254f036e87abc7e42677f
@@ -1102,8 +1102,8 @@ CONFIGURATION n5_k3_LLLLR
   CENSUS MAXIMUM ONSET     14,151
   smallest onset           0
   distinct onsets          4,827
-  histogram file           results/onset_hist_n5_k3_LLLLR.csv
-  histogram sha256         74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0
+  histogram file           results/hist_onset_n5_k3_LLLLR.csv
+  histogram sha256         40ea75046d17893f2befad1b8a2e0b84ca833380b289f6a69a7a3d1f882ea366
   run records              8 chunk summaries, out/n5_k3_LLLLR/c000_summary.txt to out/n5_k3_LLLLR/c007_summary.txt
   run record hashes        listed in results/certificates.json
 
@@ -1120,8 +1120,8 @@ CONFIGURATION n5_k3_RRRRL
   CENSUS MAXIMUM ONSET     14,151
   smallest onset           0
   distinct onsets          4,827
-  histogram file           results/onset_hist_n5_k3_RRRRL.csv
-  histogram sha256         74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0
+  histogram file           results/hist_onset_n5_k3_RRRRL.csv
+  histogram sha256         d647e3cafb3ac999051d8c2eb99bdefe0c31bd31528ebe2347e5fddd588f7ec3
   run records              8 chunk summaries, out/n5_k3_RRRRL/c000_summary.txt to out/n5_k3_RRRRL/c007_summary.txt
   run record hashes        listed in results/certificates.json
 

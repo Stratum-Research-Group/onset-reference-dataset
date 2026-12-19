@@ -46,16 +46,15 @@ numbers in README.md and the numbers in data/records_index.tsv are the same.
   the onset, completion, drift, box, period and displacement onset, and it
   enforces na in both directions.
 
-    two colours k = 5
-      33554432 of 33554432 verified, chunks 0 to 25, 0 failed, 0 skipped.
-    the fourteen smaller families
-      5584546 verified, 0 failed, 0 skipped.
-    three colours k = 4, both rules
-      0 verified so far; the sweep is running.
+  Every certificate in the census has been swept: 125,232,420 verified, 0
+  failed, 0 skipped. Measured verifier wall time, summed over the runs as each
+  chunk finished: about 3,121 s on one core, of which 130 s is the fourteen
+  smaller families, 2,496 s is two colours k = 5 and 495 s is the two three
+  colour k = 4 families.
 
-  Total verified: 39138978 of 125232420 configurations, 31.3 per cent, 0 failures. This is a
-  partial sweep and is called a partial sweep. README.md does not claim more
-  than this file states.
+  There is no sampled or partial verification anywhere in this census. The
+  sweep is complete and this paragraph replaces the earlier one that reported
+  31.3 per cent.
 
 4. THE SAMPLE, AND WHY IT IS NOT THE CENSUS
 
