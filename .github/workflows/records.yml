@@ -139,6 +139,11 @@ jobs:
     needs: chunk
     if: ${{ inputs.publish }}
     runs-on: ubuntu-latest
+    # gh release create needs a write token; the default GITHUB_TOKEN is read-only
+    # here, which failed the first run with HTTP 403 Resource not accessible by
+    # integration. Scoped to this job so the 70 chunk jobs stay read-only.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 

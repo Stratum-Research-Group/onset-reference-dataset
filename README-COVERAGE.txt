@@ -81,3 +81,65 @@ numbers in README.md and the numbers in data/records_index.tsv are the same.
   verifier accepts; it is drawn from the same files the release publishes. It establishes
   nothing about the rows it does not contain. Every count in this file comes
   from the records themselves, which hold every configuration in the family.
+
+5. SYMMETRY: HOW MANY OF THE SEVENTEEN ARE THE SAME OBJECT
+
+  Wolfram's 256 elementary rules reduce to 88 under left-right reflection and
+  colour complement. The same question for these families has a different
+  answer, and the definitions settle most of it before any data is looked at.
+
+  Complement is not available. These families are colourings of the k by k box
+  with every other cell colour 0. Complementing a colouring also complements the
+  exterior, which becomes colour N-1, and that is a different object from the
+  family of the reversed rule, whose exterior is colour 0. The ant leaves the
+  box, so the exterior is not decoration. The histograms agree: the one pair
+  complement would merge, n4_k3_RLRL and n4_k3_LRLR, has identical onset,
+  completion, displacement onset, period and class histograms but a different
+  drift histogram, which is what a mirror does and what a complement does not.
+
+  Mirror survives, but only for odd k. Reflecting in x = 0 reverses orientation,
+  so L and R swap, and it maps the box onto itself while keeping the ant's cell
+  only when k is odd: the box is -floor(k/2) .. floor(k/2) for odd k but
+  -k/2 .. k/2-1 for even k, whose centre is not the ant's cell. For even k the
+  reflection that maps the box onto itself sends (0,0) to (-1,0).
+
+  Orbits under the mirror: twelve. Seventeen families, twelve inequivalent
+  objects.
+
+    family        rule    maps to
+    n2_k1         RL      itself (mirror gives LR, not enumerated)
+    n2_k2         RL      itself (k even, and the mirror gives LR, not enumerated)
+    n2_k3         RL      itself (mirror gives LR, not enumerated)
+    n2_k4         RL      itself (k even, and the mirror gives LR, not enumerated)
+    n2_k5         RL      itself (mirror gives LR, not enumerated)
+    n3_k3_RRL     RRL     n3_k3_LLR, under the mirror
+    n3_k3_LLR     LLR     n3_k3_RRL, under the mirror
+    n3_k4_RRL     RRL     itself (k even: the mirror is not a symmetry here)
+    n3_k4_LLR     LLR     itself (k even: the mirror is not a symmetry here)
+    n4_k3_RRRL    RRRL    n4_k3_LLLR, under the mirror
+    n4_k3_LLLR    LLLR    n4_k3_RRRL, under the mirror
+    n4_k3_RLRL    RLRL    n4_k3_LRLR, under the mirror
+    n4_k3_LRLR    LRLR    n4_k3_RLRL, under the mirror
+    n4_k3_RRLR    RRLR    n4_k3_LLRL, under the mirror
+    n4_k3_LLRL    LLRL    n4_k3_RRLR, under the mirror
+    n5_k3_RRRRL   RRRRL   n5_k3_LLLLR, under the mirror
+    n5_k3_LLLLR   LLLLR   n5_k3_RRRRL, under the mirror
+
+  Demonstrated, not assumed. For each of the four odd-k pairs the onset,
+  completion, displacement onset, period and class histograms are identical, and
+  the drift histogram of one equals the other after (dx,dy) -> (-dx,dy). For the
+  even-k pair the same test fails: n3_k4_RRL runs 0 .. 9,032 and n3_k4_LLR
+  0 .. 8,439, so the mirror is not a symmetry there and the two are genuinely
+  distinct objects. `python3 code/symmetry.py` recomputes the mapping from the
+  rule definitions and repeats every check, writing results/symmetry.txt.
+
+  A second measurement, on the rule pair itself rather than on a pair inside the
+  census: the LR family was enumerated at k = 3 and k = 4 and compared with RL.
+  At k = 3 the onset histograms are identical; at k = 4 they differ, 0 .. 87,588
+  against 0 .. 119,673. The k = 3 equality is the mirror at work, because
+  mirror(RL) = LR and k is odd. At k = 4 the mirror is unavailable and complement
+  fails on a direct measurement, not only on the argument about the exterior.
+
+  The counts are unchanged by any of this. The census still holds 125,232,420
+  configurations in seventeen families; what the symmetry says is that those
+  seventeen families describe twelve distinct objects.

@@ -1,0 +1,83 @@
+SYMMETRY OF THE SEVENTEEN FAMILIES
+
+group: identity, complement (rule reversed), mirror (L and R swapped),
+and their composition. Mirror applies only for odd k; see the header of
+code/symmetry.py for why the even-k box has no such symmetry.
+
+family       rule   k  ncol  images inside the census
+n2_k1        RL     1  2     identity->RL = n2_k1; complement->LR (outside); mirror->LR (outside); complement+mirror->RL = n2_k1
+n2_k2        RL     2  2     identity->RL = n2_k2; complement->LR (outside); mirror->LR (not a symmetry: even k); complement+mirror->RL = n2_k2
+n2_k3        RL     3  2     identity->RL = n2_k3; complement->LR (outside); mirror->LR (outside); complement+mirror->RL = n2_k3
+n2_k4        RL     4  2     identity->RL = n2_k4; complement->LR (outside); mirror->LR (not a symmetry: even k); complement+mirror->RL = n2_k4
+n2_k5        RL     5  2     identity->RL = n2_k5; complement->LR (outside); mirror->LR (outside); complement+mirror->RL = n2_k5
+n3_k3_RRL    RRL    3  3     identity->RRL = n3_k3_RRL; complement->LRR (outside); mirror->LLR = n3_k3_LLR; complement+mirror->RLL (outside)
+n3_k3_LLR    LLR    3  3     identity->LLR = n3_k3_LLR; complement->RLL (outside); mirror->RRL = n3_k3_RRL; complement+mirror->LRR (outside)
+n3_k4_RRL    RRL    4  3     identity->RRL = n3_k4_RRL; complement->LRR (outside); mirror->LLR (not a symmetry: even k); complement+mirror->RLL (outside)
+n3_k4_LLR    LLR    4  3     identity->LLR = n3_k4_LLR; complement->RLL (outside); mirror->RRL (not a symmetry: even k); complement+mirror->LRR (outside)
+n4_k3_RRRL   RRRL   3  4     identity->RRRL = n4_k3_RRRL; complement->LRRR (outside); mirror->LLLR = n4_k3_LLLR; complement+mirror->RLLL (outside)
+n4_k3_LLLR   LLLR   3  4     identity->LLLR = n4_k3_LLLR; complement->RLLL (outside); mirror->RRRL = n4_k3_RRRL; complement+mirror->LRRR (outside)
+n4_k3_RLRL   RLRL   3  4     identity->RLRL = n4_k3_RLRL; complement->LRLR = n4_k3_LRLR; mirror->LRLR = n4_k3_LRLR; complement+mirror->RLRL = n4_k3_RLRL
+n4_k3_LRLR   LRLR   3  4     identity->LRLR = n4_k3_LRLR; complement->RLRL = n4_k3_RLRL; mirror->RLRL = n4_k3_RLRL; complement+mirror->LRLR = n4_k3_LRLR
+n4_k3_RRLR   RRLR   3  4     identity->RRLR = n4_k3_RRLR; complement->RLRR (outside); mirror->LLRL = n4_k3_LLRL; complement+mirror->LRLL (outside)
+n4_k3_LLRL   LLRL   3  4     identity->LLRL = n4_k3_LLRL; complement->LRLL (outside); mirror->RRLR = n4_k3_RRLR; complement+mirror->RLRR (outside)
+n5_k3_RRRRL  RRRRL  3  5     identity->RRRRL = n5_k3_RRRRL; complement->LRRRR (outside); mirror->LLLLR = n5_k3_LLLLR; complement+mirror->RLLLL (outside)
+n5_k3_LLLLR  LLLLR  3  5     identity->LLLLR = n5_k3_LLLLR; complement->RLLLL (outside); mirror->RRRRL = n5_k3_RRRRL; complement+mirror->LRRRR (outside)
+
+ORBITS
+  Under the mirror, the only element that survives the definitions, and only
+  for odd k. Complement would merge no pair that the mirror does not already
+  merge, and it is refuted below where it would.
+  17 families fall into 12 orbits: 12 inequivalent objects.
+  n2_k1
+  n2_k2
+  n2_k3
+  n2_k4
+  n2_k5
+  n3_k3_LLR, n3_k3_RRL
+  n3_k4_RRL
+  n3_k4_LLR
+  n4_k3_LLLR, n4_k3_RRRL
+  n4_k3_LRLR, n4_k3_RLRL
+  n4_k3_LLRL, n4_k3_RRLR
+  n5_k3_LLLLR, n5_k3_RRRRL
+
+DEMONSTRATION FROM THE HISTOGRAMS
+Each element makes a different prediction, and the histograms can tell them
+apart. Complement: every statistic identical, drift included, because the
+ant's path is unchanged. Mirror: onset, completion, displacement onset,
+period and class identical, and the drift equal after (dx,dy)->(-dx,dy).
+A pair is tested against every element that maps one rule onto the other.
+
+n3_k3_RRL    n3_k3_LLR    k=3  mapped by: mirror
+    as mirror             consistent  -> onset same, completion same, disp_onset same, period same, class same, drift same
+n3_k4_RRL    n3_k4_LLR    k=4  mapped by: mirror
+    as mirror             refuted  -> onset DIFFER, completion DIFFER, disp_onset DIFFER, period same, class same, drift DIFFER
+n4_k3_RRRL   n4_k3_LLLR   k=3  mapped by: mirror
+    as mirror             consistent  -> onset same, completion same, disp_onset same, period same, class same, drift same
+n4_k3_RLRL   n4_k3_LRLR   k=3  mapped by: complement, mirror
+    as complement         refuted  -> onset same, completion same, disp_onset same, period same, class same, drift DIFFER
+    as mirror             consistent  -> onset same, completion same, disp_onset same, period same, class same, drift same
+n4_k3_RRLR   n4_k3_LLRL   k=3  mapped by: mirror
+    as mirror             consistent  -> onset same, completion same, disp_onset same, period same, class same, drift same
+n5_k3_RRRRL  n5_k3_LLLLR  k=3  mapped by: mirror
+    as mirror             consistent  -> onset same, completion same, disp_onset same, period same, class same, drift same
+
+CONTROL: the even-k case, where the mirror is not a symmetry of the family
+because the box centre is not the ant's cell. The mirror maps the rule, so
+the histograms are the test of whether the map is real.
+n3_k4_RRL    n3_k4_LLR    mirror prediction fails: onset DIFFER, completion DIFFER, disp_onset DIFFER, period same, class same, drift DIFFER
+    onset ranges: n3_k4_RRL 0 .. 9032, n3_k4_LLR 0 .. 8439
+
+SECOND CONTROL: enumerate the LR family itself and compare it with RL.
+Complement maps the RL family to the LR family, so if complement were a
+symmetry of these families the two would have identical histograms. The
+mirror also maps RL to LR, but only for odd k, so the two k values separate
+the two explanations.
+  k=3: LR and RL onset histograms identical
+  k=4: LR and RL onset histograms differ
+  For k = 3 the equality is the mirror doing the work, since mirror(RL) = LR
+  and k is odd. For k = 4 the mirror is not available and the two differ,
+  which is complement failing on a direct measurement rather than an
+  argument about the exterior.
+
+7 element-predictions tested against the histograms.
