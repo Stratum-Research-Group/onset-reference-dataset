@@ -1,0 +1,8 @@
+# schema 2
+# family n2_k3  ncol 2  k 3  rule RL  period 104  cap 5000000  grid 4096
+# enumeration bounds lo 0 hi 512 (exhaustive, nothing sampled)
+# configurations counted 512 of 512 (complete)
+# statistic class: terminal classification
+# a configuration for which the statistic is not computable is counted under na
+class,count
+highway,512

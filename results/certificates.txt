@@ -1,0 +1,1127 @@
+PER-CONFIGURATION CERTIFICATES
+N. Mynhardt / built with Instinct, 15 December 2026
+
+One record per configuration. Every figure names the file it was read from and
+that file's sha256, so a reader can recompute it without trusting this document.
+Period: the period used for each configuration is the one recorded in that rule's own run summary, out/mc/<name>_summary.txt. Periods are per rule and not interchangeable (RRRL and LLLR 52, RLRL and LRLR 104, RRLR and LLRL 384, three-colour RRL and LLR 18); running a rule at a neighbouring rule's period returns a plausible wrong answer.
+
+"Covered" is certified plus capped plus boundary plus nontravelling; it equals the
+size of the space when the enumeration is complete, and the record says so when it
+does not.
+
+CONFIGURATION val_k1
+  colours 2, board 1x1, rule RL, period 104
+  configurations in space  2  (2^1)
+  covered                  2 of 2  complete
+  certified                2
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000,000
+  executed steps           24,673
+  CENSUS MAXIMUM ONSET     9,978
+  smallest onset           9,977
+  distinct onsets          2
+  histogram file           out/val_k1_hist.csv
+  histogram sha256         413e046a2c5ad0105e01560589a9a0e0a318329ffa7c197af6378996dc1f0a2d
+  run record               out/val_k1_summary.txt
+  run record sha256        fc99a9ffe234eda5df8cf22583ee71c131dac15a65ae8f1827a4b2971f7d52e8
+
+CONFIGURATION val_k2
+  colours 2, board 2x2, rule RL, period 104
+  configurations in space  16  (2^4)
+  covered                  16 of 16  complete
+  certified                16
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000,000
+  executed steps           153,512
+  CENSUS MAXIMUM ONSET     11,386
+  smallest onset           275
+  distinct onsets          16
+  histogram file           out/val_k2_hist.csv
+  histogram sha256         f7f887f3ecfd0fb53626b7ee26f938969861aa0e855eb69e9b759e15ba9a1ffc
+  run record               out/val_k2_summary.txt
+  run record sha256        01e7bae7c84d6ee27c736cd7165839bf17c9860b0f2f81e32bf557fdb6951918
+
+CONFIGURATION val_k3
+  colours 2, board 3x3, rule RL, period 104
+  configurations in space  512  (2^9)
+  covered                  512 of 512  complete
+  certified                512
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000,000
+  executed steps           3,346,179
+  CENSUS MAXIMUM ONSET     43,264
+  smallest onset           200
+  distinct onsets          461
+  histogram file           out/val_k3_hist.csv
+  histogram sha256         e983636c48c5883d611f64cc4a4cabd3590555a47ae7917734f5c40381039853
+  run record               out/val_k3_summary.txt
+  run record sha256        990f0fff3dc3b9c96f10a14d00ed3e2440a6c04f3b73b2b216fcaf724afd656d
+
+CONFIGURATION val_k4
+  colours 2, board 4x4, rule RL, period 104
+  configurations in space  65,536  (2^16)
+  covered                  65,536 of 65,536  complete
+  certified                65,536
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000,000
+  executed steps           392,952,806
+  CENSUS MAXIMUM ONSET     119,673
+  smallest onset           155
+  distinct onsets          13,802
+  histogram file           out/val_k4_hist.csv
+  histogram sha256         5d490028f03d9c3f6442c4dd07784de43547f1a83e26fcec9ef51a18f252f211
+  run record               out/val_k4_summary.txt
+  run record sha256        23d32bbe2fc26aab56bf9d483f7b8d638dd50fbdb5aad47263d8413c3f8c7d89
+
+CONFIGURATION n2_k5
+  colours 2, board 5x5, rule RL, period 104
+  configurations in space  33,554,432  (2^25)
+  covered                  33,554,432 of 33,554,432  complete
+  certified                33,554,432
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000,000
+  executed steps           216,439,582,470
+  CENSUS MAXIMUM ONSET     233,232
+  smallest onset           32
+  distinct onsets          75,898
+  histogram file           results/onset_hist_n2_k5.csv
+  histogram sha256         de91bd78e40d7f4985725c74966d4d11a4ed4ee221352a0ce4bf990740998584
+  run records              34 chunk summaries, out/n2_k5/c000_summary.txt to out/n2_k5/tail_33500000_33554432_summary.txt
+  run record hashes        listed in results/certificates.json
+
+CONFIGURATION n3_k1_LLL
+  colours 3, board 1x1, rule LLL, period 1
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            3
+  step cap                 20,000
+  executed steps           60,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k1_LLL_summary.txt
+  run record sha256        af56e051f86616ef66d63b36b97305e2c9a5514e86ec3b20d4bd4e4502e883d4
+
+CONFIGURATION n3_k1_LLR
+  colours 3, board 1x1, rule LLR, period 18
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                3
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           1,249
+  CENSUS MAXIMUM ONSET     40
+  smallest onset           12
+  distinct onsets          3
+  histogram file           out/n3_k1_LLR__hist.csv
+  histogram sha256         09ac2bd3ee790fe2b3d7a379211639aeb7ca096438f03d142873a97ced451dcf
+  run record               out/mc/n3_k1_LLR_summary.txt
+  run record sha256        58f1d79080dde3e8c107e0c66e0e19cf6c817f24f4da73524e5177d4b5ce94b4
+
+CONFIGURATION n3_k1_LRL
+  colours 3, board 1x1, rule LRL, period 104
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                0
+  hit the step cap         3
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           60,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k1_LRL_summary.txt
+  run record sha256        be87f14a28fd2282a77c06e2bbe8d81ac12902ec712b2a1ea987a0e21d5b5285
+
+CONFIGURATION n3_k1_LRR
+  colours 3, board 1x1, rule LRR, period 104
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                0
+  hit the step cap         3
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           60,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k1_LRR_summary.txt
+  run record sha256        1f5d1d209d8dac5ac4ab27259122fd6c5ae558e03f9d4b30218e6a2980c629a5
+
+CONFIGURATION n3_k1_RLL
+  colours 3, board 1x1, rule RLL, period 104
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                0
+  hit the step cap         3
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           60,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k1_RLL_summary.txt
+  run record sha256        1539807765282887528bffe8c8f381efbc5a4efb4a62fda7a4323f644e09c372
+
+CONFIGURATION n3_k1_RLR
+  colours 3, board 1x1, rule RLR, period 104
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                0
+  hit the step cap         3
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           60,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k1_RLR_summary.txt
+  run record sha256        1ccba82b298e3fb09d11d0cb02181060ecb8ca59eb775b0d6a0e38bcbfde0f80
+
+CONFIGURATION n3_k1_RRL
+  colours 3, board 1x1, rule RRL, period 18
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                3
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           1,249
+  CENSUS MAXIMUM ONSET     40
+  smallest onset           12
+  distinct onsets          3
+  histogram file           out/n3_k1_RRL__hist.csv
+  histogram sha256         09ac2bd3ee790fe2b3d7a379211639aeb7ca096438f03d142873a97ced451dcf
+  run record               out/mc/n3_k1_RRL_summary.txt
+  run record sha256        b9934b9b3e8343735eff54924ccb04ee71235197c10669b321b58fced080b82d
+
+CONFIGURATION n3_k1_RRR
+  colours 3, board 1x1, rule RRR, period 1
+  configurations in space  3  (3^1)
+  covered                  3 of 3  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            3
+  step cap                 20,000
+  executed steps           60,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k1_RRR_summary.txt
+  run record sha256        d3b3056fc3756437c9854a49d20ebfb20a8b41ff21a8b770b91b1f45fa6761d9
+
+CONFIGURATION n3_k2_LLL
+  colours 3, board 2x2, rule LLL, period 1
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            81
+  step cap                 20,000
+  executed steps           1,620,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k2_LLL_summary.txt
+  run record sha256        4489ec834275f3716525f2ac19461b434be88f09bffa5fd9e5e8a545ac79eed3
+
+CONFIGURATION n3_k2_LLR
+  colours 3, board 2x2, rule LLR, period 18
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                81
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           35,652
+  CENSUS MAXIMUM ONSET     1,253
+  smallest onset           8
+  distinct onsets          21
+  histogram file           out/n3_k2_LLR__hist.csv
+  histogram sha256         23a4c04019fa5dbe4db920b692bc09478c58adff236631bb307916e5740428ac
+  run record               out/mc/n3_k2_LLR_summary.txt
+  run record sha256        a3f2bf2209b87a44eaad8ee7804f24db9fc460a0f00489a8ae6f77dc28e1c1c0
+
+CONFIGURATION n3_k2_LRL
+  colours 3, board 2x2, rule LRL, period 104
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                0
+  hit the step cap         81
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           1,620,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k2_LRL_summary.txt
+  run record sha256        70a2f574a83af9f0e0d3bb3bfbf77e4b13c75114d4307f9def5bf784b426c443
+
+CONFIGURATION n3_k2_LRR
+  colours 3, board 2x2, rule LRR, period 104
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                0
+  hit the step cap         81
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           1,620,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k2_LRR_summary.txt
+  run record sha256        473577df74b0da98043f42a08f9d39d2224b37e0d15ff4bfb3216ed29ecd9a2e
+
+CONFIGURATION n3_k2_RLL
+  colours 3, board 2x2, rule RLL, period 104
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                0
+  hit the step cap         81
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           1,620,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k2_RLL_summary.txt
+  run record sha256        0ed30d9269a9d13863b13c08f8eee5335fb75dd2f57c05a3c05294a8fab8b714
+
+CONFIGURATION n3_k2_RLR
+  colours 3, board 2x2, rule RLR, period 104
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                0
+  hit the step cap         81
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           1,620,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k2_RLR_summary.txt
+  run record sha256        8365a7dbb8ac9cc938f6d5536ad70466f5c2988fbb02b9b65bf1ee79f94203f5
+
+CONFIGURATION n3_k2_RRL
+  colours 3, board 2x2, rule RRL, period 18
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                81
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           34,361
+  CENSUS MAXIMUM ONSET     94
+  smallest onset           0
+  distinct onsets          49
+  histogram file           out/n3_k2_RRL__hist.csv
+  histogram sha256         336c97107c7189e33d668a14ad5482ed5a0960c7fefe0a71b11dca16fcf5726c
+  run record               out/mc/n3_k2_RRL_summary.txt
+  run record sha256        b12a65f2d54067c00f96e348ba50e3674a7c795b257691a519c409c21fda423b
+
+CONFIGURATION n3_k2_RRR
+  colours 3, board 2x2, rule RRR, period 1
+  configurations in space  81  (3^4)
+  covered                  81 of 81  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            81
+  step cap                 20,000
+  executed steps           1,620,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k2_RRR_summary.txt
+  run record sha256        a15b1c704ba533f6d04aa9630a8623838628957660bf0882d2fd418f5b65c8c5
+
+CONFIGURATION n3_k3_LLL
+  colours 3, board 3x3, rule LLL, period 1
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            19,683
+  step cap                 20,000
+  executed steps           393,660,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k3_LLL_summary.txt
+  run record sha256        4cfe91375eff323d77fcdc08d19fb9364577b258989f9ec0750206bba745858b
+
+CONFIGURATION n3_k3_LLR
+  colours 3, board 3x3, rule LLR, period 18
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                19,683
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           9,485,969
+  CENSUS MAXIMUM ONSET     3,383
+  smallest onset           0
+  distinct onsets          871
+  histogram file           results/n3_k3_LLR_hist.csv
+  histogram sha256         cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+  run record               out/mc/n3_k3_LLR_summary.txt
+  run record sha256        6bd01a698e82a07ef463bbe6b86448cca1ba3b33252335c83a34894399215fee
+
+CONFIGURATION n3_k3_LRL
+  colours 3, board 3x3, rule LRL, period 104
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                0
+  hit the step cap         19,683
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           393,660,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k3_LRL_summary.txt
+  run record sha256        e578221ec104429b1319c9f8a17310be73517dba0b2f8e59f914680efb7f7c90
+
+CONFIGURATION n3_k3_LRR
+  colours 3, board 3x3, rule LRR, period 104
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                0
+  hit the step cap         19,683
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           393,660,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k3_LRR_summary.txt
+  run record sha256        e084695c9e44e58993e104d79d7a42859a58e54a72f34770419e34551d018e05
+
+CONFIGURATION n3_k3_RLL
+  colours 3, board 3x3, rule RLL, period 104
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                0
+  hit the step cap         19,683
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           393,660,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k3_RLL_summary.txt
+  run record sha256        937b7f0ec89607a234646294f184e3998bc101131a7789f1d225bb9070f63e36
+
+CONFIGURATION n3_k3_RLR
+  colours 3, board 3x3, rule RLR, period 104
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                0
+  hit the step cap         19,683
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           393,660,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k3_RLR_summary.txt
+  run record sha256        5c290a38b20efdefcd3cb210fa422e494095472eeab947d63d080e20debd0cad
+
+CONFIGURATION n3_k3_RRL
+  colours 3, board 3x3, rule RRL, period 18
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                19,683
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           9,485,969
+  CENSUS MAXIMUM ONSET     3,383
+  smallest onset           0
+  distinct onsets          871
+  histogram file           results/n3_k3_RRL_hist.csv
+  histogram sha256         cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+  run record               out/mc/n3_k3_RRL_summary.txt
+  run record sha256        e7aff04d9815fc96b52278f292faf01d3effd7fc20c8a2da44c95ef1c95c0b26
+
+CONFIGURATION n3_k3_RRR
+  colours 3, board 3x3, rule RRR, period 1
+  configurations in space  19,683  (3^9)
+  covered                  19,683 of 19,683  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            19,683
+  step cap                 20,000
+  executed steps           393,660,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n3_k3_RRR_summary.txt
+  run record sha256        c09e8c31eba29f60a9469367173541e8560eba474a268cca594dc1646f18b186
+
+CONFIGURATION n3_k4_LLR
+  colours 3, board 4x4, rule LLR, period 18
+  configurations in space  43,046,721  (3^16)
+  covered                  43,046,721 of 43,046,721  complete
+  certified                43,046,721
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           21,412,657,186
+  CENSUS MAXIMUM ONSET     8,439
+  smallest onset           0
+  distinct onsets          4,836
+  histogram file           results/onset_hist_n3_k4_LLR.csv
+  histogram sha256         dba95aecfce8fb0f99452c6fac49e5e071b80cb1bdc616ecb442f6e539131726
+  run records              8 chunk summaries, out/n3_k4_LLR/c000_summary.txt to out/n3_k4_LLR/c007_summary.txt
+  run record hashes        listed in results/certificates.json
+
+CONFIGURATION n3_k4_RRL
+  colours 3, board 4x4, rule RRL, period 18
+  configurations in space  43,046,721  (3^16)
+  covered                  43,046,721 of 43,046,721  complete
+  certified                43,046,721
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           21,202,816,381
+  CENSUS MAXIMUM ONSET     9,032
+  smallest onset           0
+  distinct onsets          4,808
+  histogram file           results/onset_hist_n3_k4_RRL.csv
+  histogram sha256         1c0afdd8952c641ff52923fb5b1d4a39b36d0f10745e59b6d2122c28a2aea78f
+  run records              8 chunk summaries, out/n3_k4_RRL/c000_summary.txt to out/n3_k4_RRL/c007_summary.txt
+  run record hashes        listed in results/certificates.json
+
+CONFIGURATION n4_k1_LLLL
+  colours 4, board 1x1, rule LLLL, period 1
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            4
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_LLLL_summary.txt
+  run record sha256        6066a2dd9657bb83edc4589ff686180977cfa323c5c7d2fcde10c8f8cda5a96e
+
+CONFIGURATION n4_k1_LLLR
+  colours 4, board 1x1, rule LLLR, period 52
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                4
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           4,587
+  CENSUS MAXIMUM ONSET     80
+  smallest onset           20
+  distinct onsets          4
+  histogram file           out/n4_k1_LLLR__hist.csv
+  histogram sha256         0af051dada7e8a3f30cfc53e7f417423898050c3cec93bd4711d4639d16121a8
+  run record               out/mc/n4_k1_LLLR_summary.txt
+  run record sha256        d31ce4b91b433cc761deb51167354f739f91e72c90c3b9a8408acb585a086045
+
+CONFIGURATION n4_k1_LLRL
+  colours 4, board 1x1, rule LLRL, period 384
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_LLRL_summary.txt
+  run record sha256        d536b308a5e6840209cbab04de885c30885a01d9e58b126951f64cdc2f40a228
+
+CONFIGURATION n4_k1_LLRR
+  colours 4, board 1x1, rule LLRR, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_LLRR_summary.txt
+  run record sha256        5b0803b387b8eaff1b38a7eb5de664da24cf825f7a7af74bf00d4d27e2cd7e57
+
+CONFIGURATION n4_k1_LRLL
+  colours 4, board 1x1, rule LRLL, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_LRLL_summary.txt
+  run record sha256        d928933aefbc37fce8dda945114ea65cb95d9015c3600f40a56f450de6dec522
+
+CONFIGURATION n4_k1_LRLR
+  colours 4, board 1x1, rule LRLR, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                4
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           49,346
+  CENSUS MAXIMUM ONSET     9,978
+  smallest onset           9,977
+  distinct onsets          2
+  histogram file           out/n4_k1_LRLR__hist.csv
+  histogram sha256         8a80dfa0ded940f36562bc1d44239ff48a50f60dd544d1816dca64e20f67a6fb
+  run record               out/mc/n4_k1_LRLR_summary.txt
+  run record sha256        8e4f5a871611e80bc8a9d78016814b13d9ec78a78452db541dd6678577f85b63
+
+CONFIGURATION n4_k1_LRRL
+  colours 4, board 1x1, rule LRRL, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_LRRL_summary.txt
+  run record sha256        713154b86dbf06a808f5cc5efda5c4278d7887bb03b1f7b0d6b7e0fe5758bdc7
+
+CONFIGURATION n4_k1_LRRR
+  colours 4, board 1x1, rule LRRR, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_LRRR_summary.txt
+  run record sha256        16d97717ce8033277b570d20bb130f85b43546ce911b82580bd87fd3afb2aa2d
+
+CONFIGURATION n4_k1_RLLL
+  colours 4, board 1x1, rule RLLL, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_RLLL_summary.txt
+  run record sha256        8d88a49c16a8cd547309787304d0fe8d17a3bb293d86e07c83c1500d5e9dfc9e
+
+CONFIGURATION n4_k1_RLLR
+  colours 4, board 1x1, rule RLLR, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_RLLR_summary.txt
+  run record sha256        5af241805b22f667045c42c656c56cea6ef6298532b96c1ec77fee44cf54d649
+
+CONFIGURATION n4_k1_RLRL
+  colours 4, board 1x1, rule RLRL, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                4
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           49,346
+  CENSUS MAXIMUM ONSET     9,978
+  smallest onset           9,977
+  distinct onsets          2
+  histogram file           out/n4_k1_RLRL__hist.csv
+  histogram sha256         8a80dfa0ded940f36562bc1d44239ff48a50f60dd544d1816dca64e20f67a6fb
+  run record               out/mc/n4_k1_RLRL_summary.txt
+  run record sha256        0cc6438fb8e3b4f4bde7de75d95f9d0a016f82ae1a9b1d397c0bc06259578cec
+
+CONFIGURATION n4_k1_RLRR
+  colours 4, board 1x1, rule RLRR, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_RLRR_summary.txt
+  run record sha256        39af704a7718cb639e170ed6c1861f6bd6a2573f582404fc876dd4d1046093d8
+
+CONFIGURATION n4_k1_RRLL
+  colours 4, board 1x1, rule RRLL, period 104
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_RRLL_summary.txt
+  run record sha256        96ff45af4804bd95cd46e2a5de5651d578456a5f0d2bc55a1c01b07d07b837d1
+
+CONFIGURATION n4_k1_RRLR
+  colours 4, board 1x1, rule RRLR, period 384
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         4
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_RRLR_summary.txt
+  run record sha256        a603081dad4a7acbb4414cfb8faf83c4291a8fee1c9ad8182619d5d018d7d910
+
+CONFIGURATION n4_k1_RRRL
+  colours 4, board 1x1, rule RRRL, period 52
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                4
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           4,587
+  CENSUS MAXIMUM ONSET     80
+  smallest onset           20
+  distinct onsets          4
+  histogram file           out/n4_k1_RRRL__hist.csv
+  histogram sha256         0af051dada7e8a3f30cfc53e7f417423898050c3cec93bd4711d4639d16121a8
+  run record               out/mc/n4_k1_RRRL_summary.txt
+  run record sha256        5cd829e81fc4c7fc488fde66e68e74b55de097c2d05380018144be0408954ce0
+
+CONFIGURATION n4_k1_RRRR
+  colours 4, board 1x1, rule RRRR, period 1
+  configurations in space  4  (4^1)
+  covered                  4 of 4  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            4
+  step cap                 20,000
+  executed steps           80,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k1_RRRR_summary.txt
+  run record sha256        73459b9b2773e587a1684262a1e6fc45aa85e8308f0585542e2fcb3b0462057e
+
+CONFIGURATION n4_k2_LLLL
+  colours 4, board 2x2, rule LLLL, period 1
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            256
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_LLLL_summary.txt
+  run record sha256        a48de172ebd351c9e854e828ec772fac74eaf60825a0fdd08dd09bf216a7d918
+
+CONFIGURATION n4_k2_LLLR
+  colours 4, board 2x2, rule LLLR, period 52
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                255
+  hit the step cap         1
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           312,894
+  CENSUS MAXIMUM ONSET     691
+  smallest onset           12
+  distinct onsets          38
+  histogram file           out/n4_k2_LLLR__hist.csv
+  histogram sha256         7337aa98dbb6910522a377a21bd6a4f50f6577622ee9ff238be62a7605a7c693
+  run record               out/mc/n4_k2_LLLR_summary.txt
+  run record sha256        c0dc153149fce253277b5eb3ed56934bdbd55815adf6ff3d9bd4e242e67a3f37
+
+CONFIGURATION n4_k2_LLRL
+  colours 4, board 2x2, rule LLRL, period 384
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                56
+  hit the step cap         200
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           4,608,809
+  CENSUS MAXIMUM ONSET     8,424
+  smallest onset           376
+  distinct onsets          55
+  histogram file           out/n4_k2_LLRL__hist.csv
+  histogram sha256         c25b4a0077dac39d923da7d82fa1547c4e18b40dd6babe6031f518ef24954a1e
+  run record               out/mc/n4_k2_LLRL_summary.txt
+  run record sha256        02ebb3697cedb0809f56a0195ea93ce22f6eb521ade78b38b3f7d6b5ae94e948
+
+CONFIGURATION n4_k2_LLRR
+  colours 4, board 2x2, rule LLRR, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_LLRR_summary.txt
+  run record sha256        5336612e15a0d7acb94d462590e976cf29b773c6eb206194e57cfc8977007a9c
+
+CONFIGURATION n4_k2_LRLL
+  colours 4, board 2x2, rule LRLL, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_LRLL_summary.txt
+  run record sha256        87b810c6c06f835048125cf5d66e695fd3d4b38fc75268afaf5feec99de11dff
+
+CONFIGURATION n4_k2_LRLR
+  colours 4, board 2x2, rule LRLR, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                208
+  hit the step cap         48
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           2,840,512
+  CENSUS MAXIMUM ONSET     11,670
+  smallest onset           1,618
+  distinct onsets          13
+  histogram file           out/n4_k2_LRLR__hist.csv
+  histogram sha256         819246bf9faa505e67c495eafcdd9fac88148f2e23694039744b32aa609b8ae0
+  run record               out/mc/n4_k2_LRLR_summary.txt
+  run record sha256        1b0c2960830063bb7818541c09609cc6a25cc6db86d38ec7bdf744ac3c916870
+
+CONFIGURATION n4_k2_LRRL
+  colours 4, board 2x2, rule LRRL, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_LRRL_summary.txt
+  run record sha256        0fada12d500db226be9c90dce61a8886b3006efc37740d84ec330deb1f728c6e
+
+CONFIGURATION n4_k2_LRRR
+  colours 4, board 2x2, rule LRRR, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_LRRR_summary.txt
+  run record sha256        45baa2c0442332f3066cf67fc6c9e20a9af9010dde57300ae28211bbe416e5e5
+
+CONFIGURATION n4_k2_RLLL
+  colours 4, board 2x2, rule RLLL, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_RLLL_summary.txt
+  run record sha256        ad94a649169f8b52b315711258ddaad1ca4e3c7085d31d4f400072e0c31f00c6
+
+CONFIGURATION n4_k2_RLLR
+  colours 4, board 2x2, rule RLLR, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_RLLR_summary.txt
+  run record sha256        1f7121aac1fe3c4102147b691eaa84df68b598397650b3929c66eb95227da3d5
+
+CONFIGURATION n4_k2_RLRL
+  colours 4, board 2x2, rule RLRL, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                256
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           2,456,192
+  CENSUS MAXIMUM ONSET     11,386
+  smallest onset           275
+  distinct onsets          16
+  histogram file           out/n4_k2_RLRL__hist.csv
+  histogram sha256         86b26ed5f8aa22eeef31a44d3547e95d6a00de78f200168226a1e45624f54dbe
+  run record               out/mc/n4_k2_RLRL_summary.txt
+  run record sha256        dffddbc7927ffc296dbe3a4855377d7c70dacbe356d8da78ee3011b11876833e
+
+CONFIGURATION n4_k2_RLRR
+  colours 4, board 2x2, rule RLRR, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_RLRR_summary.txt
+  run record sha256        83abe6a1ee0f4d7afa64e5fdddb31ffbe0e770aafc0d255a6b928a5874201dc5
+
+CONFIGURATION n4_k2_RRLL
+  colours 4, board 2x2, rule RRLL, period 104
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         256
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_RRLL_summary.txt
+  run record sha256        b216d4ffbbe65006218e6c07a8535f4e16b4815834537c9cb80992183de289d0
+
+CONFIGURATION n4_k2_RRLR
+  colours 4, board 2x2, rule RRLR, period 384
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                37
+  hit the step cap         219
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           4,808,511
+  CENSUS MAXIMUM ONSET     11,697
+  smallest onset           409
+  distinct onsets          35
+  histogram file           out/n4_k2_RRLR__hist.csv
+  histogram sha256         512185d829f81822b75cb4c53ed3c93cbe2e36e7ebfb7f134640f9a994f93dec
+  run record               out/mc/n4_k2_RRLR_summary.txt
+  run record sha256        05c7e39d6dca31a943b142c0791170e82b63087c175e05c4934e61d6556f630a
+
+CONFIGURATION n4_k2_RRRL
+  colours 4, board 2x2, rule RRRL, period 52
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                254
+  hit the step cap         2
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           336,119
+  CENSUS MAXIMUM ONSET     1,605
+  smallest onset           0
+  distinct onsets          105
+  histogram file           out/n4_k2_RRRL__hist.csv
+  histogram sha256         0dc5c9c82ac856715c1576ddfb5699633e578f488c763a2ef9d1130b468ba73c
+  run record               out/mc/n4_k2_RRRL_summary.txt
+  run record sha256        104503a83f329762c593285adcf3a5598df1f7def0c1a931cf7c2598f1d84d9d
+
+CONFIGURATION n4_k2_RRRR
+  colours 4, board 2x2, rule RRRR, period 1
+  configurations in space  256  (4^4)
+  covered                  256 of 256  complete
+  certified                0
+  hit the step cap         0
+  boundary                 0
+  nontravelling            256
+  step cap                 20,000
+  executed steps           5,120,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  run record               out/mc/n4_k2_RRRR_summary.txt
+  run record sha256        a33bfb97d1c5109d9724e4f88c452d74fa8aaeb7256db984103d4d4914b3feb1
+
+CONFIGURATION n4_k3_LLLR
+  colours 4, board 3x3, rule LLLR, period 52
+  configurations in space  262,144  (4^9)
+  covered                  262,144 of 262,144  complete
+  certified                260,142
+  hit the step cap         2,002
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000
+  executed steps           324,988,846
+  CENSUS MAXIMUM ONSET     3,899
+  smallest onset           0
+  distinct onsets          2,224
+  histogram file           results/n4_k3_LLLR_hist.csv
+  histogram sha256         c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+  cap-raise sample        results/cap_raise_n4_k3.txt: of the 2,002 configurations that hit the 5,000-step cap, 35 certified at 5,000,000 steps and 1,967 left the grid without a period
+  run record               out/mc/n4_k3_LLLR_summary.txt
+  run record sha256        39a17dfaf7451dd33dc22072cd3dacdd090a09a412122cb7677d32e2b3040571
+
+CONFIGURATION n4_k3_LLRL
+  colours 4, board 3x3, rule LLRL, period 384
+  configurations in space  262,144  (4^9)
+  covered                  262,144 of 262,144  complete
+  certified                0
+  hit the step cap         262,144
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000
+  executed steps           1,310,720,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  cap-raise sample        results/cap_raise_n4_k3.txt: 4,869 of a 5,000-configuration sample certified at a 5,000,000-step cap, so this rule settles and the 5,000-step cap was binding
+  run record               out/mc/n4_k3_LLRL_summary.txt
+  run record sha256        9c9b71d1dee995f8bfdadabc9698eb17e54739ada11e1205a11e79b6964eba1a
+
+CONFIGURATION n4_k3_LRLR
+  colours 4, board 3x3, rule LRLR, period 104
+  configurations in space  262,144  (4^9)
+  covered                  262,144 of 262,144  complete
+  certified                158,720
+  hit the step cap         103,424
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000
+  executed steps           1,049,509,888
+  CENSUS MAXIMUM ONSET     2,804
+  smallest onset           200
+  distinct onsets          261
+  histogram file           results/n4_k3_LRLR_hist.csv
+  histogram sha256         15568372e44d9c3f8a6e44e3083fa591c53d557a612d0f273aeb11e5d26bc811
+  cap-raise sample        results/cap_raise_n4_k3.txt: all 5,000 sampled configurations certified at a 5,000,000-step cap, so this rule settles and the 5,000-step cap was binding
+  run record               out/mc/n4_k3_LRLR_summary.txt
+  run record sha256        16e977f3a90d77ba9387cb5055c94e0c03fefc6b403f3b4bfd507d5bb0fd48f7
+
+CONFIGURATION n4_k3_RLRL
+  colours 4, board 3x3, rule RLRL, period 104
+  configurations in space  262,144  (4^9)
+  covered                  262,144 of 262,144  complete
+  certified                158,720
+  hit the step cap         103,424
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000
+  executed steps           1,049,509,888
+  CENSUS MAXIMUM ONSET     2,804
+  smallest onset           200
+  distinct onsets          261
+  histogram file           results/n4_k3_RLRL_hist.csv
+  histogram sha256         15568372e44d9c3f8a6e44e3083fa591c53d557a612d0f273aeb11e5d26bc811
+  cap-raise sample        results/cap_raise_n4_k3.txt: all 5,000 sampled configurations certified at a 5,000,000-step cap, so this rule settles and the 5,000-step cap was binding
+  run record               out/mc/n4_k3_RLRL_summary.txt
+  run record sha256        9ad4cfe482bb41e19c379eec8a17d9abf4c404e62b2bbdeed0fe95082e66de43
+
+CONFIGURATION n4_k3_RRLR
+  colours 4, board 3x3, rule RRLR, period 384
+  configurations in space  262,144  (4^9)
+  covered                  262,144 of 262,144  complete
+  certified                0
+  hit the step cap         262,144
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000
+  executed steps           1,310,720,000
+  no histogram: no configuration certified, so there is no onset to tabulate
+  cap-raise sample        results/cap_raise_n4_k3.txt: 4,864 of a 5,000-configuration sample certified at a 5,000,000-step cap, so this rule settles and the 5,000-step cap was binding
+  run record               out/mc/n4_k3_RRLR_summary.txt
+  run record sha256        51d21f0e1377bdbd04d4829119b572b24f7d8c5da778e4d6336d28c529110ca8
+
+CONFIGURATION n4_k3_RRRL
+  colours 4, board 3x3, rule RRRL, period 52
+  configurations in space  262,144  (4^9)
+  covered                  262,144 of 262,144  complete
+  certified                260,142
+  hit the step cap         2,002
+  boundary                 0
+  nontravelling            0
+  step cap                 5,000
+  executed steps           324,988,846
+  CENSUS MAXIMUM ONSET     3,899
+  smallest onset           0
+  distinct onsets          2,224
+  histogram file           results/n4_k3_RRRL_hist.csv
+  histogram sha256         c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+  cap-raise sample        results/cap_raise_n4_k3.txt: of the 2,002 configurations that hit the 5,000-step cap, 35 certified at 5,000,000 steps and 1,967 left the grid without a period
+  run record               out/mc/n4_k3_RRRL_summary.txt
+  run record sha256        e496703ce926c8e28704d7fa38b55b7e5cd7f4dfa1b254f036e87abc7e42677f
+
+CONFIGURATION n5_k3_LLLLR
+  colours 5, board 3x3, rule LLLLR, period 68
+  configurations in space  1,953,125  (5^9)
+  covered                  1,953,125 of 1,953,125  complete
+  certified                1,953,125
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           3,081,329,220
+  CENSUS MAXIMUM ONSET     14,151
+  smallest onset           0
+  distinct onsets          4,827
+  histogram file           results/onset_hist_n5_k3_LLLLR.csv
+  histogram sha256         74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0
+  run records              8 chunk summaries, out/n5_k3_LLLLR/c000_summary.txt to out/n5_k3_LLLLR/c007_summary.txt
+  run record hashes        listed in results/certificates.json
+
+CONFIGURATION n5_k3_RRRRL
+  colours 5, board 3x3, rule RRRRL, period 68
+  configurations in space  1,953,125  (5^9)
+  covered                  1,953,125 of 1,953,125  complete
+  certified                1,953,125
+  hit the step cap         0
+  boundary                 0
+  nontravelling            0
+  step cap                 20,000
+  executed steps           3,081,329,220
+  CENSUS MAXIMUM ONSET     14,151
+  smallest onset           0
+  distinct onsets          4,827
+  histogram file           results/onset_hist_n5_k3_RRRRL.csv
+  histogram sha256         74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0
+  run records              8 chunk summaries, out/n5_k3_RRRRL/c000_summary.txt to out/n5_k3_RRRRL/c007_summary.txt
+  run record hashes        listed in results/certificates.json
+

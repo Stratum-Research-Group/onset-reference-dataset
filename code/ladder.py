@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""The exhaustive ladder: one declarative plan, chunked and resumable.
+
+Every dataset is enumerated in fixed-size chunks. A chunk is done when its
+histogram file exists and its summary file says it finished, so a killed run
+costs at most the chunk in flight. `status` prints the whole ladder; `run N`
+executes up to N pending chunks in the fixed order (nothing is skipped, nothing
+is reordered) and rewrites the manifest after each one.
+
+Order is the order of PLAN below, which is the order the work was asked for.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "out")
+MANIFEST = os.path.join(OUT, "manifest.json")
+
+# name, kind, argv builder, total configs, chunk size
+PLAN = [
+    # ---- two colours, rule RL, period 104, cap 5,000,000, grid 4096 ----
+    dict(name="n2_k1", ncol=2, k=1, rule="RL", period=104, cap=5000000, grid=4096,
+         total=2, chunk=2, note="two colours k=1, exhaustive"),
+    dict(name="n2_k2", ncol=2, k=2, rule="RL", period=104, cap=5000000, grid=4096,
+         total=16, chunk=16, note="two colours k=2, exhaustive"),
+    dict(name="n2_k3", ncol=2, k=3, rule="RL", period=104, cap=5000000, grid=4096,
+         total=512, chunk=512, note="two colours k=3, exhaustive"),
+    dict(name="n2_k4", ncol=2, k=4, rule="RL", period=104, cap=5000000, grid=4096,
+         total=65536, chunk=65536, note="two colours k=4, exhaustive"),
+    dict(name="n2_k5", ncol=2, k=5, rule="RL", period=104, cap=5000000, grid=4096,
+         total=33554432, chunk=1300000, note="two colours k=5, exhaustive, cap 5,000,000"),
+    # ---- three colours, k = 3, period 18, cap 20,000, grid 16384 ----
+    dict(name="n3_k3_RRL", ncol=3, k=3, rule="RRL", period=18, cap=20000, grid=16384,
+         total=19683, chunk=19683, note="three colours k=3, exhaustive, rule RRL"),
+    dict(name="n3_k3_LLR", ncol=3, k=3, rule="LLR", period=18, cap=20000, grid=16384,
+         total=19683, chunk=19683, note="three colours k=3, exhaustive, rule LLR"),
+    # ---- three colours, k = 4, period 18, cap 20,000, grid 16384 ----
+    dict(name="n3_k4_RRL", ncol=3, k=4, rule="RRL", period=18, cap=20000, grid=16384,
+         total=43046721, chunk=6000000, note="three colours k=4, exhaustive, rule RRL"),
+    dict(name="n3_k4_LLR", ncol=3, k=4, rule="LLR", period=18, cap=20000, grid=16384,
+         total=43046721, chunk=6000000, note="three colours k=4, exhaustive, rule LLR"),
+    # ---- four colours, k = 3, cap 5,000, grid 16384 (recovered 19 Dec 2026: cap
+    #      5,000 reproduces the published RRRL row exactly, 260,142 certified) ----
+    dict(name="n4_k3_RRRL", ncol=4, k=3, rule="RRRL", period=52, cap=5000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRRL"),
+    dict(name="n4_k3_LLLR", ncol=4, k=3, rule="LLLR", period=52, cap=5000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLLR"),
+    dict(name="n4_k3_RLRL", ncol=4, k=3, rule="RLRL", period=104, cap=5000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RLRL"),
+    dict(name="n4_k3_LRLR", ncol=4, k=3, rule="LRLR", period=104, cap=5000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LRLR"),
+    dict(name="n4_k3_RRLR", ncol=4, k=3, rule="RRLR", period=384, cap=5000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRLR"),
+    dict(name="n4_k3_LLRL", ncol=4, k=3, rule="LLRL", period=384, cap=5000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLRL"),
+    # ---- five colours, k = 3, period 68, cap 20,000, grid 16384 ----
+    dict(name="n5_k3_RRRRL", ncol=5, k=3, rule="RRRRL", period=68, cap=20000, grid=16384,
+         total=1953125, chunk=250000, note="five colours k=3, exhaustive, rule RRRRL (period 68)"),
+    dict(name="n5_k3_LLLLR", ncol=5, k=3, rule="LLLLR", period=68, cap=20000, grid=16384,
+         total=1953125, chunk=250000, note="five colours k=3, exhaustive, rule LLLLR (period 68)"),
+]
+
+BIN = os.path.join(ROOT, "build", "onset_a")
+
+
+def chunks(d):
+    n = (d["total"] + d["chunk"] - 1) // d["chunk"]
+    out = []
+    for i in range(n):
+        lo = i * d["chunk"]
+        hi = min((i + 1) * d["chunk"], d["total"])
+        pre = os.path.join(OUT, d["name"], "c%03d" % i)
+        out.append((i, lo, hi, pre))
+    return out
+
+
+def done(pre):
+    """A chunk is finished only when its histogram, its summary AND its
+    per-configuration records are on disk. The records are what make the
+    certificates and the completion/drift histograms possible, so a chunk from
+    an older run that has no records counts as unfinished."""
+    return (os.path.exists(pre + "_hist.bin") and os.path.exists(pre + "_summary.txt")
+            and os.path.exists(pre + "_records.csv"))
+
+
+def hist_only(pre):
+    return (os.path.exists(pre + "_hist.bin") and os.path.exists(pre + "_summary.txt")
+            and not os.path.exists(pre + "_records.csv"))
+
+
+def tail_cfgs(name):
+    """sub-ranges written by tail.py, for a dataset whose ladder chunks were too
+    slow to finish inside one call; they are part of the same enumeration."""
+    d = os.path.join(OUT, name)
+    tot = 0
+    if not os.path.isdir(d):
+        return 0
+    for f in os.listdir(d):
+        m = __import__("re").match(r"tail_(\d+)_(\d+)_hist\.bin$", f)
+        if m:
+            tot += int(m.group(2)) - int(m.group(1))
+    return tot
+
+
+def status():
+    man = {"datasets": []}
+    for d in PLAN:
+        ch = chunks(d)
+        ndone = sum(1 for i, lo, hi, pre in ch if done(pre))
+        nhist = sum(1 for i, lo, hi, pre in ch if done(pre) or hist_only(pre))
+        cfgs = sum(hi - lo for i, lo, hi, pre in ch if done(pre)) + tail_cfgs(d["name"])
+        if cfgs >= d["total"]:
+            ndone = len(ch)
+        man["datasets"].append(dict(name=d["name"], note=d["note"], rule=d["rule"],
+                                    total=d["total"], chunks=len(ch), chunks_done=ndone,
+                                    configs_done=cfgs, complete=(ndone == len(ch))))
+        if ndone == len(ch):
+            state = "COMPLETE"
+        elif nhist == len(ch):
+            state = "HIST ONLY, no certificates"
+        elif ndone:
+            state = "in progress"
+        else:
+            state = "not started"
+        print(f"{d['name']:<14} {cfgs:>12,} / {d['total']:>12,} configs  "
+              f"{ndone:>4}/{len(ch):<4} chunks  {state}")
+    os.makedirs(OUT, exist_ok=True)
+    with open(MANIFEST, "w") as f:
+        json.dump(man, f, indent=1)
+    return man
+
+
+def run_one(only=None):
+    for d in PLAN:
+        if only and d["name"] not in only:
+            continue
+        for i, lo, hi, pre in chunks(d):
+            if done(pre):
+                continue
+            os.makedirs(os.path.dirname(pre), exist_ok=True)
+            cmd = [BIN, "enum", str(d["ncol"]), str(d["k"]), str(lo), str(hi),
+                   str(d["cap"]), str(d["period"]), str(d["grid"]), pre, "0", "2", d["rule"]]
+            t0 = time.time()
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            dt = time.time() - t0
+            print(f"{d['name']} chunk {i} [{lo},{hi}) {dt:.1f}s rc={r.returncode} {r.stdout.strip()}")
+            if r.returncode != 0:
+                print(r.stderr.strip()[:400])
+                return 1
+            status()
+            return 0
+    print("ladder complete")
+    return 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1] == "status":
+        status()
+    elif sys.argv[1] == "run":
+        n = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+        only = sys.argv[3:] or None
+        for _ in range(n):
+            if run_one(only) != 0:
+                break
+    else:
+        print(__doc__)

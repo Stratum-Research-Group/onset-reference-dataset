@@ -1,0 +1,208 @@
+# Langton-ant highway onsets
+
+Two halves, and the front of this file says which is which.
+
+**The dataset** is exhaustive, and exhaustive only over a stated finite family: every colouring of
+the k by k box, for two colours up to k = 5, three colours up to k = 4, four colours up to k = 3,
+five colours up to k = 3. Every configuration in each of those families is enumerated. Nothing
+sampled is in it, and nothing sampled shares a table with it.
+
+**The experiments** are sampled, live in their own files, and are a signpost rather than a result:
+the board-size sweep from 1 by 1 to 10,000 by 1,000,000, and the 6 by 6 box for two colours. They
+say how far the ground has been walked and where the edge is. A maximum from a sample is never
+reported as a maximum, because a draw from a space of 2^area bounds nothing but itself.
+
+The conventions are in `CONVENTIONS.md`: the k by k box centred on the ant, the ant at the origin
+facing north, one turn per colour, onset as the last mismatch of the turn trace with lag P, and the
+certificate as 20 verified periods plus a 20-cell escape margin. For two colours the rule is the
+classic `RL` and P = 104; the multi-colour rules and their periods are printed with every result.
+**Multi-colour here means a turn table on a 2D box.** It is not the same object as the 3D
+24-rotations-per-colour lattice used elsewhere in this programme, and the two must not be mixed.
+
+## The dataset: complete over these families
+
+| family | rule | configurations | certified | onset range | max onset | histogram SHA-256 |
+|---|---|---:|---:|---|---:|---|
+| two colours, k = 1..5 | RL | 33,620,498 | all | 32 .. 233,232 | 233,232 | see `results/onset_hist_n2_k*.csv`, one file per k |
+| three colours, k = 3 | RRL | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `cb40ad95...` |
+| three colours, k = 3 | LLR | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `cb40ad95...` (identical to RRL) |
+| three colours, k = 4 | RRL | 43,046,721 | 6,000,000 enumerated, 0 certificates shipped | not final: an earlier run reported 0 .. 9,032, not rebuilt | not final | none shipped |
+| three colours, k = 4 | LLR | 43,046,721 | 0 enumerated, 0 certificates shipped | not final: an earlier run reported 0 .. 8,439, not rebuilt | not final | none shipped |
+| four colours, k = 1..2 | all 16 rules | 16 x (4 + 256) = 4,160 | see `results/summary_all.txt` | earlier run, not rebuilt | earlier run | `results/summary_all.txt`, no records in `data/` |
+| four colours, k = 3 | RRRL, LLLR | 262,144 each | 260,142 | 0 .. 3,899 | 3,899 | `c5e626c3...` |
+| four colours, k = 3 | RLRL, LRLR | 262,144 each | 158,720 | 200 .. 2,804 | 2,804 | `results/summary_all.txt` |
+| four colours, k = 3 | RRLR, LLRL | 262,144 each | 0 | none within 5,000 steps | - | empty |
+| five colours, k = 3 | RRRRL | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `74aa5381...` |
+| five colours, k = 3 | LLLLR | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `74aa5381...` (identical) |
+
+Full SHA-256 values are in `results/results_checksums.json`, `results/checksums_five_colour.txt`
+and `results/checksums_three_colour_k4.txt`. The per-dataset table with certified, capped,
+boundary and non-travelling counts is `results/summary_all.txt`, and the manifest of which chunks
+exist is `out/manifest.json`.
+
+Where those numbers come from, row by row. Every row except the two three-colour k = 4 rows is
+backed by the records in `data/`: the onset range and maximum are read from the histograms in
+`results/`, and those histograms were rebuilt from the same records, whose row counts and SHA-256
+are in `data/records_index.tsv`. The two three-colour k = 4 rows are the exception and say so:
+their histograms are from an earlier run, before the displacement-window fix, and have not been
+rebuilt, so their ranges are the earlier run's report and are not final. Their records are absent
+from `data/`, and the census is not complete until they are there. They are produced by
+`python3 code/ladder.py run 1 n3_k4_RRL` (and `n3_k4_LLR`), one chunk per call, followed by
+`sh code/pack_records.sh n3_k4_RRL`, which writes the files into `data/` and adds their rows and
+hashes to the index.
+
+Where a rule never produces a highway the histogram is empty and the result is a cap: those rows
+say "no highway within the step cap", which is a bound and not a proof.
+
+### The two-colour ladder reproduces an independent enumeration exactly
+
+`evanmack45/langtons-ant-highway` enumerates the same boxes for two colours. All five of its
+committed histograms are reproduced here **byte for byte**: the same SHA-256 for k = 1, 2, 3, 4 and
+5. The k = 5 maximum of 233,232 sits at configuration 31,064,692, certifies at step 235,418, and the
+total over the whole box is 216,439,582,470 executed steps, all three identical to that
+repository's figures. Two implementations written to different designs produced them
+(`code/onset_a.c` dense grid with a ring of per-step boxes, `code/onset_b.c` sparse hash grid with
+the onset and the box recomputed from the stored trace), and they agree on every field for every
+configuration up to k = 4.
+
+Note what the two "total" numbers mean, because they differ and both are in the record:
+216,439,582,470 counts every step executed, including the certification tail beyond the onset
+(mean 2,199.955 steps per configuration, minimum 2,184 = 21 x 104); 142,621,343,688 is the sum of
+the onsets alone.
+
+## The records: one certificate per configuration, shipped compressed
+
+Every configuration's certificate is in `data/`, one gzip file per chunk, named
+`<family>.<chunk>.csv.gz`, for example `n2_k5.c017.csv.gz` is two colours k = 5,
+chunk 17. The compression is fixed: gzip level 6 with the timestamp and the
+original name left out of the header, so the same input gives the same bytes.
+
+The row schema is the certificate, one line per configuration, with a header line
+at the top of every file:
+
+```
+cfg,status,s,steps,dispx,dispy,fx,fy,bx0,by0,bx1,by1,pdisp,sdisp,class
+```
+
+`cfg` is the configuration index in the family's fixed order, `s` the onset in
+steps, `steps` the completion, `dispx,dispy` the drift over the certified window,
+`fx,fy` the ant's final position, `bx0..by1` the bounding box of the highway,
+`pdisp` and `sdisp` the period and the displacement onset, and `class` the
+classification. `na` appears where a quantity is not computable, and it means
+not computable, never zero.
+
+`data/records_index.tsv` is the manifest of those files, one line per file:
+family, chunk, file, rows (header included), raw bytes, compressed bytes, the
+SHA-256 of the compressed file, and the SHA-256 of the uncompressed records. The
+compressed hash is the transfer check for the file as shipped. The uncompressed
+hash is what a regenerated file is checked against, because gzip's output depends
+on the zlib build while the records themselves do not.
+
+Measured sizes as committed, for the fifteen families whose records are complete:
+
+| | bytes |
+|---|---:|
+| records, uncompressed | 2,383,923,866 |
+| records, compressed | 594,306,238 |
+| largest single compressed file | 22,298,945 |
+| files | 54 |
+| data rows | 39,139,032 |
+
+Two families are not in `data/` yet: three colours k = 4, rules RRL and LLR,
+43,046,721 configurations each, of which RRL has 6,000,000 enumerated and LLR
+none. Their histograms are in `results/` and come from an earlier run; their
+certificates are absent from `data/` and are produced by
+`python3 code/ladder.py run 1 n3_k4_RRL` followed by
+`sh code/pack_records.sh n3_k4_RRL`, one chunk per call. The table above and the
+index say what is there, and nothing in this repository claims records it does
+not hold.
+
+## Verification: how much of it has actually run
+
+The verifier is `code/verify_c.c`, a separate implementation written from the
+definition: a generation-stamp grid, its own trace ring, and the onset, the drift,
+the box and the period recomputed rather than read. It rejects a certificate whose
+onset, completion, drift, box, period or displacement onset disagrees, and it
+rejects `na` where a number belongs and a number where `na` belongs.
+
+What has been swept, stated exactly rather than implied:
+
+- The fifteen complete families other than two colours k = 5: 5,584,546
+  certificates, verified 5,584,546, failed 0, skipped 0.
+- Two colours k = 5: 15,600,000 of its 33,554,432 certificates, chunks 0 to 11,
+  verified 15,600,000, failed 0, skipped 0. The rest are on disk and unswept.
+- Three colours k = 4: no certificates exist yet, so none has been verified.
+
+That is 21,184,546 verified of 125,232,420 configurations in the census, 16.9 per
+cent, with 0 failures. The remaining sweeps are a matter of machine time, not of
+method, and this paragraph is rewritten when they finish. A sample is never
+reported as a sweep, and a sweep is never reported as complete before it is.
+
+## The experiments: sampled, separate, and a signpost
+
+`results/sweep_table.txt`, `results/sweep_validation.txt`, `out/sweep_quantiles.png`,
+`results/k6_sampled.txt`, `out/sweep/`, `out/k6/`.
+
+- **Board-size sweep**, 19 rungs ascending from 1 by 1 to 10,000 by 1,000,000, density 50 per cent,
+  budget 200,000 steps. Median onset rises from 2,175 at 5 by 5 to 141,489 at 1024 by 1024 while the
+  censored fraction rises to 0.810, and from 2048 by 2048 upward nothing certifies inside the
+  budget. Onset does grow with the board; past about 1024 square the budget is what binds.
+- **k = 6 two colours**, sampled by design (2^36 = 68,755,006,208). 1,000,000 draws at density 50
+  per cent: median 2,256 with a 95 per cent interval of [2,249, 2,263], q99 30,812, nothing censored.
+  Also 400,000 draws at 25 and 75 per cent.
+- **Sampler validation**: on the 5 by 5 box, 200,000 draws give median 2,049 against the exhaustive
+  2,059, and q99 30,354 against 30,094. The sampler is trusted above k = 5 because it reproduces the
+  enumeration below it.
+- **Not attempted**: the 3D multi-colour lattice used elsewhere in this programme; k = 7 and beyond
+  for two colours, where the colouring count is 2^49 and the censoring result above says a larger
+  budget is the binding constraint rather than a larger box.
+
+What a reader would need to push further, in one line each: to extend two colours past k = 5,
+68.7 billion draws at 2^36 is already out of enumeration reach and k = 7 is 2^49, so the honest
+next step is a targeted search for long onsets rather than more boxes; to extend three colours to
+k = 5 is 3^25 = 847 billion configurations, out of reach on any machine here; to test the mirror
+pattern, re-run any rung above with the mirror rule and compare SHA-256.
+
+## Layout
+
+```
+code/onset_a.c      enumerator A: dense grid, ring of per-step boxes, running onset
+code/onset_b.c      enumerator B: sparse hash grid, full turn bitset, onset and box recomputed
+code/onset_s.c      board sampler for the experiments half (finite draw, or hash-decided cells)
+code/ladder.py      the exhaustive ladder: fixed order, chunked, resumable, writes the manifest
+code/verify_c.c     the C verifier: a separate implementation of the definitions, sweeps records
+data/               per-configuration certificates, one gzip file per chunk, with the index
+code/pack_records.sh        compresses one family's records into data/, writes the index lines
+code/sample_certificates.py the stated certificate sample, drawn from data/
+code/smoke_test.sh          reference configuration and one deliberate corruption
+code/sample6.py     the k = 6 sampler: chunked, resumable, writes its own manifest
+code/sweep.py       the board-size sweep: one rung at a time, ascending
+code/toolkit.py     merges chunks; PCA, exact Sobol 1st and 2nd order, mutual information,
+                    exact Morris elementary effects, k-means
+code/compare_ab.py  field-by-field comparison of the two implementations
+CONVENTIONS.md      the definitions, and where they differ from the external work
+results/            histograms as CSV, checksum lists, the summary table, the tables, the reports
+out/                per-chunk raw output; out/manifest.json says what is done
+```
+
+## Reproduce
+
+```
+make                        # both implementations, plus the sampler
+make verify                 # the C verifier
+make smoke                  # reference configuration, and one corrupted certificate rejected
+python3 code/ladder.py status
+python3 code/ladder.py run 1     # one pending chunk, in the fixed order
+python3 code/sweep.py 4          # four pending rungs, ascending
+python3 code/sample6.py run 3    # three pending k = 6 chunks
+python3 code/toolkit.py          # merges chunks, rewrites the tables
+python3 code/sample_certificates.py   # the stated sample, from the shipped records
+sh code/pack_records.sh n2_k5         # recompress one family's records into data/
+```
+
+One configuration, without trusting the enumerator:
+
+```
+./build/onset_a one 2 5 31064692 5000000 104 4096    # the k = 5 maximum-onset configuration
+./build/onset_b one 2 5 31064692 5000000 104         # independent recomputation
+```

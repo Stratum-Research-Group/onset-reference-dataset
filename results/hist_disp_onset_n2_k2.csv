@@ -1,0 +1,23 @@
+# schema 2
+# family n2_k2  ncol 2  k 2  rule RL  period 104  cap 5000000  grid 4096
+# enumeration bounds lo 0 hi 16 (exhaustive, nothing sampled)
+# configurations counted 16 of 16 (complete)
+# statistic disp_onset: displacement-convention onset
+# a configuration for which the statistic is not computable is counted under na
+disp_onset,count
+377,1
+1307,1
+2754,1
+2755,1
+2878,1
+2879,1
+9483,1
+10078,1
+10079,1
+10080,1
+10081,1
+10082,1
+10083,1
+11486,1
+11487,1
+11488,1

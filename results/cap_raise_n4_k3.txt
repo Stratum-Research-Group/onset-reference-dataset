@@ -1,0 +1,187 @@
+CAP RAISE ON FOUR COLOURS k = 3
+N. Mynhardt / built with Instinct, 15 December 2026
+
+Every exhaustive run of this rung used a 5,000-step cap. This record asks, for every
+rule that hit that cap, whether the cap was binding or the rule does not settle.
+
+Method. Each configuration is run on its own at the raised cap, on the same 16,384-cell
+grid, with the period recorded for its rule in out/mc/n4_k3_<rule>_summary.txt. The
+period is per rule and is not interchangeable: RRRL and LLLR use 52, RLRL and LRLR use
+104, RRLR and LLRL use 384. Running a rule at a neighbouring rule's period returns
+nonsense that looks like a result, so it is named here rather than left to be discovered.
+
+Two sampling schemes, both stated on the block that uses them. RRLR, LLRL, RLRL and
+LRLR are sampled: 5,000 configurations drawn without replacement and uniformly from the
+262,144 in the space, by mix64(20261215 + i * 0x9E3779B97F4A7C15) mod 262,144 with
+repeats skipped, mix64 being the splitmix64 finaliser. RRRL and LLLR are not sampled:
+only 2,002 configurations of each hit the 5,000-step cap, so all 2,002 of each were run.
+
+    sample list             out/cap_raise/sample_cfg_5000.txt
+    sample list sha256      de0a2ffd26aa8b82d0a4faf4cc33a5a352fe9cfdc76fd1498beff410e6a65ee6
+    runner                  build/onset_a, sha256 3669b9fbaca3ebcf6c4df9a890737cd59beeb8624584cc3eae9bac5c554225b0
+    runner source           code/onset_a.c, sha256 a5818cc4b036acfd79bb7323555e029e1842ae316f0737e02c3e81da41d12a4c
+
+RRLR at the raised cap
+  sample                  5,000 configurations, drawn without replacement from 262,144
+  step cap                5,000,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             384, the period recorded for this rule in its run summary
+  certified               4,864  (0.9728)
+  hit the step cap        135
+  left the grid           1
+  nontravelling           0
+  CENSORED FRACTION       0.0272  (not settled within the 5,000,000-step cap)
+  onset, smallest         205
+  onset, median           318,104
+  onset, q90              2,199,514
+  onset, q99              4,421,758
+  onset, largest seen     4,989,567   (a draw from these 5,000 configurations, not a maximum)
+  raw file                out/cap_raise/n4_k3_RRLR_cap5M.txt
+  raw file sha256         f53be6a8a20d01752595bc534cda13f363d9dfd63cf7fbb68f065803cb332ede
+  Verdict: settles. The 5,000-step cap was the binding constraint, not the rule.
+
+LLRL at the raised cap
+  sample                  5,000 configurations, drawn without replacement from 262,144
+  step cap                5,000,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             384, the period recorded for this rule in its run summary
+  certified               4,869  (0.9738)
+  hit the step cap        131
+  left the grid           0
+  nontravelling           0
+  CENSORED FRACTION       0.0262  (not settled within the 5,000,000-step cap)
+  onset, smallest         331
+  onset, median           294,372
+  onset, q90              2,104,851
+  onset, q99              4,264,478
+  onset, largest seen     4,962,074   (a draw from these 5,000 configurations, not a maximum)
+  raw file                out/cap_raise/n4_k3_LLRL_cap5M.txt
+  raw file sha256         b92cda3ec5f511804b64df0bf5246d2f5234b0f1f9dcd8ea123849015636ba85
+  Verdict: settles. The 5,000-step cap was the binding constraint, not the rule.
+
+RLRL at the raised cap
+  sample                  5,000 configurations, drawn without replacement from 262,144
+  step cap                5,000,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             104, the period recorded for this rule in its run summary
+  certified               5,000  (1.0000)
+  hit the step cap        0
+  left the grid           0
+  nontravelling           0
+  CENSORED FRACTION       0.0000  (not settled within the 5,000,000-step cap)
+  onset, smallest         200
+  onset, median           2,272
+  onset, q90              11,381
+  onset, q99              33,098
+  onset, largest seen     43,264   (a draw from these 5,000 configurations, not a maximum)
+  raw file                out/cap_raise/n4_k3_RLRL_cap5M.txt
+  raw file sha256         69ca4964ac7ff475c415070119a67dadf88988609d723bc0cfec1c65d5987a57
+  Verdict: settles. Every configuration in the sample certified.
+
+LRLR at the raised cap
+  sample                  5,000 configurations, drawn without replacement from 262,144
+  step cap                5,000,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             104, the period recorded for this rule in its run summary
+  certified               5,000  (1.0000)
+  hit the step cap        0
+  left the grid           0
+  nontravelling           0
+  CENSORED FRACTION       0.0000  (not settled within the 5,000,000-step cap)
+  onset, smallest         200
+  onset, median           2,374
+  onset, q90              11,386
+  onset, q99              33,098
+  onset, largest seen     43,264   (a draw from these 5,000 configurations, not a maximum)
+  raw file                out/cap_raise/n4_k3_LRLR_cap5M.txt
+  raw file sha256         1a0721ee1611b1438ecf10ffe5ba8cde2a8982494017ebd7f98fa6c8f5a272c1
+  Verdict: settles. Every configuration in the sample certified.
+
+RRRL, every configuration that hit the 5,000-step cap
+  configurations          2,002, which is every configuration that hit the 5,000-step cap in
+                          the exhaustive run of this rule (listed in out/mc/n4_k3_RRRL_special.txt)
+  step cap                5,000,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             52, the period recorded for this rule in its run summary
+  certified               35  (0.0175)
+  hit the step cap        0
+  left the grid           1,967
+  nontravelling           0
+  CENSORED FRACTION       0.9825  (not settled within the 5,000,000-step cap)
+  onset, smallest         3,947
+  onset, median           4,376
+  onset, q90              4,938
+  onset, q99              5,472
+  onset, largest seen     5,472   (a maximum over these 2,002 configurations, but not over
+                          the 262,144 in the space)
+  raw file                out/cap_raise/n4_k3_RRRL_capped_cap5M.txt
+  raw file sha256         977fc5230b7efcb62400b4d16bb54649f7b40c3443cf803d4df9375abc841354
+  Verdict: these do not settle within the cap. Of the 2,002, 35 certified and 1,967 left the grid before any period was certified, which is travel without a detected period, not a proof that no period exists.
+
+LLLR, every configuration that hit the 5,000-step cap
+  configurations          2,002, which is every configuration that hit the 5,000-step cap in
+                          the exhaustive run of this rule (listed in out/mc/n4_k3_LLLR_special.txt)
+  step cap                5,000,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             52, the period recorded for this rule in its run summary
+  certified               35  (0.0175)
+  hit the step cap        0
+  left the grid           1,967
+  nontravelling           0
+  CENSORED FRACTION       0.9825  (not settled within the 5,000,000-step cap)
+  onset, smallest         3,947
+  onset, median           4,376
+  onset, q90              4,938
+  onset, q99              5,472
+  onset, largest seen     5,472   (a maximum over these 2,002 configurations, but not over
+                          the 262,144 in the space)
+  raw file                out/cap_raise/n4_k3_LLLR_capped_cap5M.txt
+  raw file sha256         523aa43f3b8f8c2ba020c18a6ee34937512977dfd62fd4b7a16d935616c8c648
+  Verdict: these do not settle within the cap, and the counts are identical to RRRL, which is what the mirror pair being identical by sha256 predicts.
+
+The same RRLR sample at the published cap
+  sample                  5,000 configurations, drawn without replacement from 262,144
+  step cap                5,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             384, the period recorded for this rule in its run summary
+  certified               0  (0.0000)
+  hit the step cap        5,000
+  left the grid           0
+  nontravelling           0
+  CENSORED FRACTION       1.0000  (not settled within the 5,000-step cap)
+  raw file                out/cap_raise/n4_k3_RRLR_cap5000.txt
+  raw file sha256         f96e334a3c8bf0a095cc6f3d365aff77e08e7cc2ab3ecc83f8a16a030a871a0f
+  Every one of the 5,000 hit the 5,000-step cap, which is what the exhaustive run recorded.
+
+Control: RRRL, a rule the exhaustive run already settled
+  sample                  5,000 configurations, drawn without replacement from 262,144
+  step cap                5,000,000
+  grid                    16,384 by 16,384 cells, origin at the centre
+  period used             52, the period recorded for this rule in its run summary
+  certified               4,965  (0.9930)
+  hit the step cap        0
+  left the grid           35
+  nontravelling           0
+  CENSORED FRACTION       0.0070  (not settled within the 5,000,000-step cap)
+  onset, smallest         0
+  onset, median           69
+  onset, q90              201
+  onset, q99              1,142
+  onset, largest seen     4,772   (a draw from these 5,000 configurations, not a maximum)
+  raw file                out/cap_raise/n4_k3_RRRL_cap5M.txt
+  raw file sha256         27fd0584d9fe710ffc4cf6eafba68c5a6ea2513068eb25e32e1a9d3105619f1b
+  The exhaustive 5,000-step run certified 260,142 of 262,144, which is 0.9924. This sample reproduces that, so the method agrees with an exhaustive answer that was already known.
+
+WHAT THIS CHANGES IN THE PUBLISHED RECORD
+The published histogram index said that RRLR and LLRL settle on nothing within the 5,000-step
+cap, and called that a finding about the cap rather than about the rules. This record turns
+that expectation into a measurement. RRLR and LLRL settle for about 97 per cent of
+configurations at a 5,000,000-step cap, with median onsets around 300,000. RLRL and LRLR
+settle for every configuration sampled. "Does not travel" was never true of any of them;
+"not settled within 5,000 steps" was.
+
+Still open, stated as open: the 2.6 to 2.7 per cent of RRLR and LLRL, and 1,967 of the 2,002
+capped configurations of RRRL and LLLR, that had not settled inside 5,000,000 steps. Nothing
+here says they never settle; it says they had not settled by the cap, and in the RRRL and
+LLLR case that they had travelled past the edge of the grid first.
+

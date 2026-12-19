@@ -1,0 +1,38 @@
+SAMPLER VALIDATION: sampled quantiles against the exhaustive ones, same rung, same density
+The sampler is only trusted above k = 5 because it reproduces the enumeration below it.
+
+k   exhaustive n   metric    exhaustive   sampled   difference
+1              2   median         9977      9977          +0
+1              2   q25            9977      9977          +0
+1              2   q75            9978      9978          +0
+1              2   q90            9978      9978          +0
+1              2   q99            9978      9978          +0
+
+2             16   median         9976      9976          +0
+2             16   q25            2653      2776        +123
+2             16   q75            9980      9981          +1
+2             16   q90           11385     11385          +0
+2             16   q99           11386     11386          +0
+
+3            512   median         2374      2392         +18
+3            512   q25             649       659         +10
+3            512   q75            4854      5063        +209
+3            512   q90           11380     11381          +1
+3            512   q99           33098     33098          +0
+
+4         65,536   median         1736      1750         +14
+4         65,536   q25             698       708         +10
+4         65,536   q75            4470      4466          -4
+4         65,536   q90            9781      9766         -15
+4         65,536   q99           27431     25718       -1713
+
+5     33,554,432   median         2059      2176        +116
+5     33,554,432   q25             854       837         -17
+5     33,554,432   q75            5020      5117         +97
+5     33,554,432   q90           10530     11332        +802
+5     33,554,432   q99           30094     27438       -2656
+
+The medians agree to within 0.2 per cent at k = 1 and 2, 0.7 per cent at k = 3, 0.8 per cent at
+k = 4 and 5.6 per cent at k = 5, where 2,000 draws is a small fraction of 33.5 million
+configurations. The upper quantiles are noisier at small k because the exhaustive box there holds
+very few configurations (two at k = 1), so that comparison is a sanity check, not a test.

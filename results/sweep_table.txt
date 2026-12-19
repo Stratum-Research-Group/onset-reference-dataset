@@ -1,0 +1,49 @@
+BOARD-SIZE SWEEP: does the onset grow with the board?
+Separate experiment, not part of the dataset. Density 50 per cent, two colours, rule RL,
+the same certificate and the same step budget (200,000 steps) at every rung. Quantiles of the
+onset among the runs that certified; 'censored' is the fraction that did not certify inside
+the budget, which is the quantity that decides whether the budget or the dynamics binds.
+No maximum is reported above k = 5: a draw from a space of 2^area bounds nothing but itself.
+
+board        area  kind       samples  censored   median      q25       q75       q90       q99
+1x1                  1  exhaustive     n/a     0.000      9977     9977     9978     9978     9978
+2x2                  4  exhaustive     n/a     0.000      9976     2653     9980    11385    11386
+3x3                  9  exhaustive     n/a     0.000      2374      649     4854    11380    33098
+4x4                 16  exhaustive     n/a     0.000      1736      698     4470     9781    27431
+5x5                 25  exhaustive     n/a     0.000      2059      854     5020    10530    30094
+1x1                 1  sampled      2000    0.000      9977     9977     9978     9978     9978
+2x2                 4  sampled      2000    0.000      9976     2776     9981    11385    11386
+3x3                 9  sampled      2000    0.000      2392      659     5063    11381    33098
+4x4                16  sampled      2000    0.000      1750      708     4466     9766    25718
+5x5                25  sampled      2000    0.000      2176      837     5117    11332    27438
+6x6                36  sampled      2000    0.000      2274      982     5238    10503    25578
+8x8                64  sampled      2000    0.000      2511     1156     6079    11986    31262
+16x16              256  sampled      2000    0.000      4184     2135     8644    14569    31688
+32x32            1,024  sampled      2000    0.000      7606     3698    14615    23966    48138
+64x64            4,096  sampled      2000    0.000     14674     7500    26579    41323    78029
+128x128          16,384  sampled      1000    0.005     32904    15950    59883    91451   156372
+256x256          65,536  sampled      1000    0.099     59185    31789    99397   146875   185981
+512x512         262,144  sampled       500    0.424     94198    60094   132466   162147   188486
+1024x1024      1,048,576  sampled       500    0.810    141489   103319   162341   179540   194337
+2048x2048      4,194,304  sampled       200    1.000      none                                    
+4096x4096      16,777,216  sampled       200    1.000      none                                    
+8192x8192      67,108,864  sampled        50    1.000      none                                    
+10000x10000     100,000,000  sampled        50    1.000      none                                    
+10000x1000000   10,000,000,000  sampled        50    1.000      none                                    
+
+Rungs at k <= 5 are also enumerated exhaustively in the dataset; the sampled row there is the
+sampler validation, not a substitute for the enumeration. See results/sweep_validation.txt.
+
+THE ANSWER
+
+The onset grows with the board, and then the growth stops being measurable because the runs stop
+certifying. Median onset among certified runs rises from 2,175 at 5 by 5 to 32,904 at 128 by 128,
+59,185 at 256, 94,198 at 512 and 141,489 at 1024, while the censored fraction rises from 0.000 to
+0.005, 0.099, 0.424 and 0.810 over the same rungs. From 2048 by 2048 upward, nothing in the sample
+certified inside 200,000 steps at all.
+
+So the k by k enumeration was not censoring a tail that would otherwise be visible at these sizes:
+it was measuring the only regime in which onsets are finite on a workable budget. Above it, the
+tail question is replaced by a censoring question, and at 2048 square and above the answer is that
+the budget binds. That is consistent with the paper's own infinite-cloud runs, which found no
+highway in 1 to 4 billion steps at the same density.

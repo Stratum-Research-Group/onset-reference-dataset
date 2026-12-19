@@ -1,0 +1,8 @@
+# schema 2
+# family n4_k3_RRLR  ncol 4  k 3  rule RRLR  period 384  cap 5000  grid 16384
+# enumeration bounds lo 0 hi 262144 (exhaustive, nothing sampled)
+# configurations counted 262144 of 262144 (complete)
+# statistic drift: drift over one period at completion
+# a configuration for which the statistic is not computable is counted under na
+dx,dy,count
+na,262144

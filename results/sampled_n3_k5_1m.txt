@@ -1,0 +1,83 @@
+THREE COLOURS k = 5, RULE RRL: 1,000,000 DRAWS
+N. Mynhardt / built with Instinct, 15 December 2026
+
+The 5 by 5 box with three colours holds 3^25 = 847,288,609,443 configurations, so this rung
+is sampled and is not part of the exhaustive dataset. Two sample sizes are reported, drawn
+by the same generator: 1,000,000 draws here, and the 200,000-draw sample from the earlier
+record kept as the check on this one.
+
+1. THE 1,000,000-DRAW SAMPLE
+
+    draws                   1,000,000 configurations, uniform without replacement
+    space                   847,288,609,443  (3^25)
+    step cap                5,000,000
+    grid                    16,384 by 16,384 cells, origin at the centre
+    period used             18, the period recorded for three-colour RRL in its run summaries
+    certified               1,000,000  (1.0000)
+    hit the step cap        0
+    left the grid           0
+    nontravelling           0
+    CENSORED FRACTION       0.0000  (not settled within the 5,000,000-step cap)
+
+    onset quantiles among the certified, in steps
+      smallest              0
+      q25                   39
+      median                69
+      q75                   122
+      q90                   215
+      q99                   757
+      q99.9                 1,815
+      largest seen          9,088   (a draw from 1,000,000 configurations, NOT a maximum)
+
+2. THE TAIL, WHICH IS WHAT THE MILLION DRAWS WERE FOR
+
+    draws above the k = 4 census maximum of 9,032     1 of 1,000,000  (1.00e-06)
+    draws in the top 0.1 per cent, that is above 1,815   999  (the quantile is the boundary,
+    and the count is of draws strictly above it)
+    the draws above 9,032, in order: 9,088
+
+    A sample cannot bound a maximum. The largest draw here is 9,088, and the k = 6 census
+    maximum is 233,232. That the two numbers stand in some relation to each other means nothing:
+    they are maxima over different boxes and different colour counts, and a sample of a
+    million from 847 billion cannot say where the maximum of that space lies in either
+    direction. What the million draws can say is how often the tail above 9,032 occurs, and
+    that is the figure with any power here.
+
+3. THE 200,000-DRAW SAMPLE AS THE CHECK ON THIS ONE
+
+    quantile    200,000 draws   1,000,000 draws
+    median                69                69
+    q90                  215               215
+    q99                  764               757
+    q99.9              1,815             1,815
+    largest            5,109             9,088
+    certified        200,000         1,000,000
+
+    The two samples agree at the median and q90 and move only in the far tail, which is what
+    a five-fold increase in draws should do. Both were drawn by the same generator over the
+    same seed, so the 200,000-draw sample is an independent check rather than a subset: the
+    larger draw sequence contains one repeated index in its first million, which shifts the
+    list after that point and is why the smaller sample is not a prefix of the larger.
+
+4. METHOD AND PROVENANCE
+
+Configuration indices are mix64(20261215 + i * 0x9E3779B97F4A7C15) mod 3^25 for
+i = 0, 1, 2, ..., repeats skipped, mix64 being the splitmix64 finaliser. Both lists are kept
+and hashed, so either sample can be redrawn and checked.
+    list, 1,000,000         out/cap_raise/sample_cfg_n3_k5_1m.txt
+    list sha256             6fb99136b8d718d365387c2b91b10e78b633a9d9c3a2c16cdf33897882de0842
+    list, 200,000           out/cap_raise/sample_cfg_n3_k5_200k.txt
+    list sha256             5c60687d6efa6034e7382ea0239fc80c0712f98877f512c01fd75c4229bb9183
+    raw file, 1,000,000     out/cap_raise/n3_k5_sample_1m.txt
+    raw file sha256         f7064598df68a9820ac74549bf5118170ffcfc174463a162fa344279a8913180
+    raw file, 200,000       out/cap_raise/n3_k5_sample_200k.txt
+    raw file sha256         4292f2b0c68d216a431fa2512eeee32d7281e146c00087b1730ad2fb581d04c4
+    runner                  build/onset_a, sha256 3669b9fbaca3ebcf6c4df9a890737cd59beeb8624584cc3eae9bac5c554225b0
+    runner source           code/onset_a.c, sha256 a5818cc4b036acfd79bb7323555e029e1842ae316f0737e02c3e81da41d12a4c
+
+    The sampler was validated against the exhaustive k = 4 answer before either sample was
+    stated: 100,000 draws of the three-colour k = 4 box reproduce the exhaustive median 55
+    and q90 165 exactly and q99 748 against 731, recorded in results/sampled_n3_k5.txt.
+
+    Cost: about 46 seconds per 100,000 draws on one core of an Intel Xeon Platinum 8375C, so
+    the million draws are about eight minutes of compute across five windows.

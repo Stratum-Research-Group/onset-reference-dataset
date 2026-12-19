@@ -1,0 +1,153 @@
+k = 6 OPEN PLANE: PAIRED STEP-WINDOW SAMPLE, 12,000 AND 60,000 STEPS
+==========================================================================
+
+DESIGN
+  rules        5000 drawn systematically, rule = 12345 + 38221*i
+  stride       38,221 is odd and not a multiple of 3, so it is coprime with
+               191,102,976 = 2^18 x 3^6: the sample never repeats a rule and
+               the last draw stays inside the space (191,079,124 < 191,102,976)
+  pairing      both windows run the same rule list; the pairing check below
+               compares the two rule columns element by element
+  protocol     unchanged from the census: 6 colours, turn in N,L,U,R x next
+               in 0..5, unbounded lattice all colour 0, ant at (0,0) facing
+               East, period p = 1..200 searched over the last 1,200 steps,
+               onset reported one below the last matching index
+  window       12,000 steps is the census window; 60,000 is five times it
+  excluded     rule 534,735 is not in this sample and is not part of this
+               evidence; its single-rule cap raise stands on its own
+
+PAIRING CHECK
+  rule lists identical: True
+  distinct rules in the sample: 5000
+
+PER-WINDOW AGGREGATES
+  12,000 steps
+    rules                    5000
+    settled                  3787  (0.7574)
+    non-interacting          1251  (0.2502)
+    highway                  426  (0.0852)
+    not settled              1213  (0.2426)
+    median cells             155.0
+    median radius            17.0
+    onset min / median / max 0 / 3 / 10079
+    onset 99th percentile    10079
+    periods at the 200 cap   0
+  60,000 steps
+    rules                    5000
+    settled                  3799  (0.7598)
+    non-interacting          1251  (0.2502)
+    highway                  435  (0.0870)
+    not settled              1201  (0.2402)
+    median cells             346.0
+    median radius            28.0
+    onset min / median / max 0 / 3 / 55846
+    onset 99th percentile    10079
+    periods at the 200 cap   0
+
+PAIRED TRANSITIONS, SAME RULE AT BOTH WINDOWS
+  settled at both, same onset and period        3787  (0.7574)
+  settled at both, onset or period moved           0  (0.0000)
+  settled at 12k, NOT settled at 60k               0  (0.0000)
+  NOT settled at 12k, settled at 60k              12  (0.0024)
+  not settled at either window                  1201  (0.2402)
+  non-interacting at 12k, interacting at 60k       0  (0.0000)
+  highway gained at 60k                            9
+  highway lost at 60k                              0
+
+  onsets of the 12 rules that settle only after 12,000 steps:
+    min 12251, median 17863.0, max 55846, above 10,794: 12
+
+PILOT ONSET HISTOGRAM (settled rules only, count per bin)
+  12,000 steps
+    onset          0-100    3569  (0.7138)
+    onset       100-1000      90  (0.0180)
+    onset      1000-2000      10  (0.0020)
+    onset      2000-4000       6  (0.0012)
+    onset      4000-8000       5  (0.0010)
+    onset     8000-10000       1  (0.0002)
+    onset    10000-10794     106  (0.0212)
+    onset      10795-inf       0  (0.0000)
+             not settled    1213  (0.2426)
+  60,000 steps
+    onset          0-100    3569  (0.7138)
+    onset       100-1000      90  (0.0180)
+    onset      1000-2000      10  (0.0020)
+    onset      2000-4000       6  (0.0012)
+    onset      4000-8000       5  (0.0010)
+    onset     8000-10000       1  (0.0002)
+    onset    10000-10794     106  (0.0212)
+    onset      10795-inf      12  (0.0024)
+             not settled    1201  (0.2402)
+
+LIMITS
+  - a systematic sample, not a random one: it bounds nothing outside itself
+  - the period search is still capped at p <= 200, so a rule settling into a
+    longer period reads as not settled at both windows
+  - at 60,000 steps the onset scan can reach at most about 58,799, so that is
+    the observation limit of the wider window, not a bound on the rule space
+  - non-interacting is measured per window (distinct cells >= steps), so it is
+    a window property, not a property of the rule
+  - one of the twelve late settlers sits at 55,846, within 3,000 steps of the
+    60,000-step observation limit, so even the wider window may be clipping that
+    rule; only a longer run would say. 55,846 is the largest onset in this sample
+    of 5,000 rules and is not a space-wide maximum, nor a maximum of any population
+    this sample was drawn to represent
+  - per-rule CSVs are kept in out/k6_paired/sample_5000_12k.csv and
+    out/k6_paired/sample_5000_60k.csv so every figure above can be recomputed
+
+WHY 10,079 REPEATS 106 TIMES
+  All 106 rules whose onset is 10,079 share period 104, 1,804 cells and radius 57,
+  with drift (-2,-2) for 54 of them and (-2,+2) for the other 52: the same four
+  summary statistics, with the drift mirrored. Three of them were checked against
+  their colour sets: rule 5,477,948 reads colours {0,2}, rule 6,013,042 reads {0,4}
+  and rule 6,930,346 reads {0,1,2,4}, and all three return 1,804 cells, radius 57,
+  period 104 and onset 10,079.
+
+  Matching summaries do not prove the trajectories are identical. What is established
+  is that 106 indices share four statistics exactly and that three of them, reading
+  different colour sets, return identical values. That is consistent with one
+  behaviour under colour relabelling, and a trajectory-level comparison would be
+  needed to settle it.
+
+  What follows regardless: the 2.8 per cent of settled rules sitting exactly at
+  10,079 is not a tail in the distribution of behaviour, because rule indices repeat
+  behaviour and a per-index count is dominated by that multiplicity. The same value
+  also appears in our own two-colour exhaustive histogram (results/onset_hist_n2_k5.csv
+  counts 554 configurations at 10,079). A k = 6 histogram meant to describe behaviour
+  needs a class-level collapse, not a per-index count.
+
+SAMPLE AGAINST THE REPORTED FULL-SPACE CENSUS
+  This program is an independent implementation, so the sample also tests the
+  reported census figures. The sample lands close to them:
+
+                                    sample 12k    reported full space
+    settled                         0.7574        0.753486
+    non-interacting                 0.2502        0.250000
+    highway                         0.0852        0.082531
+    median cells                    155.0         161.0
+    median radius                    17.0          18.0
+
+  No sampling error is quoted here and none can be: this is a systematic sample,
+  not a random one, so the differences above are descriptive and carry no confidence
+  interval. Nothing here confirms the reported figures independently of the run that
+  produced them. The non-interacting quarter is the one figure that is exact rather
+  than sampled, and it comes back exact.
+
+CROSS-IMPLEMENTATION CHECK AND REPRODUCIBILITY
+  On a contiguous block of 500 rules from 12,345, the census binary and this program
+  agree on every field: 125 non-interacting, 300 settled, 100 highway, median 636
+  cells and 18 radius, maximum onset 10,079 at rule 12,535, maximum period 104 at the
+  same rule.
+  Rerunning either window produces a byte-identical CSV: 12k md5
+  bbbebb4b59c335dd51394f986e0221db, 60k md5 be1bc88e51c7722f63bc6280b1c211fe.
+
+CENSUS MEDIAN REGRESSION TEST
+  code/test_census_median.py builds the census from the gates zip and compares every
+  scalar field against an independent Python simulation of the same protocol.
+    shipped source: FAIL on count = 1 (median cells 317.0 against a true 634,
+      median radius 20.0 against 40) and FAIL on count = 3 (716.0 against 798,
+      30.0 against 40). PASS on the even counts 2 and 4.
+    with the median computed properly, all four cases PASS, and the even-count values
+      do not move, so no published full-sweep median changes.
+  Run it with: python3 code/test_census_median.py [--patched]
+  Exit status 1 while the defect is present, 0 once it is fixed.

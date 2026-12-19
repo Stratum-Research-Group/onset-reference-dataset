@@ -1,0 +1,18 @@
+MIRROR PAIRS: whether a rule and its mirror produced the same onset histogram
+One line per rung. 'identical' means the two histogram files have the same SHA-256, which
+means the same multiset of onsets over the whole box, not merely the same summary numbers.
+Nothing is claimed about the cause of an agreement or a disagreement. Each rule stands on
+its own exhaustive enumeration.
+
+three colours, k = 3   RRL    vs LLR     identical
+    RRL    configurations    19,683  distinct onsets   871  min      0  max    3383  sha256 cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+    LLR    configurations    19,683  distinct onsets   871  min      0  max    3383  sha256 cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+three colours, k = 4   RRL    vs LLR     NOT identical
+    RRL    configurations 43,046,721  distinct onsets  4808  min      0  max    9032  sha256 1c0afdd8952c641ff52923fb5b1d4a39b36d0f10745e59b6d2122c28a2aea78f
+    LLR    configurations 43,046,721  distinct onsets  4836  min      0  max    8439  sha256 dba95aecfce8fb0f99452c6fac49e5e071b80cb1bdc616ecb442f6e539131726
+four colours, k = 3    RRRL   vs LLLR    identical
+    RRRL   configurations   260,142  distinct onsets  2224  min      0  max    3899  sha256 c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+    LLLR   configurations   260,142  distinct onsets  2224  min      0  max    3899  sha256 c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+five colours, k = 3    RRRRL  vs LLLLR   identical
+    RRRRL  configurations 1,953,125  distinct onsets  4827  min      0  max   14151  sha256 74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0
+    LLLLR  configurations 1,953,125  distinct onsets  4827  min      0  max   14151  sha256 74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0

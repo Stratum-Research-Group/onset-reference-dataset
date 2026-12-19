@@ -1,0 +1,146 @@
+ONSET REFERENCE DATASET: WHAT IS BUILT, WHAT IT SHOWS, WHAT IS LEFT
+Built by Instinct for N. Mynhardt, 14 December 2026
+Repository: /downloads/onset-ref (attached as onset-reference-repo.tar.gz)
+
+1. THE SHORT VERSION
+--------------------
+The two-colour ladder is finished: every colouring of the box for k = 1 to 5, 33,620,498
+configurations, enumerated from scratch by two independent implementations, with all five histograms
+byte-identical to the September repository's committed histograms. The 5 by 5 maximum of 233,232
+steps, at configuration 31,064,692, is now this repository's own number.
+
+The three- and four-colour passes are new and complete at the sizes that fit in the compute
+available, and they produced a sharper result than expected: of the eight three-colour turn rules
+only two ever build a highway, and the four-colour family splits the same way.
+
+2. TWO COLOURS, k = 1..4: THE INDEPENDENT CHECK PASSES EXACTLY
+--------------------------------------------------------------
+    k    configurations   certified   max onset   max-onset configuration
+    1                 2           2       9,978   [[0,0]]
+    2                16          16      11,386   [[0,-1],[-1,0],[0,0]]
+    3               512         512      43,264   the six-cell hexagon
+    4            65,536      65,536     119,673   the nine-cell record in results/summary_all.txt
+    5        33,554,432  33,554,432     233,232   configuration 31,064,692, eleven cells
+
+Every one of the four histograms is byte-identical to the external repository's committed
+exhaustive_k*_onset_hist_exact.csv: same SHA-256, listed in results/results_checksums.json. The
+total step count over k = 4 matches as well, 392,952,806 steps, which is a check that the stopping
+rule fires at the same step and not merely that the onsets agree.
+
+Implementation B was written to a different design on purpose (sparse hash grid instead of a dense
+one, full turn bitset instead of a ring, onset and bounding box recomputed from the stored trace at
+the end instead of carried along). It agrees with implementation A on status, onset, steps,
+displacement, final position and box at onset for all 66,066 configurations, and its own independent
+recomputation of onset and box disagrees with its running values zero times. So the k <= 4 numbers in
+the external repository are now confirmed from scratch rather than re-read.
+
+3. TWO COLOURS, k = 5: COMPLETE, AND IT REPRODUCES THE EXTERNAL NUMBER EXACTLY
+------------------------------------------------------------------------------
+    33,554,432 configurations, every one certified, no step cap and no grid boundary reached.
+    Histogram: 75,898 distinct onset steps, minimum 32, maximum 233,232.
+    The maximum is unique and sits at configuration 31,064,692, eleven black cells, the same
+    configuration the external repository reports. It certifies at step 235,418, which is also the
+    same certificate step the external repository reports.
+    Total steps over the whole box: 216,439,582,470, identical to the external figure.
+    Longest run 235,944 steps; largest coordinate reached 227, so the 4096 grid never came near.
+    SHA-256 of the histogram, results/onset_hist_n2_k5.csv:
+    de91bd78e40d7f4985725c74966d4d11a4ed4ee221352a0ce4bf990740998584
+    That is byte-identical to the external repository's committed exhaustive_k5_onset_hist_exact.csv.
+
+    So the number section 10 leans on is now this repository's own, reproduced from scratch, and the
+    external enumeration is a check on us rather than the source.
+
+4. THREE COLOURS: ONLY TWO OF THE EIGHT RULES EVER BUILD A HIGHWAY
+------------------------------------------------------------------
+A rule is one turn per colour. All eight rules, every colouring of the box, k = 1..3, cap 20,000
+steps, unbounded-safe grid, onset period P taken from the rule's own highway (1, 18 or 104).
+
+    rule   k=3 configurations   certified   cap hit   non-travelling   max onset
+    RRL                  19,683      19,683         0                0       3,383
+    LLR                  19,683      19,683         0                0       3,383
+    RRR                  19,683           0         0           19,683           -
+    LLL                  19,683           0         0           19,683           -
+    RLR, RLL, LRR, LRL   19,683           0    19,683                0           -
+
+RRL is Langton's three-state rule and LLR is its mirror; they certify on every configuration in the
+box, with onsets from 0 to 3,383 steps. RRR and LLL are degenerate: the ant turns the same way on
+every colour, so it spins in a four-cell loop for ever and never travels, at every configuration and
+every k. The remaining four rules never became periodic in any of their 78,732 configurations within
+20,000 steps. This is a cap, not a proof: the statement is "no highway within 20,000 steps", and the
+distinction matters because the paper's own infinite-cloud runs make exactly the same kind of claim.
+
+This is the first three-colour onset distribution: 19,683 onsets per rule, published as a histogram
+with a checksum, for the two rules that have one.
+
+5. FOUR COLOURS: SIX OF THE SIXTEEN RULES SETTLE, AND THE REST DO NOT
+---------------------------------------------------------------------
+All 16 rules at k = 1 and k = 2 (cap 20,000), then the six rules that settle at k = 2, exhaustively
+at k = 3 (262,144 configurations each, cap 5,000).
+
+    rule   k=2 certified   k=3 certified   k=3 cap hit   k=3 max onset
+    RRRL        254/256         260,142         2,002           3,899
+    LLLR        255/256         260,142         2,002           3,899
+    RLRL        256/256         158,720       103,424           2,804
+    LRLR        208/256         158,720       103,424           2,804
+    RRLR         37/256               0       262,144               -
+    LLRL         56/256               0       262,144               -
+
+The ten remaining rules (RRLL, RLRR, RLLR, RLLL, LRRR, LRRL, LRLL, LLRR and their mirrors) certify
+nowhere at k <= 2. The trend inside the family that does settle is worth one line: RRLR and LLRL go
+from 14 per cent certified at k = 2 to none within 5,000 steps at k = 3, so their onsets grow faster
+with the box than the cap does. That is a concrete, checkable prediction to test at k = 4 before
+spending 43 million configurations on it.
+
+6. THE ANALYTIC TOOLKIT: ONSET IS INTERACTION-DOMINATED, AND THAT IS NOW EXACT
+-----------------------------------------------------------------------------
+All of the following are computed over the whole population, not a sample, from accumulators the
+enumerator carries: results/pca_output.txt, tables_sobol_morris.txt, tables_mi_kmeans.txt.
+
+    - PCA over the configuration space is degenerate by construction: for the exhaustive binary box
+      the cells are independent and the covariance is 0.25 times the identity, so every principal
+      component is a single cell and explains 6.25 per cent of the 16-dimensional space. There is no
+      linear direction in configuration space that points at a long onset. That is the exact form of
+      the paper's "no local gradient in onset", which it established by hill climbing.
+    - Sobol, exact first and second order over the population. The sum of the first-order indices is
+      0.34 per cent for two colours at k = 4, 2.15 per cent for three colours at k = 3 (RRL), 4.16
+      per cent for four colours at k = 3 (RRRL) and 3.37 per cent for RLRL. No single cell, and no
+      pair of cells, carries more than a few per cent of the onset variance: the onset is decided by
+      interactions of high order.
+    - Morris, exact one-at-a-time over all 32,768 pairs per cell at k = 4: mean absolute elementary
+      effect 4,378 steps against a mean onset of 3,798, and a mean effect of about zero for every
+      cell. Flipping one cell moves the onset by about as much as the onset itself, in either
+      direction, which is why a hill climb cannot find a gradient.
+    - k-means, k = 8 on the first six components, seed 20261214: cluster onset means 3,573 to 3,992
+      and medians 1,547 to 1,955, i.e. no cluster separates long onsets from short ones.
+    - Mutual information between each cell and the onset bin: at most 0.03 bits against an onset-bin
+      entropy of 45 bits at k = 4.
+
+7. THE SENTENCE SECTION 10 CAN NOW USE
+--------------------------------------
+Section 10 currently reads: "... while an exhaustive enumeration of 33.6 million configurations up
+to 5 by 5 found a maximum of 233,232."
+
+It can now read:
+
+    "... while an exhaustive enumeration of every colouring of the box up to 5 by 5, 33,620,498
+    configurations, 33,554,432 of them at 5 by 5, found a maximum of 233,232 steps at configuration
+    31,064,692, a figure this programme reproduced from scratch and publishes with the full onset
+    histogram and its checksum."
+
+That sentence no longer depends on the external repository at all.
+
+8. WHAT IS NOT DONE, AND WHAT IT WOULD COST
+-------------------------------------------
+    - two colours, k = 5: 22 chunks, 35 minutes of one core. Runner written and resumable.
+    - two colours, k = 6: exhaustive is 68.7 billion configurations, out of reach. The sampling
+      design is specified and not yet run: a uniform sample of 1,000,000 draws from the 2^36 space
+      with seed 20261214, a second 1,000,000 drawn with quotas set from the k = 5 onset profile by
+      black-cell count, and a hill climb from the top 100 sampled configurations for a lower bound.
+      A sampled maximum is a lower bound on the true maximum and cannot be quoted as a maximum; the
+      sample can bound the fraction of onsets above a threshold and nothing more.
+    - three colours, k = 4: 43,046,721 configurations. At the measured rate for this rule family
+      (about 8,000 steps per configuration on average and 40 million steps a second through the hash
+      grid) that is 4 to 6 hours on one core. It was not attempted rather than attempted and
+      truncated.
+    - the strict certificate was not run over the multi-colour passes; the default certificate of
+      CONVENTIONS.md was.

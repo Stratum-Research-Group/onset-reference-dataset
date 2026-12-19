@@ -1,0 +1,46 @@
+k = 6, TWO COLOURS: SAMPLED, NOT ENUMERATED
+The 6 by 6 box holds 2^36 = 68,755,006,208 colourings, so it is sampled by design and this file
+is not part of the dataset. Density p means each cell black independently with probability p, so
+density 50 per cent is the uniform distribution over all 2^36 colourings.
+
+Discipline: quantiles with an interval, draw counts, the step budget and the censored fraction.
+No maximum is reported as a maximum, because a draw from a space of 68.7 billion bounds nothing
+but itself. The largest value seen is given for completeness and labelled as what it is.
+
+box  density        draws   budget  censored   median [q25, q75]       q90      q99   largest seen  above 233,232  state
+6x6    50%    100000000 5,000,000  0.00000    2257 [  964,  5340]    10960    30705        273547              5  complete, 500/500 chunks
+
+Other rungs, complete: 6x6 at density 25 per cent, 400,000 draws, median 1,971, q99 29,757;
+6x6 at density 75 per cent, 400,000 draws, median 2,597, q99 31,556; the 5 by 5 validation rung,
+200,000 draws, median 2,049 against the exhaustive 2,059.
+
+THE TAIL STATISTIC, WHICH IS THE POINT OF THE SAMPLE
+Of 100,000,000 certified draws at density 50 per cent, 5 have an onset above the exhaustive k = 5
+maximum of 233,232. That is a rate of 5.00e-08, with an exact Poisson 95 per cent interval of
+1.6e-08 to 1.2e-07: that interval is what the sample can say about the population, namely the
+probability that a uniformly random 6 by 6 colouring has an onset above 233,232.
+
+The 5 draws above 233,232, each of them a draw and none of them a maximum:
+    273,547, 239,240, 238,677, 236,628, 234,162
+
+WHAT THIS CAN AND CANNOT SAY
+It can bound how common the far tail is, and it shows that the tail exists at k = 6 above the
+k = 5 maximum: the containment argument already said the 6 by 6 maximum is at least 233,232,
+because every 5 by 5 colouring sits inside the 6 by 6 box, and the draws above now exhibit
+specific 6 by 6 colourings outside that box which beat it.
+It cannot say how large the 6 by 6 maximum is. A rate of a few in ten million means the largest
+value in a sample of this size says almost nothing about the largest value in 68.7 billion.
+
+SAMPLER VALIDATION
+On the 5 by 5 box, 200,000 draws at density 50 per cent give median 2,049 with interval
+[2,034, 2,066], against the exhaustive median of 2,059 over all 33,554,432 colourings of that box:
+0.5 per cent, with q90 10,592 against 10,530 and q99 30,354 against 30,094.
+
+COST AND RESUMPTION
+One chunk of 200,000 draws costs about 23 seconds in C and is checkpointed to its own file, so a
+kill costs one chunk. The target was 100,000,000 draws, 500 chunks; all 500 are banked.
+
+PROVENANCE
+This table was built from 500 chunk files, 100,000,000 draws, every file hashed as it was read.
+The per-file sha256 list is k6_chunk_hashes.txt, so this table can be tied to the exact files rather than
+to a count.

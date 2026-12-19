@@ -1,0 +1,28 @@
+The sampling rule, in full.
+
+For each family, the chunks are ordered by chunk number and their data rows
+concatenated, each chunk's header line dropped. With n data rows in the
+family, the sample is the rows at positions floor(i * (n - 1) / 7) for
+i = 0..7: the first row, the last row, and six evenly spaced rows between
+them. Eight rows per family, chosen by position alone, no randomness.
+
+This is a sample. It is not a census and it establishes nothing about the
+rows it does not contain; the exhaustive claim rests on the records files
+themselves, which hold every configuration.
+
+family       data rows  positions taken
+n2_k1                 2  0,1
+n2_k2                16  0,2,4,6,8,10,12,15
+n2_k3               512  0,73,146,219,292,365,438,511
+n2_k4             65536  0,9362,18724,28086,37448,46810,56172,65535
+n2_k5          33554432  0,4793490,9586980,14380470,19173960,23967450,28760940,33554431
+n3_k3_LLR         19683  0,2811,5623,8435,11246,14058,16870,19682
+n3_k3_RRL         19683  0,2811,5623,8435,11246,14058,16870,19682
+n4_k3_LLLR       262144  0,37449,74898,112347,149796,187245,224694,262143
+n4_k3_LLRL       262144  0,37449,74898,112347,149796,187245,224694,262143
+n4_k3_LRLR       262144  0,37449,74898,112347,149796,187245,224694,262143
+n4_k3_RLRL       262144  0,37449,74898,112347,149796,187245,224694,262143
+n4_k3_RRLR       262144  0,37449,74898,112347,149796,187245,224694,262143
+n4_k3_RRRL       262144  0,37449,74898,112347,149796,187245,224694,262143
+n5_k3_LLLLR     1953125  0,279017,558035,837053,1116070,1395088,1674106,1953124
+n5_k3_RRRRL     1953125  0,279017,558035,837053,1116070,1395088,1674106,1953124

@@ -1,0 +1,185 @@
+name: records
+
+# Regenerate the per-configuration records from the committed code, one job per
+# chunk, and check each chunk against data/records_index.tsv.
+#
+# This is the only route the record files have into the repository. A chunk job
+# is handed an explicit [lo,hi) range from code/ladder.py, enumerates exactly
+# that range with the enumerator in this tree, compresses it with the same gzip
+# level the index was built with, and then compares two things with the index:
+# the number of rows and the SHA-256 of the uncompressed records. The compressed
+# hash is reported but not enforced, because gzip's output depends on the zlib
+# build and the records themselves do not.
+#
+# Any mismatch fails that job. The release job runs only when every chunk job
+# succeeded, and only when publish is set to true by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the regenerated records as a release asset (all chunks must be green)"
+        type: boolean
+        default: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the chunk plan and the expected hashes
+        id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          sys.path.insert(0, "code")
+          import ladder
+
+          index = {}
+          for line in open("data/records_index.tsv"):
+              if line.startswith("#") or not line.strip():
+                  continue
+              f = line.rstrip("\n").split("\t")
+              index[(f[0], f[1])] = {"rows": int(f[3]), "sha_raw": f[7], "sha_gz": f[6]}
+
+          include = []
+          for d in ladder.PLAN:
+              for i, lo, hi, pre in ladder.chunks(d):
+                  key = (d["name"], "c%03d" % i)
+                  if key not in index:
+                      continue
+                  include.append({
+                      "family": d["name"], "chunk": "c%03d" % i, "lo": lo, "hi": hi,
+                      "ncol": d["ncol"], "k": d["k"], "rule": d["rule"],
+                      "period": d["period"], "cap": d["cap"], "grid": d["grid"],
+                      "rows": index[key]["rows"], "sha_raw": index[key]["sha_raw"],
+                      "sha_gz": index[key]["sha_gz"],
+                  })
+          print("matrix=" + json.dumps({"include": include}))
+          print("chunks=%d" % len(include), file=sys.stderr)
+          PY
+
+  chunk:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make all verify
+
+      - name: Enumerate the chunk
+        env:
+          FAMILY: ${{ matrix.family }}
+          CHUNK: ${{ matrix.chunk }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          NCOL: ${{ matrix.ncol }}
+          K: ${{ matrix.k }}
+          RULE: ${{ matrix.rule }}
+          PERIOD: ${{ matrix.period }}
+          CAP: ${{ matrix.cap }}
+          GRID: ${{ matrix.grid }}
+        run: |
+          set -eu
+          mkdir -p "out/$FAMILY"
+          ./build/onset_a enum "$NCOL" "$K" "$LO" "$HI" "$CAP" "$PERIOD" "$GRID" \
+              "out/$FAMILY/$CHUNK" 0 2 "$RULE"
+
+      - name: Compress and check against the index
+        env:
+          FAMILY: ${{ matrix.family }}
+          CHUNK: ${{ matrix.chunk }}
+          WANT_ROWS: ${{ matrix.rows }}
+          WANT_RAW: ${{ matrix.sha_raw }}
+          WANT_GZ: ${{ matrix.sha_gz }}
+        run: |
+          set -eu
+          f="out/$FAMILY/${CHUNK}_records.csv"
+          got_rows=$(wc -l < "$f")
+          got_raw=$(sha256sum "$f" | cut -d' ' -f1)
+          gzip -6 -n -c "$f" > "data/$FAMILY.$CHUNK.csv.gz"
+          got_gz=$(sha256sum "data/$FAMILY.$CHUNK.csv.gz" | cut -d' ' -f1)
+          echo "rows:   $got_rows (index says $WANT_ROWS)"
+          echo "raw:    $got_raw"
+          echo "        $WANT_RAW (index)"
+          echo "gz:     $got_gz"
+          echo "        $WANT_GZ (index, reported only: gzip bytes depend on the zlib build)"
+          [ "$got_rows" = "$WANT_ROWS" ] || { echo "row count differs from the index"; exit 1; }
+          [ "$got_raw" = "$WANT_RAW" ] || { echo "uncompressed records differ from the index"; exit 1; }
+
+      - name: Verify every certificate in the chunk
+        env:
+          FAMILY: ${{ matrix.family }}
+          CHUNK: ${{ matrix.chunk }}
+          NCOL: ${{ matrix.ncol }}
+          K: ${{ matrix.k }}
+          RULE: ${{ matrix.rule }}
+          PERIOD: ${{ matrix.period }}
+          CAP: ${{ matrix.cap }}
+          GRID: ${{ matrix.grid }}
+        run: |
+          set -eu
+          ./build/verify_c "$NCOL" "$K" "$RULE" "$PERIOD" "$CAP" "$GRID" \
+              "out/$FAMILY/${CHUNK}_records.csv"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: records-${{ matrix.family }}-${{ matrix.chunk }}
+          path: data/${{ matrix.family }}.${{ matrix.chunk }}.csv.gz
+          if-no-files-found: error
+
+  release:
+    needs: chunk
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: records-*
+          merge-multiple: true
+          path: data
+
+      - name: Check the downloaded set against the index
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import gzip, hashlib, sys
+          bad = 0
+          n = 0
+          for line in open("data/records_index.tsv"):
+              if line.startswith("#") or not line.strip():
+                  continue
+              fam, chunk, path, rows, raw, gz, sha_gz, sha_raw = line.rstrip("\n").split("\t")
+              p = "data/%s.%s.csv.gz" % (fam, chunk)
+              try:
+                  h = hashlib.sha256()
+                  with gzip.open(p, "rb") as f:
+                      for block in iter(lambda: f.read(1 << 20), b""):
+                          h.update(block)
+              except FileNotFoundError:
+                  print("missing", p); bad += 1; continue
+              n += 1
+              if h.hexdigest() != sha_raw:
+                  print("raw hash differs:", p); bad += 1
+          print("checked", n, "files,", bad, "bad")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="records-$(date -u +%Y%m%d-%H%M)"
+          gh release create "$tag" data/*.csv.gz data/records_index.tsv \
+              --title "Record files $tag" \
+              --notes "Regenerated by the records workflow from commit $GITHUB_SHA and checked against data/records_index.tsv. Every chunk job verified every certificate it produced."

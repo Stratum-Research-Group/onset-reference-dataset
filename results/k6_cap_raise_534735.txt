@@ -1,0 +1,74 @@
+k = 6 CAP RAISE, SINGLE RULE 534,735
+17 December 2026
+
+QUESTION
+  The k = 6 open-plane census at 12,000 steps reports its longest highway onset
+  as 10,794, at rule 534,735. A 12,000-step window cannot show anything longer,
+  so that figure was a lower bound. Does this rule's onset actually exceed
+  12,000?
+
+VERDICT
+  No. Rule 534,735 settles at step 10,794 and stays settled. The same onset, the
+  same period 80 and the same drift (dy = +2 per cycle) come back at 12,000,
+  500,000 and 5,000,000 steps. The 12,000-step window was not censoring this
+  rule: 10,794 is the rule's own onset, not an artefact of the cap.
+
+MEASURED
+  steps        cells    radius    period  onset    highway  end position
+  12,000         634        40        80    10,794   yes      (7, 39)
+  500,000     61,634    12,240        80    10,794   yes      (7, 12,239)
+  5,000,000  624,134   124,740        80    10,794   yes      (7, 124,739)
+
+  The period is never at the 200 cap, so the period search was not binding
+  either. Repeats at 500,000 steps are byte-identical
+  (md5 4befc53936720c115c646d2b277c8aa9).
+
+PROVENANCE
+  Rule decoding, from the census source: 534735 in base 24 gives
+  turn = [2,1,2,2,0,0] (U,L,U,U,N,N) and nxt = [3,2,4,2,1,0].
+
+  Reproduction at the former limit, before the window moved: the shipped census
+  source (code/k6census_openplane.c, gcc -O3 -fopenmp, run as
+  ./k6census_openplane --threads 1 --start 534735 --count 1) reports
+  max_highway_onset_within_12k = 10,794, argmax_highway_onset_rule = 534735 and
+  max_highway_period_le_200 = 80 for that single rule. The cap-raise program
+  returns the same onset and the same period at 12,000 steps, so the two
+  implementations agree at the limit before the window changes.
+
+COMMAND
+  gcc -O3 -o k6capraise k6capraise.c
+  ./k6capraise --rule 534735 --steps 12000
+  ./k6capraise --rule 534735 --steps 500000
+  ./k6capraise --rule 534735 --steps 5000000
+
+  Source: code/k6capraise.c. It copies the census protocol unchanged (rule
+  decoding, unbounded lattice, all colour 0, ant at (0,0) facing East, period
+  search p = 1..200 over the last 1,200 steps, onset as the census's backward
+  scan reported one below the last matching index, highway and non-interacting
+  defined as the census defines them). Only the step window is a parameter, and
+  nvis/radius are int32 instead of uint16 so they cannot overflow at large
+  windows.
+
+CAVEATS
+  1. This is one rule, verified. It is not a space-wide maximum and it does not
+     raise one. Whether any other rule has an onset above 10,794 is untouched by
+     this run.
+
+  2. The 12,000-step protocol cannot report an onset above about 10,799 at all.
+     The onset scan is bounded by the 1,200-step detection window
+     (base = 12,000 - 1,200 = 10,800) and the census reports one below the last
+     matching index. So about 10,799 is the highest onset this protocol can
+     observe at all: an observation limit, not a bound on the real maximum. The
+     real space-wide maximum may be larger and is unknown. 10,794 sits 5 below
+     the observation limit, which is why the figure looked like a cap artefact;
+     for this rule it is not one.
+
+  3. The period search is still capped at p <= 200, exactly as in the census. A
+     rule that settles into a longer period remains invisible here.
+
+  4. One defect in the census source found while doing this: with --count 1 the
+     median fields evaluate all_nvis[count/2 - 1] = all_nvis[-1], which is out of
+     bounds, and print a meaningless value. It printed 317.0 cells where the true
+     count is 634. The full sweep is unaffected, because count/2 - 1 >= 0 for
+     any count of 2 or more, but a single-rule run through the census binary
+     should not be trusted for the median fields. Worth a guard.

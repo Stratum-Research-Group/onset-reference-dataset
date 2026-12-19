@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this dataset or the code that produced it, cite it as below."
+title: "Langton-ant highway onsets: an exhaustive census over two to five colours"
+abstract: >-
+  Exhaustive enumeration of every colouring of the k by k box for Langton's ant,
+  for two colours up to k = 5, three colours up to k = 4, four colours up to k = 3
+  and five colours up to k = 3, with a per-configuration certificate for every
+  certified configuration, published histograms, and an independent C verifier
+  that re-derives each certificate from the definition.
+authors:
+  - family-names: "Mynhardt"
+    given-names: "Nick"
+date-released: "2026-12-19"
+license: MIT
+version: "0.1.0"
+keywords:
+  - "Langton's ant"
+  - "highway"
+  - "exhaustive enumeration"
+  - "certificate"
+  - "cellular automaton"

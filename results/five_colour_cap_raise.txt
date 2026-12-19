@@ -1,0 +1,98 @@
+FIVE COLOURS: THE CAP RAISE, AND WHAT THE 20,000-STEP SCREEN COULD NOT SEE
+N. Mynhardt / built with Instinct, 15 December 2026
+
+1. WHY THIS WAS DONE
+
+The published five-colour screen ran every rule at a 20,000-step cap and reported that
+30 of the 32 rules never became periodic. Two things were wrong with that, and neither
+could be seen from the table it produced.
+
+First, only RRRRL and LLLLR had a discovered period, 68. The other 28 rules were run at
+period 104, a value inherited from a neighbouring rule rather than measured for them.
+Second, a 20,000-step cap is short. At four colours k = 3 the same kind of screen hid
+rules whose median onset is around 300,000 steps, and it took a cap raise to find them.
+
+So every rule here is run through a generic period search that measures the period from
+the run itself, at caps far above 20,000. Two limits apply to every figure below and are
+named with them: the search looks for periods up to 4,096 only, and it requires the final
+40,000 steps to match exactly. A rule that does not settle under those limits is
+unresolved, not non-periodic.
+
+2. METHOD
+
+    rung           configurations   draws per rule    step cap   source
+    k = 1                      5            all 5   5,000,000   out/cap_raise/mc5/k1_cap5M.txt
+    k = 2                    625            5,000   1,000,000   out/cap_raise/mc5/k2_cap1M.txt
+    k = 3              1,953,125            2,000   5,000,000   out/cap_raise/mc5/k3_cap5M.txt
+    LRLRL, RLRLR       1,953,125      22,000 each   5,000,000   out/cap_raise/mc5/k3_LRLRL_20k.txt and k3_RLRLR_20k.txt
+
+Draws are uniform from the space by the runner's own seeded generator; the rare-rule
+samples are eleven chunks of 2,000 draws at seeds 1 to 11, so the chunking is documented
+and each chunk can be reproduced on its own.
+
+3. THE FOUR RULES THAT SETTLE
+
+    rule    period   behaviour
+    RRRRL       34, 68  travels; reaches the grid edge at about 139,000 steps
+    LLLLR       34, 68  travels; the same, as the mirror pair being identical predicts
+    RRRRR           1  nontravelling, the ant circles a fixed cell for ever
+    LLLLL           1  nontravelling, the mirror of RRRRR
+
+RRRRL and LLLLR already had exhaustive k = 3 histograms from the published run at a
+20,000-step cap, with census maximum 14,151 and identical sha256. Nothing here changes
+those tables; what is new is that the periods are measured rather than assumed.
+
+4. THE TWO RULES THAT SETTLE RARELY, AND THE MIRROR QUESTION
+
+    LRLRL: 22,000 draws, 5 became periodic, period [252]
+      settling rate 2.27e-04, exact Poisson 95 per cent interval 7.38e-05 to 5.30e-04
+      steps at which they settled: 516,246, 1,157,094, 2,703,608, 3,419,105, 5,000,000 (still running at the cap)
+      raw file out/cap_raise/mc5/k3_LRLRL_20k.txt, sha256 45ffd2d3abb81ed076b271c5721c49aaecfc71d92e6768da4619f7c63eb1e609
+
+    RLRLR: 22,000 draws, 6 became periodic, period [252]
+      settling rate 2.73e-04, exact Poisson 95 per cent interval 1.00e-04 to 5.94e-04
+      steps at which they settled: 547,792, 2,013,687, 3,158,190, 3,339,259, 3,872,626, 5,000,000 (still running at the cap)
+      raw file out/cap_raise/mc5/k3_RLRLR_20k.txt, sha256 1bba905ff8c72c4536709f7ebd20d28c4401e9f3772ef61ea1051c1acf8bc4bd
+
+    The first pass found one hit in 2,000 draws of LRLRL and none in 2,000 of RLRLR, which
+    looked like an asymmetry between a mirror pair. At 22,000 draws each it is not one: the
+    two rates differ by less than a factor of 1.5 and their intervals overlap heavily. The
+    single hit and the zero were what a rate of about 3 in 10,000 does at 2,000 draws.
+    Mirror pairs have matched by sha256 at every rung where both were enumerated, and this
+    is consistent with that; no mechanism is proposed for the pair and none is needed.
+
+5. THE 26 RULES THAT REMAIN UNRESOLVED
+
+    RRRLR, RRRLL, RRLRR, RRLRL, RRLLR, RRLLL, RLRRR, RLRRL, RLRLL, RLLRR, RLLRL, RLLLR, RLLLL, LRRRR, LRRRL, LRRLR, LRRLL, LRLRR, LRLLR, LRLLL, LLRRR, LLRRL, LLRLR, LLRLL, LLLRR, LLLRL
+
+    Counted: 32 rules are 2 travelling settlers, 2 nontravelling, 2 rare travellers and
+    26 unresolved.
+
+    Each was run for 2,000 draws at a 5,000,000-step cap: every draw ran the full cap, none
+    left the grid, and none became periodic over the final 40,000-step window with a period
+    up to 4,096. That is a stronger statement than the screen's and it is still not the
+    statement that these rules never settle. LRLRL and RLRLR are the proof: they settle at
+    about 3 in 10,000, and a 2,000-draw sample of either would usually miss them.
+
+6. THE SENTENCE THIS EXERCISE EARNS
+
+The 20,000-step screen could not have seen either rare rule, because their onsets start
+where that screen stopped: the earliest LRLRL hit settles at 516,246 steps and the
+earliest RLRLR hit at 547,792, both more than twenty-five times the cap the screen used.
+A rule can look dead at 20,000 steps and settle at half a million, and now that is
+measured rather than argued.
+
+7. PROVENANCE
+
+    out/cap_raise/mc5/k1_cap5M.txt                 f3a36ccb448cb2f93f696887fe56efca80195718eb76ff8efe359aecb966b419
+    out/cap_raise/mc5/k2_cap1M.txt                 a5e2440accdd57d09df59d79f0519a44b83c8239a88dcaac7d2f0793dde4672f
+    out/cap_raise/mc5/k3_cap5M.txt                 7083e815df908a265738dbbb49df6831b575d66557fa8827b9e1f58d66b82945
+    out/cap_raise/mc5/k3_LRLRL_20k.txt             45ffd2d3abb81ed076b271c5721c49aaecfc71d92e6768da4619f7c63eb1e609
+    out/cap_raise/mc5/k3_RLRLR_20k.txt             1bba905ff8c72c4536709f7ebd20d28c4401e9f3772ef61ea1051c1acf8bc4bd
+    out/cap_raise/mc5/rules5.txt                   472b5a257268acaca68cdd42a835c03bb28e98f34d51b57c30794b394b8b0e14
+    build/onset_a                                  3669b9fbaca3ebcf6c4df9a890737cd59beeb8624584cc3eae9bac5c554225b0
+    code/onset_a.c                                 a5818cc4b036acfd79bb7323555e029e1842ae316f0737e02c3e81da41d12a4c
+    results/five_colour_screen.txt                 054b594dfe25bccbb2b7883391a3b8a56571d1862b8637815ff33e0b9a92d1c9
+
+    Per-rule raw files for k = 3 are out/cap_raise/mc5/raw_k3_<rule>.txt, one per rule, 32 of them;
+    their hashes are in the commit that added them.

@@ -1,0 +1,119 @@
+PUBLISHED HISTOGRAMS
+N. Mynhardt / built with Instinct, 15 December 2026
+
+Every histogram below was built from the hashed table named beside it. For an
+exhaustive configuration the largest onset is a census maximum: every configuration
+in the space was run. For a sampled one the largest value seen is a draw from a
+sample and is NOT a maximum over the space; the record says so on every such line.
+
+config                 mode              covered / space                 maximum  histogram sha256
+val_k1                 exhaustive              2 / 2                       9,978  413e046a2c5ad0105e01560589a9a0e0a318329ffa7c197af6378996dc1f0a2d
+val_k2                 exhaustive             16 / 16                     11,386  f7f887f3ecfd0fb53626b7ee26f938969861aa0e855eb69e9b759e15ba9a1ffc
+val_k3                 exhaustive            512 / 512                    43,264  e983636c48c5883d611f64cc4a4cabd3590555a47ae7917734f5c40381039853
+val_k4                 exhaustive         65,536 / 65,536                119,673  5d490028f03d9c3f6442c4dd07784de43547f1a83e26fcec9ef51a18f252f211
+n2_k5                  exhaustive     33,554,432 / 33,554,432            233,232  de91bd78e40d7f4985725c74966d4d11a4ed4ee221352a0ce4bf990740998584
+n3_k1_LLL              exhaustive              3 / 3                           -  no histogram, none certified
+n3_k1_LLR              exhaustive              3 / 3                          40  09ac2bd3ee790fe2b3d7a379211639aeb7ca096438f03d142873a97ced451dcf
+n3_k1_LRL              exhaustive              3 / 3                           -  no histogram, all 3 hit the cap
+n3_k1_LRR              exhaustive              3 / 3                           -  no histogram, all 3 hit the cap
+n3_k1_RLL              exhaustive              3 / 3                           -  no histogram, all 3 hit the cap
+n3_k1_RLR              exhaustive              3 / 3                           -  no histogram, all 3 hit the cap
+n3_k1_RRL              exhaustive              3 / 3                          40  09ac2bd3ee790fe2b3d7a379211639aeb7ca096438f03d142873a97ced451dcf
+n3_k1_RRR              exhaustive              3 / 3                           -  no histogram, none certified
+n3_k2_LLL              exhaustive             81 / 81                          -  no histogram, none certified
+n3_k2_LLR              exhaustive             81 / 81                      1,253  23a4c04019fa5dbe4db920b692bc09478c58adff236631bb307916e5740428ac
+n3_k2_LRL              exhaustive             81 / 81                          -  no histogram, all 81 hit the cap
+n3_k2_LRR              exhaustive             81 / 81                          -  no histogram, all 81 hit the cap
+n3_k2_RLL              exhaustive             81 / 81                          -  no histogram, all 81 hit the cap
+n3_k2_RLR              exhaustive             81 / 81                          -  no histogram, all 81 hit the cap
+n3_k2_RRL              exhaustive             81 / 81                         94  336c97107c7189e33d668a14ad5482ed5a0960c7fefe0a71b11dca16fcf5726c
+n3_k2_RRR              exhaustive             81 / 81                          -  no histogram, none certified
+n3_k3_LLL              exhaustive         19,683 / 19,683                      -  no histogram, none certified
+n3_k3_LLR              exhaustive         19,683 / 19,683                  3,383  cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+n3_k3_LRL              exhaustive         19,683 / 19,683                      -  no histogram, all 19,683 hit the cap
+n3_k3_LRR              exhaustive         19,683 / 19,683                      -  no histogram, all 19,683 hit the cap
+n3_k3_RLL              exhaustive         19,683 / 19,683                      -  no histogram, all 19,683 hit the cap
+n3_k3_RLR              exhaustive         19,683 / 19,683                      -  no histogram, all 19,683 hit the cap
+n3_k3_RRL              exhaustive         19,683 / 19,683                  3,383  cb40ad95ec876f33d90029cb25a9141a888f29ba12a9241f7e5285096e156b0e
+n3_k3_RRR              exhaustive         19,683 / 19,683                      -  no histogram, none certified
+n3_k4_LLR              exhaustive     43,046,721 / 43,046,721              8,439  dba95aecfce8fb0f99452c6fac49e5e071b80cb1bdc616ecb442f6e539131726
+n3_k4_RRL              exhaustive     43,046,721 / 43,046,721              9,032  1c0afdd8952c641ff52923fb5b1d4a39b36d0f10745e59b6d2122c28a2aea78f
+n4_k1_LLLL             exhaustive              4 / 4                           -  no histogram, none certified
+n4_k1_LLLR             exhaustive              4 / 4                          80  0af051dada7e8a3f30cfc53e7f417423898050c3cec93bd4711d4639d16121a8
+n4_k1_LLRL             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_LLRR             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_LRLL             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_LRLR             exhaustive              4 / 4                       9,978  8a80dfa0ded940f36562bc1d44239ff48a50f60dd544d1816dca64e20f67a6fb
+n4_k1_LRRL             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_LRRR             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_RLLL             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_RLLR             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_RLRL             exhaustive              4 / 4                       9,978  8a80dfa0ded940f36562bc1d44239ff48a50f60dd544d1816dca64e20f67a6fb
+n4_k1_RLRR             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_RRLL             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_RRLR             exhaustive              4 / 4                           -  no histogram, all 4 hit the cap
+n4_k1_RRRL             exhaustive              4 / 4                          80  0af051dada7e8a3f30cfc53e7f417423898050c3cec93bd4711d4639d16121a8
+n4_k1_RRRR             exhaustive              4 / 4                           -  no histogram, none certified
+n4_k2_LLLL             exhaustive            256 / 256                         -  no histogram, none certified
+n4_k2_LLLR             exhaustive            256 / 256                       691  7337aa98dbb6910522a377a21bd6a4f50f6577622ee9ff238be62a7605a7c693
+n4_k2_LLRL             exhaustive            256 / 256                     8,424  c25b4a0077dac39d923da7d82fa1547c4e18b40dd6babe6031f518ef24954a1e
+n4_k2_LLRR             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_LRLL             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_LRLR             exhaustive            256 / 256                    11,670  819246bf9faa505e67c495eafcdd9fac88148f2e23694039744b32aa609b8ae0
+n4_k2_LRRL             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_LRRR             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_RLLL             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_RLLR             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_RLRL             exhaustive            256 / 256                    11,386  86b26ed5f8aa22eeef31a44d3547e95d6a00de78f200168226a1e45624f54dbe
+n4_k2_RLRR             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_RRLL             exhaustive            256 / 256                         -  no histogram, all 256 hit the cap
+n4_k2_RRLR             exhaustive            256 / 256                    11,697  512185d829f81822b75cb4c53ed3c93cbe2e36e7ebfb7f134640f9a994f93dec
+n4_k2_RRRL             exhaustive            256 / 256                     1,605  0dc5c9c82ac856715c1576ddfb5699633e578f488c763a2ef9d1130b468ba73c
+n4_k2_RRRR             exhaustive            256 / 256                         -  no histogram, none certified
+n4_k3_LLLR             exhaustive        262,144 / 262,144                 3,899  c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+n4_k3_LLRL             exhaustive        262,144 / 262,144                     -  no histogram, all 262,144 hit the cap
+n4_k3_LRLR             exhaustive        262,144 / 262,144                 2,804  15568372e44d9c3f8a6e44e3083fa591c53d557a612d0f273aeb11e5d26bc811
+n4_k3_RLRL             exhaustive        262,144 / 262,144                 2,804  15568372e44d9c3f8a6e44e3083fa591c53d557a612d0f273aeb11e5d26bc811
+n4_k3_RRLR             exhaustive        262,144 / 262,144                     -  no histogram, all 262,144 hit the cap
+n4_k3_RRRL             exhaustive        262,144 / 262,144                 3,899  c5e626c3f039bebecd63937b8abff3032164d84746d0331499593a680567e8ac
+n5_k3_LLLLR            exhaustive      1,953,125 / 1,953,125              14,151  74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0
+n5_k3_RRRRL            exhaustive      1,953,125 / 1,953,125              14,151  74aa5381ed65fe0e66e7818cd226ab7c8a6088e6dac53daab31563245e8880b0
+
+SAMPLED, NOT ENUMERATED
+k = 6 two colours, 6x6 box, rule RL
+  space 2^36 = 68,755,006,208 configurations; 100,000,000 draws, 500 chunks
+  largest draw seen 273,547. That is NOT a maximum and no maximum is claimed for this box.
+  draws above 233,232: 5 of 100,000,000; rate 5.00e-08, exact Poisson 95 per cent interval
+  1.6e-08 to 1.2e-07.
+  table results/k6_sampled.txt  sha256 631fdaf3eaf4cf2f31a39f827c3d0a6c24780a7a11fb3e4941aaec0b42033d2b
+
+three colours k = 5, rule RRL, 5x5 box
+  space 3^25 = 847,288,609,443 configurations; 1,000,000 draws, all certified, censored 0.0000
+  median 69, q90 215, q99 757, q99.9 1,815; largest draw seen 9,088, which is NOT a maximum.
+  draws above the k = 4 census maximum of 9,032: 1 of 1,000,000, a rate of 1.0e-06.
+  The 200,000-draw sample drawn by the same generator agrees at the median and q90 and is
+  kept as the check on this one. Both rest on the k = 4 validation: 100,000 draws reproduce
+  the exhaustive median 55 and q90 165 exactly and q99 748 against 731.
+  record results/sampled_n3_k5_1m.txt  sha256 e335065646b44f0ddb8ffcc3a4a39ed77a46534a9e1a80c671ce788571c7c4ba
+  check  results/sampled_n3_k5.txt  sha256 1bb08fefebdf103e2a2a79708161f810501b4b2a97ed3ed56e11ef6293bc3464
+
+board-size sweep, density 50 per cent, rule RL, budget 200,000 steps at every rung
+  rungs 5x5 to 1024x1024 report quantiles among certified runs and a censored fraction;
+  from 2048x2048 up nothing certified inside the budget, so those rungs carry no maximum
+  and no onset at all.
+  table results/sweep_table.txt  sha256 05df00b47b8e9c19af763e84e94feb26f9fc5ee6366ea7dfa7087e3d4d551b77
+
+OBSERVATIONS, STATED AS OBSERVATIONS
+  Three colours k = 4: the mirror pair RRL and LLR are NOT identical, with census maxima
+  9,032 and 8,439. Every other mirror pair in this dataset is identical by sha256. This is
+  an observation about these two tables; it is not a symmetry result and not a claim about
+  broken symmetry.
+  Four colours k = 3: every rule that certified nothing inside the 5,000-step cap was re-run
+  at a 5,000,000-step cap. RRLR and LLRL settle for 4,864 and 4,869 of 5,000 sampled
+  configurations, median onsets 318,104 and 294,372. RLRL and LRLR settle for every one of
+  5,000 sampled configurations, median onsets 2,272 and 2,374. Of the 2,002 configurations
+  of RRRL, and the same 2,002 of LLLR, that hit the 5,000-step cap, 35 certify at 5,000,000
+  steps and 1,967 leave the grid without a period being certified. So the 5,000-step cap was
+  binding for four of these six rules, and for the other two the honest statement is "not
+  settled within the cap, and travelled past the edge of the grid first", never "does not
+  travel". Record: results/cap_raise_n4_k3.txt, sha256 0450ad53a41663e030b1400dd551176a9cf8290cb87c268f36d8a9047bc5cb66.

@@ -1,0 +1,153 @@
+SAME-BOARD CROSS-CHECK, chunk 0 / j 0 AS SUPPLIED
+17 December 2026
+
+WHAT WAS SUPPLIED
+  chunk=0 j=0, "12k= 0  60k= 0", bits = 011000100000011000000000000000000000
+
+GEOMETRY AND BIT ORDER, GROUNDED RATHER THAN ASSUMED
+  The classic two-colour rule on a 6x6 box, ant at (0,0) facing North, black =
+  colour 1, turn right on white and left on black. A board of 36 bits needs an
+  order; the repo's config convention (code/onset_a.c) makes digit i the colour
+  of cell (xmin + i%k, ymin + i/k) with xmin = ymin = -3, so digit i is row
+  j = i//6, column i%6, x fastest. Reading the leftmost character as digit 0
+  (the least significant bit) gives these five black cells:
+
+    (-3,-2) (-2,-3) (-2,-1) (-1,-3) (-1,-1)
+
+  That reading is the one that fits the supplied statuses; the opposite reading
+  (leftmost = most significant) does not. Details under DISAMBIGUATION below.
+
+RESULT: TWO INDEPENDENT IMPLEMENTATIONS AGREE ON THIS BOARD
+  Repo sampler certificate (onset_k6_sample.py, its own onset(), CAP patched):
+    cap 12,000  status 0   L 1,247   certifies at step 3,431   drift (2,-2)
+    cap 60,000  status 0   L 1,247   certifies at step 3,431   drift (2,-2)
+
+  This repository's enumerator (onset_a one 2 6 24646 <cap> 104 4096 0 RL):
+    cap 12,000  status 0   s 1,247   steps 3,431   disp (2,-2)  period 104
+    cap 60,000  status 0   s 1,247   steps 3,431   disp (2,-2)  period 104
+
+  Identical onset and identical certificate step from a C enumerator and an
+  independent Python one. Both supply status 0 at both caps, which is what was
+  reported.
+
+THE TWO ZEROS ARE STATUS CODES, NOT ONSETS
+  The sampler's onset() returns (status, L, n, dispx, dispy). Status 0 means
+  certified: the turn trace repeats with period exactly 104, the box has been
+  left behind by a 20-cell margin in both axes, and that has held for 21 x 104 =
+  2,184 steps past the onset. Status 1 is a cap hit, status 3 is periodic but not
+  travelling. On this board the onset itself is 1,247, and the run certifies at
+  step 3,431, well inside both caps. So "12k = 0, 60k = 0" says certified at
+  both caps, and says nothing about the onset value.
+
+THE TWO ONSET CONVENTIONS ARE NOT THE SAME, AND THE GAP IS ABOUT ONE PERIOD
+  Turn-based (his L, and this repo's two-colour enumerator):
+    L = max{ n >= 1 : t[n] != t[n + 104] }, the last step at which the turn
+    differed from the turn one period earlier. Here L = 1,247.
+  Position-based (the six-colour pilot's detector: period searched 1..200 over
+  the last 1,200 steps, onset = last index at which the displacement relation
+  fails):
+    period 104, onset 1,349, drift (2,-2), at both 12,000 and 60,000 steps.
+  1,349 against 1,247 is a gap of 102, one period less 2. That is what the two
+  definitions should differ by: turns become periodic first, and the position
+  displacement only settles once a full period of periodic turns has been walked.
+  Both detectors find the same period and the same drift, so the two are
+  consistent once the offset is allowed for, but a histogram that mixes them
+  would be shifted by roughly one period.
+
+DISAMBIGUATION OF BIT ORDER
+  Reading the leftmost character as the most significant bit instead gives the
+  board 26312966144, and this repo's enumerator returns status 1 at a 12,000 cap
+  (onset 11,896, cap hit) and status 0 only at 60,000 (onset 14,103). That
+  contradicts the supplied "12k = 0", so the leftmost-character-is-digit-0
+  reading is the one used above.
+
+THESE BITS ARE NOT THE REPO SAMPLER'S chunk 0 / j 0 DRAW -- SUPERSEDED, SEE RECONCILED AT THE END
+  Regenerating the sampler's own board from its PRNG (SEED 20261214, draw_salt(0,0),
+  density 50 per cent) gives 18 black cells and a different string in every
+  position:
+    011001101010101011000011101100010011
+  Over chunk 0..2, j 0..199 (600 draws) the sampler's black-cell count ranges
+  from 9 to 28 with a mode of 18, and no draw matches the supplied 36 bits. The
+  supplied board has 5 black cells, which this generator does not produce.
+  So the wrapper that produced outcomes.json is not drawing boards the way
+  onset_k6_sample.py does, and its (chunk, j) labels do not address the repo
+  sampler's draws. What would settle it is the wrapper itself, or one line of
+  it, or the onset value L alongside the status.
+
+FILES AND COMMANDS
+  ./onset_a one 2 6 24646 12000 104 4096 0 RL
+  ./onset_a one 2 6 24646 60000 104 4096 0 RL
+  python3 -c "import onset_k6_sample as m; m.CAP=12000; print(m.onset({(-3,-2),(-2,-3),(-2,-1),(-1,-3),(-1,-1)}))"
+  Nothing was committed, published or emailed from this check.
+
+RECONCILIATION ATTEMPT: WHY THE SUPPLIED BITS DIFFER FROM THE REPO DRAW
+  Supplied call shape (wrapper line, 17 December): ok6.board(6, 6, ok6.draw_salt(chunk, j)).
+  That is identical to the repo's own board() and draw_salt(), so the call itself is
+  not the difference.
+
+  Version check. The repo holds exactly one revision of onset_k6_sample.py (55a353c),
+  with SEED 20261214, W = H = 6, DENSITY_PCT = 50, CHUNK 200000, CAP 5000000. The
+  copy in /downloads and the copy in the clone are byte-identical, sha256
+  780ed6b683feb2a0c3fc98b5fa353ef335db0c51da8bf040becd4f5e810c7043. So "the repo
+  version" is unambiguous and it cannot produce the supplied board.
+
+  Ordering search. Over chunk 0..9 x j 0..9, in eight serialisations (row-major and
+  column-major, each with x or y ascending or descending), plus string reversal and
+  0/1 inversion, no draw matches the supplied 36 bits. Ordering and numbering
+  offsets are therefore ruled out for every small offset.
+
+  Density. The supplied board has 5 black cells. A 50 per cent generator produces
+  5 or fewer out of 36 with probability 6.5e-6. The mismatch is in the generator's
+  constants, not in how the board is written down.
+
+  Not the histogram shape. The repo's own boards certify with onsets 1,866 / 337 /
+  1,525 / 1,942 for chunk 0, j 0..3, all inside 0k-5k. So "all 500 draws in 0k-5k"
+  does not distinguish the two generators; the difference is in the specific boards,
+  not in the shape of the sample.
+
+  What the evidence supports: either his ok6 module differs from the repo copy (a
+  density near 15 per cent would give about 5 cells, which is the leading candidate),
+  or the bits field does not hold the board itself. Both are settled by one command
+  and one line:
+
+    python3 -c "import onset_k6_sample as ok6; b=ok6.board(6,6,ok6.draw_salt(0,0)); print(ok6.__file__); print(ok6.SEED, ok6.DENSITY_PCT, ok6.W, ok6.H); print(len(b)); print(''.join('1' if (i%6-3,j-3) in b else '0' for j in range(6) for i in range(6)))"
+
+  If his module is the repo copy this prints the repo path, SEED 20261214, 50, 6, 6,
+  18 cells and 011001101010101011000011101100010011. Anything else tells us the
+  constant that differs. Plus the single line in pilot_12k_60k.py that writes the
+  bits field, which settles whether bits is the board.
+
+RECONCILED: THE SUPPLIED BITS ARE THE TRUE BOARD, SERIALISED OVER THE WRONG WINDOW
+  Supplied by the wrapper author on 17 December: ok6.SEED = 0x135295e,
+  ok6.DENSITY_PCT = 50, len(cells) = 18, and the cause -- the bits were written over
+  range(6) instead of the board's centred coordinates.
+
+  Seed: 0x135295e = 20,261,214, identical to the repo sampler's SEED = 20261214. No
+  difference there.
+
+  The true board (chunk 0, j 0, centred, xmin = ymin = -3), 18 cells:
+    (-3,-2) (-3,-1) (-3,1) (-2,-3) (-2,2) (-1,-3) (-1,-2) (-1,-1) (-1,1)
+    (0,1) (1,-2) (1,-1) (1,0) (1,2) (2,-3) (2,-1) (2,0) (2,2)
+  Config index 53,917,996,390.
+
+  Serialising membership over range(6) keeps only the cells with 0 <= x,y <= 5:
+  (0,1) (1,0) (1,2) (2,0) (2,2). Written row-major with i fastest, that gives
+  011000100000011000000000000000000000, which is the supplied string character for
+  character. So the five-cell board above was the serialisation, not a board any
+  pipeline ran, and the earlier five-cell results stand only as a check on that
+  string.
+
+  All three implementations on the true board, at both caps:
+
+    cap 12,000 and 60,000, this repo's enumerator (onset_a one 2 6 53917996390 <cap> 104 4096 0 RL):
+      status 0, onset 1,866, certifies at step 4,050, disp (2,-2), period 104
+    cap 12,000 and 60,000, the repo sampler's own onset():
+      status 0, L 1,866, certifies at step 4,050, disp (2,-2)
+    displacement detector (period searched 1..200 over the last 1,200 steps), T = 12,000 and 60,000:
+      period 104, onset 1,968, drift (2,-2)
+
+  The two certificate implementations agree exactly, so the status 0 at both caps is
+  confirmed on the draw he actually ran. The displacement convention sits 102 higher,
+  which is the same 102 seen on the serialised string (1,349 against 1,247), so the
+  offset is a fixed property of the two definitions -- one period less two steps --
+  and not a coincidence on one board.

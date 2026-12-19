@@ -1,0 +1,8 @@
+# schema 2
+# family n2_k4  ncol 2  k 4  rule RL  period 104  cap 5000000  grid 4096
+# enumeration bounds lo 0 hi 65536 (exhaustive, nothing sampled)
+# configurations counted 65536 of 65536 (complete)
+# statistic period: period found by the displacement detector
+# a configuration for which the statistic is not computable is counted under na
+period,count
+104,65536
