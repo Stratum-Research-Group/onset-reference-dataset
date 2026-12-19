@@ -1,5 +1,5 @@
 # schema 2
-# family n4_k3_LLLR  ncol 4  k 3  rule LLLR  period 52  cap 5000  grid 16384
+# family n4_k3_LLLR  ncol 4  k 3  rule LLLR  period 52  cap 200000  grid 16384
 # enumeration bounds lo 0 hi 262144 (exhaustive, nothing sampled)
 # configurations counted 262144 of 262144 (complete)
 # statistic onset: turn-convention onset s
@@ -2229,4 +2229,38 @@ onset,count
 3746,1
 3877,1
 3899,1
-na,2002
+3947,1
+3950,1
+3951,1
+3955,1
+4046,1
+4084,1
+4088,1
+4107,1
+4128,1
+4193,1
+4197,1
+4204,1
+4208,1
+4231,1
+4273,1
+4281,1
+4372,1
+4376,1
+4561,1
+4565,1
+4568,1
+4701,2
+4705,1
+4769,1
+4772,1
+4773,1
+4776,1
+4777,1
+4780,1
+4784,1
+4938,1
+5233,1
+5237,1
+5472,1
+na,1967
