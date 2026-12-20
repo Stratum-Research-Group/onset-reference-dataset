@@ -503,9 +503,16 @@ int main(int argc, char **argv)
                   : r.status == ST_NONTRAVEL ? "nontravel"
                   : r.status == ST_BOUNDARY ? "boundary"
                   :                           "cap";
-                fprintf(frec, "%llu,%d,%lld,%lld,%d,%d,%d,%d,%d,%d,%d,%d,",
+                fprintf(frec, "%llu,%d,%lld,%lld,%d,%d,%d,%d,",
                         (unsigned long long)cfg, r.status, (long long)r.s, (long long)r.steps,
-                        r.dispx, r.dispy, r.fx, r.fy, r.bx0, r.by0, r.bx1, r.by1);
+                        r.dispx, r.dispy, r.fx, r.fy);
+                /* The box is defined at the onset step. A row with no certificate has
+                 * no onset step, so it has no box: the four fields are empty (null),
+                 * never 0 and never the extent at the end of the run. */
+                if (r.status == ST_CERT)
+                    fprintf(frec, "%d,%d,%d,%d,", r.bx0, r.by0, r.bx1, r.by1);
+                else
+                    fprintf(frec, ",,,,");
                 if (r.status == ST_CERT && r.pdisp > 0)
                     fprintf(frec, "%d,%lld,%s\n", r.pdisp, (long long)r.sdisp, cls);
                 else

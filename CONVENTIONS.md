@@ -50,6 +50,20 @@ STRICT mode adds, and must not certify earlier than the default rule: the headin
 heading after n-P; every one of the last P positions clears the box by 20; and the span of the last P
 positions is narrower than the drift accumulated over the 20 verified periods.
 
+## The bounding box column
+
+The records carry four box columns, `bx0,by0,bx1,by1`, in cells, relative to the origin. They are the
+smallest axis-aligned rectangle containing every cell modified up to and including the onset step s,
+the initial rule cells and the origin cell included. This is the same rectangle that certificate
+condition 3 uses, so a reader can check a certificate against the box in the same row.
+
+The box is defined only where s exists. A run with no certificate has no onset step, so it has no
+box: the four fields are empty, which is a null, and never 0 and never the extent at the end of the
+run. In a CSV that is an empty field, `cfg,status,s,steps,dispx,dispy,fx,fy,,,,,pdisp,sdisp,class`; in
+a table it is NULL. Both implementations follow this, and `verify_c` enforces it in both directions:
+a numeric box on a row with no certificate fails, and a null box on a certified row fails. `pdisp` and
+`sdisp` keep their own separate `na` convention because they are text columns by construction.
+
 ## Where these differ from the external work
 
 - The external repository is two colours only. The N-colour generalisation above is this

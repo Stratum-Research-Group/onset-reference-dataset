@@ -155,17 +155,49 @@ static void recompute(uint64_t cfg, int k, res_t *r)
     }
 }
 
+/* split a CSV line into fields in place; returns the number of fields found */
+static int split_fields(char *line, char **f, int max)
+{
+    int n = 0;
+    char *p = line;
+    while (n < max) {
+        f[n++] = p;
+        char *c = strchr(p, ',');
+        if (!c) break;
+        *c = 0;
+        p = c + 1;
+    }
+    if (n > 0) {
+        size_t L = strlen(f[n - 1]);
+        while (L && (f[n - 1][L - 1] == '\n' || f[n - 1][L - 1] == '\r')) f[n - 1][--L] = 0;
+    }
+    return n;
+}
+
 /* returns 1 when the record verifies */
 static int check_line(char *line, int k, int *nbad, char *why, size_t whylen)
 {
     unsigned long long cfg;
-    int st, dx, dy, fx, fy, bx0, by0, bx1, by1;
+    int st, dx, dy, fx, fy, bx0 = 0, by0 = 0, bx1 = 0, by1 = 0;
     long long s, steps;
     char pdisp[16], sdisp[16];
-    int n = sscanf(line, "%llu,%d,%lld,%lld,%d,%d,%d,%d,%d,%d,%d,%d,%15[^,],%15[^,],",
-                   &cfg, &st, &s, &steps, &dx, &dy, &fx, &fy, &bx0, &by0, &bx1, &by1,
-                   pdisp, sdisp);
-    if (n < 14) return 0;
+    char *f[16];
+    int n = split_fields(line, f, 16);
+    if (n < 15) return 0;
+    cfg = strtoull(f[0], 0, 10);
+    st = atoi(f[1]);
+    s = atoll(f[2]);
+    steps = atoll(f[3]);
+    dx = atoi(f[4]);
+    dy = atoi(f[5]);
+    fx = atoi(f[6]);
+    fy = atoi(f[7]);
+    /* f[8..11] is the box: empty (null) when there is no certificate, numeric when
+     * there is. pdisp and sdisp keep their own na convention, which is separate. */
+    int box_null = (f[8][0] == 0);
+    if (!box_null) { bx0 = atoi(f[8]); by0 = atoi(f[9]); bx1 = atoi(f[10]); by1 = atoi(f[11]); }
+    snprintf(pdisp, sizeof pdisp, "%s", f[12]);
+    snprintf(sdisp, sizeof sdisp, "%s", f[13]);
     res_t r;
     recompute(cfg, k, &r);
     *nbad = 0;
@@ -174,7 +206,13 @@ static int check_line(char *line, int k, int *nbad, char *why, size_t whylen)
     if (steps != r.steps) { (*nbad)++; snprintf(why, whylen, "steps %lld vs %lld", steps, r.steps); return 0; }
     if (dx != r.dx || dy != r.dy) { (*nbad)++; snprintf(why, whylen, "drift (%d,%d) vs (%d,%d)", dx, dy, r.dx, r.dy); return 0; }
     if (fx != r.fx || fy != r.fy) { (*nbad)++; snprintf(why, whylen, "pos (%d,%d) vs (%d,%d)", fx, fy, r.fx, r.fy); return 0; }
-    if (bx0 != r.bx0 || by0 != r.by0 || bx1 != r.bx1 || by1 != r.by1) {
+    /* a null box is correct exactly when there is no certificate, and a numeric
+     * box is correct exactly when there is one */
+    if (r.status != 0) {
+        if (!box_null) { (*nbad)++; snprintf(why, whylen, "bbox present but no onset step"); return 0; }
+    } else if (box_null) {
+        (*nbad)++; snprintf(why, whylen, "bbox null but certificate present"); return 0;
+    } else if (bx0 != r.bx0 || by0 != r.by0 || bx1 != r.bx1 || by1 != r.by1) {
         (*nbad)++; snprintf(why, whylen, "bbox vs (%d,%d,%d,%d)", r.bx0, r.by0, r.bx1, r.by1); return 0;
     }
     /* na is the only correct value when the detector found no period, and a
