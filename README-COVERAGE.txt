@@ -95,26 +95,28 @@ nothing is empty AT THAT CAP, not empty.
   the onset, completion, drift, box, period and displacement onset, and it
   enforces na in both directions.
 
-  Seventeen of the twenty-seven families are swept: 125,232,420 of 127,853,860
-  rows verified, 0 failed, 0 skipped. Measured verifier wall time, summed over
-  the runs as each chunk finished: about 3,121 s on one core, of which 130 s is
-  the fourteen smaller families, 2,496 s is two colours k = 5 and 495 s is the
-  two three colour k = 4 families.
+  Every row in the census is swept: 127,853,860 of 127,853,860 rows verified, 0
+  failed, 0 skipped. Measured verifier wall time, summed over the runs as each
+  chunk finished: about 3,121 s on one core for the seventeen original families,
+  of which 130 s is the fourteen smaller families, 2,496 s is two colours k = 5
+  and 495 s is the two three colour k = 4 families.
 
-  The ten n4_k3 families added at cap 200,000 on 20 December 2026 are enumerated
-  and their records are in data/, and they are NOT yet swept. The sweep started
-  on 20 December 2026 at 00:16 SAST. It runs in fixed 45,000-row chunks, and each
-  chunk's boundary and its result are appended to out/verify_screen4/progress.tsv
-  as it finishes: a chunked run that cannot resume is one power cut away from an
-  unverifiable claim, so the boundaries and the partial sums are the record and
-  the sum of the chunks is the family. Measured cost of the whole gap: about 83
-  minutes of verifier time on one core, 19 s per 10,000 rows on an all-capped
-  family, expected to finish on 20 December 2026.
+  The ten n4_k3 families at cap 200,000 were swept last, between 00:16 and
+  15:52 SAST on 20 December 2026: 2,621,440 rows in 166 chunks, 7,499 s of
+  verifier time on one core, 2.86 ms per row over the whole set. Per family
+  the rate runs 33 to 60 s per 15,000 rows: LRLL and RLRR at 33, the middle
+  six at 37 to 39, LLLL at 57 and RRRR at 60, the two mechanism-dead families
+  being the slow ones because every configuration runs to the cap. The
+  verifier cannot resume, so a chunked run is one power cut away from an
+  unverifiable claim; every chunk's configuration range, row count, result and
+  wall time is therefore in results/sweep_n4_k3_cap200000.tsv, and the sum of
+  the chunks is the family. Checked from that file: each family's chunks tile
+  0..262,143 exactly once, no overlap and no gap, 262,144 rows each, every
+  chunk reporting failed 0 and skipped 0.
 
   There is no sampled verification anywhere in this census, and no family is
-  partially verified: a family is either swept row by row or it is named above
-  as not yet swept. For the seventeen original families the sweep is complete
-  and this paragraph replaces the earlier one that reported 31.3 per cent.
+  partially verified: a family is swept row by row or it is named as not swept,
+  and none is named.
 
 4. THE SAMPLE, AND WHY IT IS NOT THE CENSUS
 
