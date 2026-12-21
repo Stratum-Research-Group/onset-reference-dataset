@@ -101,31 +101,35 @@ nothing is empty AT THAT CAP, not empty.
   of which 130 s is the fourteen smaller families, 2,496 s is two colours k = 5
   and 495 s is the two three colour k = 4 families.
 
-  The ten n4_k3 families at cap 200,000 were swept last, between 00:16 and
-  15:52 SAST on 20 December 2026: 2,621,440 rows in 166 chunks, 7,499 s of
-  verifier time on one core. Per family that is 32.7 s per 15,000 rows for
-  LRLL and 33.0 for RLRR, 37.0 to 38.8 for the six between them, and 57.3 and
-  60.4 for LLLL and RRRR, whose rows are non-travelling and so run the full
-  cap without the early exit a certificate allows. The verifier cannot resume,
-  so a chunked run is one power cut away from an unverifiable claim; every
-  chunk's configuration range, row count, result and wall time is therefore in
-  results/sweep_n4_k3_cap200000.tsv, and the sum of the chunks is the family.
-  Checked from that file: each family's chunks tile 0..262,143 exactly once,
-  no overlap and no gap, 262,144 rows each, every chunk reporting failed 0 and
-  skipped 0.
+  The ten n4_k3 families at cap 200,000 were swept last, between 00:16 and 15:52
+  SAST on 20 December 2026: 2,621,440 rows in 166 chunks, 7,499 s of verifier
+  time on one core. Per family that is 32.7 s per 15,000 rows for LRLL and 33.0
+  for RLRR, 37.0 to 38.8 for the six between them, and 57.3 and 60.4 for LLLL
+  and RRRR, whose rows are non-travelling and so run the full cap without the
+  early exit a certificate allows. The
+  verifier cannot resume, so a chunked run is one power cut away from an
+  unverifiable claim; every chunk's configuration range, row count, result and
+  wall time is therefore in results/sweep_n4_k3_cap200000.tsv, and the sum of the
+  chunks is the family. Checked from that file: each family's chunks tile
+  0..262,143 exactly once, no overlap and no gap, 262,144 rows each, every chunk
+  reporting failed 0 and skipped 0.
 
   There is no sampled verification anywhere in this census, and no family is
   partially verified: a family is swept row by row or it is named as not swept,
   and none is named.
 
-  One change is owed a full re-sweep. The box columns were made null on rows
-  without a certificate (see CONVENTIONS.md), which changed the bytes of the
-  sixteen record files that hold such rows. Those sixteen have been checked
-  mechanically over every row - no numeric box where there is no certificate and
-  no empty box where there is one - and RRLR has been verified in full, 262,144
-  of 262,144, but the remaining fifteen have not yet been re-swept under the new
-  rule. That re-sweep is about 160 minutes of verifier time and this paragraph
-  is what says so until it lands.
+  The box change has been re-swept in full. The box columns were made null on
+  rows without a certificate (see CONVENTIONS.md), which changed the bytes of the
+  sixteen record files that hold such rows. All sixteen have now been swept again
+  under the new rule, reading the shipped data/ files rather than the working
+  copies: 4,194,304 of 4,194,304 rows verified, 0 failed, 0 skipped, in 116
+  chunks whose ranges, row counts, results and wall times are in
+  results/resweep_n4_k3_cap200000.tsv, which carries one extra line for a
+  15,000-row duplicate test chunk of RRRL run before its full pass. The sixteen
+  families each tile 0..262,143 exactly once, no overlap and no gap. One verifier did all sixteen, built
+  byte-identically from code/verify_c.c at the commit that made the change, so
+  the sixteen files are one consistent set and not a mixture of before and
+  after.
 
 4. THE SAMPLE, AND WHY IT IS NOT THE CENSUS
 
