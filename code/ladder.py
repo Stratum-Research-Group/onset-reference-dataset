@@ -52,10 +52,10 @@ PLAN = [
          total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RLRL"),
     dict(name="n4_k3_LRLR", ncol=4, k=3, rule="LRLR", period=104, cap=5000, grid=16384,
          total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LRLR"),
-    dict(name="n4_k3_RRLR", ncol=4, k=3, rule="RRLR", period=384, cap=5000, grid=16384,
-         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRLR"),
-    dict(name="n4_k3_LLRL", ncol=4, k=3, rule="LLRL", period=384, cap=5000, grid=16384,
-         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLRL"),
+    dict(name="n4_k3_RRLR", ncol=4, k=3, rule="RRLR", period=384, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule RRLR, cap 200,000"),
+    dict(name="n4_k3_LLRL", ncol=4, k=3, rule="LLRL", period=384, cap=200000, grid=16384,
+         total=262144, chunk=262144, note="four colours k=3, exhaustive, rule LLRL, cap 200,000"),
     # ---- four colours, k = 3, the ten rules the earlier census skipped. Cap
     #      200,000, grid 16384. Period 52 is carried over from the RRRL screen
     #      and is never exercised here: no configuration of any of these ten

@@ -24,8 +24,8 @@ nothing is empty AT THAT CAP, not empty.
     n4_k3_LLLR   LLLR       262144      200000      260177        1967          1  efd3241f64e17358
     n4_k3_RLRL   RLRL       262144        5000      158720      103424          1  05aaef012f3e6202
     n4_k3_LRLR   LRLR       262144        5000      158720      103424          1  4969cd69f58849f0
-    n4_k3_RRLR   RRLR       262144        5000           0      262144          1  50fddc35955af89d
-    n4_k3_LLRL   LLRL       262144        5000           0      262144          1  76e88639f49361e1
+    n4_k3_RRLR   RRLR       262144      200000      104004      158140          1  3a404859c02915ec
+    n4_k3_LLRL   LLRL       262144      200000      104004      158140          1  9ce28b683de27d1b
     n4_k3_LLLL   LLLL       262144      200000           0      262144          1  614d8049aa9426e0
     n4_k3_RRRR   RRRR       262144      200000           0      262144          1  b0a788f57b03a962
     n4_k3_LLRR   LLRR       262144      200000           0      262144          1  9e6575ba809e7912
@@ -39,15 +39,18 @@ nothing is empty AT THAT CAP, not empty.
     n5_k3_RRRRL  RRRRL     1953125       20000     1953125           0          8  d647e3cafb3ac999
     n5_k3_LLLLR  LLLLR     1953125       20000     1953125           0          8  40ea75046d17893f
 
-  Two of them certify nothing at all, and the sentence they carry is the one in
-  the table: n4_k3_RRLR and n4_k3_LLRL were run at a 5,000-step cap, every one of
-  their 262,144 configurations capped, and the onset is undefined for all of
-  them. There is no highway within 5,000 steps for any configuration of either
-  family. That is a statement about the cap as much as about the rule, and a
-  probe of 1,000 configurations per family at a 1,000,000-step cap found 743 and
-  763 of 1,000 certifying, rising to 972 and 979 at 5,000,000. So the zeros are
-  the cap, and a re-run at a higher cap replaces them; until that re-run lands,
-  these two rows read zero at 5,000 and nothing more.
+  Two of them were first measured at a 5,000-step cap, and the sentence they
+  carried was about the cap rather than about the rule: n4_k3_RRLR and
+  n4_k3_LLRL were run at cap 5,000, every one of their 262,144 configurations
+  capped, and the onset undefined for all of them. There is no highway within
+  5,000 steps for any configuration of either family, and a family that
+  certifies nothing at a cap is empty at that cap, not empty. A probe of 1,000
+  configurations per family at a 1,000,000-step cap found 743 and 763 of 1,000
+  certifying, rising to 972 and 979 at 5,000,000, so the zeros were the cap.
+  Both families have now been re-run at cap 200,000, period 384 and grid 16384
+  unchanged: 104,004 of 262,144 certify in each, 158,140 cap out in each, and
+  the two rows above read 104,004 certified and 158,140 not at 200,000 in place
+  of 0 and 262,144 at 5,000.
 
   Ten more families were added on 20 December 2026, the ten n4_k3 rules the
   earlier census did not carry, each at a 200,000-step cap: n4_k3_LLLL, RRRR,
@@ -113,6 +116,12 @@ nothing is empty AT THAT CAP, not empty.
   chunks is the family. Checked from that file: each family's chunks tile
   0..262,143 exactly once, no overlap and no gap, 262,144 rows each, every chunk
   reporting failed 0 and skipped 0.
+
+  The two families raised from cap 5,000 to 200,000, n4_k3_RRLR and
+  n4_k3_LLRL, were swept after that change: 524,288 rows in 16 chunks of 32,768,
+  every chunk reporting verified with 0 failed and 0 skipped, 793 s of verifier
+  time on one core. Each family's eight chunks tile 0..262,143 exactly once, no
+  overlap and no gap.
 
   There is no sampled verification anywhere in this census, and no family is
   partially verified: a family is swept row by row or it is named as not swept,
