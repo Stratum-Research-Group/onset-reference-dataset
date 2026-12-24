@@ -3,3 +3,5 @@ build/
 __pycache__/
 *.pyc
 *.o
+data/*.csv.gz
+data/records_index_release.tsv
