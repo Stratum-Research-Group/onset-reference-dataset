@@ -18,6 +18,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "out")
 MANIFEST = os.path.join(OUT, "manifest.json")
+INDEX = os.path.join(ROOT, "data", "records_index.tsv")
 
 # name, kind, argv builder, total configs, chunk size
 PLAN = [
@@ -132,6 +133,27 @@ def tail_cfgs(name):
     return tot
 
 
+def published_rows(name):
+    """Configurations of one family that the committed index says are shipped.
+
+    out/ is gitignored, so a fresh clone has no manifest and every family would
+    otherwise read "not started" while the census is in fact published as release
+    assets. data/records_index.tsv is committed, so it is the state a reader can
+    see without running anything.
+    """
+    if not os.path.isfile(INDEX):
+        return 0
+    rows = 0
+    with open(INDEX) as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 4 and parts[0] == name:
+                rows += int(parts[3]) - 1  # rows counts the header line
+    return rows
+
+
 def status():
     man = {"datasets": []}
     for d in PLAN:
@@ -139,17 +161,24 @@ def status():
         ndone = sum(1 for i, lo, hi, pre in ch if done(pre))
         nhist = sum(1 for i, lo, hi, pre in ch if done(pre) or hist_only(pre))
         cfgs = sum(hi - lo for i, lo, hi, pre in ch if done(pre)) + tail_cfgs(d["name"])
-        if cfgs >= d["total"]:
+        pub = published_rows(d["name"])
+        if pub >= d["total"]:
+            cfgs, ndone = d["total"], len(ch)
+        elif cfgs >= d["total"]:
             ndone = len(ch)
         man["datasets"].append(dict(name=d["name"], note=d["note"], rule=d["rule"],
                                     total=d["total"], chunks=len(ch), chunks_done=ndone,
-                                    configs_done=cfgs, complete=(ndone == len(ch))))
+                                    configs_done=cfgs, published=pub,
+                                    complete=(ndone == len(ch))))
         if ndone == len(ch):
-            state = "COMPLETE"
+            state = ("COMPLETE, published in data/records_index.tsv" if pub >= d["total"]
+                     else "COMPLETE, chunks in out/")
         elif nhist == len(ch):
             state = "HIST ONLY, no certificates"
         elif ndone:
             state = "in progress"
+        elif pub:
+            state = f"PARTIAL, {pub:,} configurations published"
         else:
             state = "not started"
         print(f"{d['name']:<14} {cfgs:>12,} / {d['total']:>12,} configs  "
