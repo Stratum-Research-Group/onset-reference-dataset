@@ -128,6 +128,16 @@ nothing is empty AT THAT CAP, not empty.
   time on one core. Each family's eight chunks tile 0..262,143 exactly once, no
   overlap and no gap.
 
+  The published assets have been fetched and checked from outside as well: on
+  25 December 2026 all 80 files were downloaded from release records-20261221-2017 and
+  each was checked twice, the SHA-256 as published against
+  data/records_index_release.tsv and the SHA-256 of the decompressed records against
+  data/records_index.tsv. 80 of 80 matched on both, 0 bad, 1,082,082,900 bytes. Two
+  spot checks against the verifier were then run on the files as shipped: n3_k3_RRL,
+  19,683 rows, verified 19,683, failed 0, skipped 0; and the first 500 rows of
+  n4_k3_RRLR at period 384 and cap 200,000, verified 500, failed 0, skipped 0, which is
+  one of the two families whose cap was raised.
+
   There is no sampled verification anywhere in this census, and no family is
   partially verified: a family is swept row by row or it is named as not swept,
   and none is named.
@@ -147,12 +157,15 @@ nothing is empty AT THAT CAP, not empty.
 
 4. THE SAMPLE, AND WHY IT IS NOT THE CENSUS
 
-  results/certificates_sample.csv holds 114 certificate rows, eight per family
-  drawn by position from the records, with the rule written out in
-  results/certificates_sample_rule.txt. It exists so a reader can check, without
-  downloading a gigabyte, that the published files decode to certificates the
-  verifier accepts; it is drawn from the same files the release publishes. It establishes
-  nothing about the rows it does not contain. Every count in this file comes
+  results/certificates_sample.csv holds 210 certificate rows, eight per family
+  across the twenty-seven families, drawn by position from the records, with the rule
+  written out in results/certificates_sample_rule.txt. It exists so a reader can check,
+  without downloading a gigabyte, that the published files decode to certificates the
+  verifier accepts; it is drawn from the same files the release publishes, and it was
+  re-drawn from those files on 25 December 2026. The version it replaces was the
+  15 December draw, made before the cap raise, and its n4_k3_RRLR and n4_k3_LLRL rows
+  read a cap of 5,000 and no certificate. It establishes nothing about the rows it does
+  not contain. Every count in this file comes
   from the records themselves, which hold every configuration in the family.
 
 5. SYMMETRY: HOW MANY OF THE SEVENTEEN ARE THE SAME OBJECT
