@@ -1,6 +1,17 @@
 PER-CONFIGURATION CERTIFICATES
 N. Mynhardt / built with Instinct, 15 December 2026
 
+SUPERSEDED IN PART, 25 December 2026. This is the 15 December record. Two families changed on
+21 December, when their cap was raised from 5,000 to 200,000: n4_k3_RRLR and n4_k3_LLRL certify
+104,004 of 262,144 each, onsets 205 to 191,932, with histogram hashes
+3a404859c02915ecfb2d90c644de806f7c012a12bf065a540565e38bb396d55e
+and
+9ce28b683de27d1b5519983d225d6487fa6fc37593de9cf2f5fae01c79bc272b
+The RRRL and LLLR blocks below read a census maximum onset of 3,899, which is the 20,000-step run;
+at cap 200,000 the maximum is 5,472 over 260,177 certified configurations. Current hashes are in
+results/results_checksums.json and current coverage is README-COVERAGE.txt.
+
+
 One record per configuration. Every figure names the file it was read from and
 that file's sha256, so a reader can recompute it without trusting this document.
 Period: the period used for each configuration is the one recorded in that rule's own run summary, out/mc/<name>_summary.txt. Periods are per rule and not interchangeable (RRRL and LLLR 52, RLRL and LRLR 104, RRLR and LLRL 384, three-colour RRL and LLR 18); running a rule at a neighbouring rule's period returns a plausible wrong answer.

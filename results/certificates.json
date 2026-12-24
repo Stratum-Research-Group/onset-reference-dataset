@@ -1,4 +1,5 @@
 {
+ "superseded_note": "15 December build. n4_k3_RRLR and n4_k3_LLRL were re-run at cap 200,000 on 21 December and certify 104,004 of 262,144 each, onsets 205 to 191,932; the RRRL and LLLR census maximum recorded here (3,899) is the 20,000-step figure, and at cap 200,000 it is 5,472 over 260,177 certified configurations. Current hashes: results/results_checksums.json. Current coverage: README-COVERAGE.txt.",
  "configurations": [
   {
    "boundary": 0,

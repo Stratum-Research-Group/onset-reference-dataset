@@ -1,3 +1,10 @@
+
+SUPERSEDED, 25 December 2026. This list is the 15 December build, made before the histograms were
+rebuilt from the shipped records and before the four-colour k = 3 cap was raised from 5,000 and
+20,000 to 200,000. Its hashes are hashes of that build's files, and the RRRL and LLLR maximum of
+3,899 is the 20,000-step figure. The current statement of coverage is README-COVERAGE.txt and the
+current hashes of the published histograms are in results/results_checksums.json.
+
 PUBLISHED HISTOGRAMS
 N. Mynhardt / built with Instinct, 15 December 2026
 

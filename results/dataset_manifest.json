@@ -1,4 +1,5 @@
 {
+ "superseded_note": "19 December build. Sixteen record files were rewritten when box columns became null on rows without an onset step (c5fd71e), and the n4_k3_RRLR and n4_k3_LLRL record files were rewritten when their cap was raised from 5,000 to 200,000 (c9c1531), so the hashes recorded here for those files are not the hashes of the files that ship. data/records_index.tsv is the manifest to check against.",
  "schema": 2,
  "generated_by": "code/make_manifest.py",
  "onset_definition": "turn convention, last step at which t[n] differs from t[n+P]",

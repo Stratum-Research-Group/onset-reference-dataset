@@ -1,3 +1,11 @@
+
+SUPERSEDED IN PART, 25 December 2026. This manifest is the 19 December build. The record files for
+n4_k3_RRLR and n4_k3_LLRL were rewritten on 21 December when their cap was raised from 5,000 to
+200,000, and sixteen record files were rewritten earlier when the box columns were made null on
+rows without an onset step, so the hashes below for those families and for every family carrying
+such rows are no longer the hashes of the files that ship. data/records_index.tsv is the manifest of
+what ships, with both SHA-256 values for every file, and it is the one to check against.
+
 ONSET REFERENCE DATASET MANIFEST
 schema 2. Every file below is listed with its row count, its sha256,
 and the exact command that produced it. Row counts include the header line.
