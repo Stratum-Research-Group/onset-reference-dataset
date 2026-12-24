@@ -9,7 +9,7 @@
 
 [![C](https://img.shields.io/badge/C-C11%20%7C%20Dual%20Implementations-00599C.svg)](code/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](code/)
-[![Dataset](https://img.shields.io/badge/Records-125%2C232%2C420%20certified-2ea44f.svg)](https://github.com/Stratum-Research-Group/onset-reference-dataset/releases)
+[![Dataset](https://img.shields.io/badge/Records-127%2C853%2C860%20certified-2ea44f.svg)](https://github.com/Stratum-Research-Group/onset-reference-dataset/releases)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENCE)
 [![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/onset-reference-dataset)
 
@@ -49,13 +49,22 @@ classic `RL` and P = 104; the multi-colour rules and their periods are printed w
 | three colours, k = 3 | LLR | 19,683 | 19,683 | 0 .. 3,383 | 3,383 | `hist_onset_n3_k3_LLR.csv` `6746331384bd1e3f` |
 | three colours, k = 4 | RRL | 43,046,721 | 43,046,721 | 0 .. 9,032 | 9,032 | `hist_onset_n3_k4_RRL.csv` `1b26b079ff3261f7` |
 | three colours, k = 4 | LLR | 43,046,721 | 43,046,721 | 0 .. 8,439 | 8,439 | `hist_onset_n3_k4_LLR.csv` `e13d0e0fb8f183ce` |
-| four colours, k = 1..2 | all 16 rules | 16 x (4 + 256) = 4,160 | earlier run, not rebuilt | earlier run | earlier run | `no current histogram` `-` |
-| four colours, k = 3 | RRRL | 262,144 | 260,142 (2,002 capped) | 0 .. 3,899 | 3,899 | `hist_onset_n4_k3_RRRL.csv` `53b503e649259087` |
-| four colours, k = 3 | LLLR | 262,144 | 260,142 (2,002 capped) | 0 .. 3,899 | 3,899 | `hist_onset_n4_k3_LLLR.csv` `b23ee74bfa3366d8` |
+| four colours, k = 3 | RRRL | 262,144 | 260,177 (1,967 capped) | 0 .. 5,472 | 5,472 | `hist_onset_n4_k3_RRRL.csv` `012726c5e1e3b9dc` |
+| four colours, k = 3 | LLLR | 262,144 | 260,177 (1,967 capped) | 0 .. 5,472 | 5,472 | `hist_onset_n4_k3_LLLR.csv` `efd3241f64e17358` |
 | four colours, k = 3 | RLRL | 262,144 | 158,720 (103,424 capped) | 200 .. 2,804 | 2,804 | `hist_onset_n4_k3_RLRL.csv` `05aaef012f3e6202` |
 | four colours, k = 3 | LRLR | 262,144 | 158,720 (103,424 capped) | 200 .. 2,804 | 2,804 | `hist_onset_n4_k3_LRLR.csv` `4969cd69f58849f0` |
-| four colours, k = 3 | RRLR | 262,144 | 0 | none within the step cap | - | `empty (hist_onset_n4_k3_RRLR.csv)` `50fddc35955af89d` |
-| four colours, k = 3 | LLRL | 262,144 | 0 | none within the step cap | - | `empty (hist_onset_n4_k3_LLRL.csv)` `76e88639f49361e1` |
+| four colours, k = 3 | RRLR | 262,144 | 104,004 (158,140 capped) | 205 .. 191,932 | 191,932 | `hist_onset_n4_k3_RRLR.csv` `3a404859c02915ec` |
+| four colours, k = 3 | LLRL | 262,144 | 104,004 (158,140 capped) | 205 .. 191,932 | 191,932 | `hist_onset_n4_k3_LLRL.csv` `9ce28b683de27d1b` |
+| four colours, k = 3 | LLLL | 262,144 | 0 (262,144 non-travelling) | none within the step cap | - | `hist_onset_n4_k3_LLLL.csv` `614d8049aa9426e0` |
+| four colours, k = 3 | RRRR | 262,144 | 0 (262,144 non-travelling) | none within the step cap | - | `hist_onset_n4_k3_RRRR.csv` `b0a788f57b03a962` |
+| four colours, k = 3 | LLRR | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_LLRR.csv` `9e6575ba809e7912` |
+| four colours, k = 3 | RRLL | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_RRLL.csv` `b942bf04d0e407ec` |
+| four colours, k = 3 | LRLL | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_LRLL.csv` `1d5d972624391dfa` |
+| four colours, k = 3 | RLRR | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_RLRR.csv` `c4197923ed43c6ed` |
+| four colours, k = 3 | LRRL | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_LRRL.csv` `5b3cfac163638cc5` |
+| four colours, k = 3 | RLLR | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_RLLR.csv` `9676259950ae9254` |
+| four colours, k = 3 | LRRR | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_LRRR.csv` `9948493200939deb` |
+| four colours, k = 3 | RLLL | 262,144 | 0 (262,144 capped) | none within the step cap | - | `hist_onset_n4_k3_RLLL.csv` `127d27e1479430a1` |
 | five colours, k = 3 | RRRRL | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `hist_onset_n5_k3_RRRRL.csv` `d647e3cafb3ac999` |
 | five colours, k = 3 | LLLLR | 1,953,125 | 1,953,125 | 0 .. 14,151 | 14,151 | `hist_onset_n5_k3_LLLLR.csv` `40ea75046d17893f` |
 
@@ -65,19 +74,22 @@ three-colour k = 4 families so the rebuilt values above can be compared against 
 
 Full SHA-256 values are in `results/results_checksums.json`, `results/checksums_five_colour.txt`
 and `results/checksums_three_colour_k4.txt`. The per-dataset table with certified, capped,
-boundary and non-travelling counts is `results/summary_all.txt`, and the manifest of which chunks
-exist is `out/manifest.json`.
+boundary and non-travelling counts is `results/summary_all.txt`, and the manifest of the published
+chunks is `data/records_index.tsv`.
 
-Where those numbers come from, row by row. Every row except the two three-colour k = 4 rows is
-backed by the records in `data/`: the onset range and maximum are read from the histograms in
-`results/`, and those histograms were rebuilt from the same records, whose row counts and SHA-256
-are in `data/records_index.tsv`. The two three-colour k = 4 rows are the exception and say so:
-their histograms are from an earlier run, before the displacement-window fix, and have not been
-rebuilt, so their ranges are the earlier run's report and are not final. Their records are absent
-from `data/`, and the census is not complete until they are there. They are produced by
-`python3 code/ladder.py run 1 n3_k4_RRL` (and `n3_k4_LLR`), one chunk per call, followed by
-`sh code/pack_records.sh n3_k4_RRL`, which writes the files into `data/` and adds their rows and
-hashes to the index.
+Where those numbers come from, row by row. Every row is backed by the records in `data/`: the onset
+range and maximum are read from the histograms in `results/`, and every histogram was rebuilt from
+the same records by `code/hist_from_records.py`, whose row counts and SHA-256 are in
+`data/records_index.tsv`. There are no exceptions left. The two three-colour k = 4 rows used to be the exception: their
+records were absent and their histograms came from an earlier run. Both are now committed, eight
+chunks each, and rebuilt from those chunks. The four-colour rows carry the cap they
+were measured at, 200,000 steps. RRRL and LLLR read 3,899 in an earlier version of this file, which
+was the 20,000-step run; the 200,000-step rebuild finds onsets to 5,472 and certifies 260,177 of
+262,144.
+
+The three- and four-colour screens at k = 1 and 2, all eight and all sixteen rules at cap 20,000,
+are not census families and carry no records. They are in `results/summary_all.txt` and are
+reported there as screens.
 
 Where a rule never produces a highway the histogram is empty and the result is a cap: those rows
 say "no highway within the step cap", which is a bound and not a proof.
@@ -85,10 +97,15 @@ say "no highway within the step cap", which is a bound and not a proof.
 ### The two-colour ladder reproduces an independent enumeration exactly
 
 `evanmack45/langtons-ant-highway` enumerates the same boxes for two colours. All five of its
-committed histograms are reproduced here **byte for byte**: the same SHA-256 for k = 1, 2, 3, 4 and
-5. The k = 5 maximum of 233,232 sits at configuration 31,064,692, certifies at step 235,418, and the
-total over the whole box is 216,439,582,470 executed steps, all three identical to that
-repository's figures. Two implementations written to different designs produced them
+committed histograms are reproduced here **row for row**: for k = 1, 2, 3, 4 and 5 the numeric rows
+are identical, down to the last onset and its count. The files are not byte-identical and this file
+does not claim they are: every histogram here carries a six-line provenance header and names its
+first column `onset`, where the external files have no header and name it `s`. Strip both and the
+bytes agree. `results/external_two_colour_check.txt` records the two SHA-256 values for each k side
+by side, so the difference can be checked in one command rather than taken on trust. The k = 5
+maximum of 233,232 sits at configuration 31,064,692, certifies at step 235,418, and the total over
+the whole box is 216,439,582,470 executed steps, all three identical to that repository's figures.
+Two implementations written to different designs produced them
 (`code/onset_a.c` dense grid with a ring of per-step boxes, `code/onset_b.c` sparse hash grid with
 the onset and the box recomputed from the stored trace), and they agree on every field for every
 configuration up to k = 4.
@@ -132,17 +149,17 @@ compressed hash is the transfer check for the file as shipped. The uncompressed
 hash is what a regenerated file is checked against, because gzip's output depends
 on the zlib build while the records themselves do not.
 
-Measured sizes of the published set, all seventeen families, 70 files:
+Measured sizes of the published set, all twenty-seven families, 80 files:
 
 | | bytes |
 |---|---:|
-| records, uncompressed | 7,052,850,270 |
-| records, compressed | 1,067,370,315 |
+| records, uncompressed | 7,174,092,959 |
+| records, compressed | 1,082,082,900 |
 | largest single compressed file | 37,569,200 |
-| files | 70 |
-| data rows | 125,232,420 |
+| files | 80 |
+| data rows | 127,853,860 |
 
-All seventeen families are enumerated and all seventy files are published. The
+All twenty-seven families are enumerated and all eighty files are published. The
 files are release assets, not files in git, so a fresh clone gets the code, the
 verifier, the histograms and the index, and runs `sh code/fetch_records.sh` when
 it needs the records. The table above and the index say what is published, and
@@ -158,12 +175,14 @@ rejects `na` where a number belongs and a number where `na` belongs.
 
 What has been swept, stated exactly rather than implied:
 
-- All seventeen families: 125,232,420 certificates, verified 125,232,420,
+- All twenty-seven families: 127,853,860 certificates, verified 127,853,860,
   failed 0, skipped 0.
-- Measured verifier wall time, summed over the runs as each chunk finished:
-  about 3,121 s on one core. 130 s is the fourteen smaller families, 2,496 s is
-  two colours k = 5, and 495 s is the two three-colour k = 4 families at
-  43,046,721 configurations each.
+- Measured verifier wall time, summed over the runs as each chunk finished: about
+  3,121 s for the seventeen original families on one core (130 s the fourteen smaller
+  ones, 2,496 s two colours k = 5, 495 s the two three-colour k = 4 families at
+  43,046,721 configurations each), 7,499 s for the ten four-colour k = 3 families at
+  cap 200,000, and 793 s for the two raised from cap 5,000 to 200,000, about 11,413 s
+  in all.
 
 There is no sampled or partial verification anywhere in this census. A sample is
 never reported as a sweep, and a sweep is never reported as complete before it is.
