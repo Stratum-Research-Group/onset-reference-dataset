@@ -1,3 +1,8 @@
+SUPERSEDED, 25 December 2026. This list is the 14 December build and names the histograms
+results/onset_hist_n5_k3_*.csv, which were later rebuilt as results/hist_onset_n5_k3_*.csv with a
+provenance header, so neither the filenames nor the hashes below are current. Current hashes:
+results/results_checksums.json.
+
 # five-colour k=3 package, 14 December 2026
 # every line is sha256, then the file
 054b594dfe25bccbb2b7883391a3b8a56571d1862b8637815ff33e0b9a92d1c9  results/five_colour_screen.txt

@@ -1,3 +1,8 @@
+SUPERSEDED IN PART, 25 December 2026. This table is the 20 December snapshot. Its six n4_k3 rows
+carry the pre-raise figures (RRRL and LLLR 260,142 certified at cap 20,000, RRLR and LLRL 0 at cap
+5,000), and the ten four-colour families added on 20 December are not in it at all. Current figures:
+README-COVERAGE.txt section 1 and the histograms in results/.
+
 dataset                rule      configs  certified        cap   boundary  nontrav
 smin                   smax                                                       
 val_k1                 RL              2          2          0          0        0     9978

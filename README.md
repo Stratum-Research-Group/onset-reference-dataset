@@ -72,10 +72,13 @@ Every hash above is of `results/<file>`, computed with `sha256sum`. These are th
 histograms, rebuilt from the records in `data/`. `results/earlier_run/onset_hist_*.csv` is the earlier run, kept for the two
 three-colour k = 4 families so the rebuilt values above can be compared against it.
 
-Full SHA-256 values are in `results/results_checksums.json`, `results/checksums_five_colour.txt`
-and `results/checksums_three_colour_k4.txt`. The per-dataset table with certified, capped,
-boundary and non-travelling counts is `results/summary_all.txt`, and the manifest of the published
-chunks is `data/records_index.tsv`.
+Full SHA-256 values of the current histograms are in `results/results_checksums.json`, regenerated
+from the files above by `code/published_checksums.py`. `results/checksums_five_colour.txt` and
+`results/checksums_three_colour_k4.txt` are 14 December snapshots and name the files as they were
+then, `results/onset_hist_*.csv`. The per-family split into certified, capped and non-travelling is
+the certified column above and, family by family, `README-COVERAGE.txt`; `results/summary_all.txt`
+is the 20 December snapshot and carries the pre-raise figures for the six four-colour families it
+lists. The manifest of the published chunks is `data/records_index.tsv`.
 
 Where those numbers come from, row by row. Every row is backed by the records in `data/`: the onset
 range and maximum are read from the histograms in `results/`, and every histogram was rebuilt from

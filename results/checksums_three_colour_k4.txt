@@ -1,3 +1,9 @@
+SUPERSEDED, 25 December 2026. This list is the 14 December build and names the histograms
+results/onset_hist_n3_k4_*.csv, which were later rebuilt as results/hist_onset_n3_k4_*.csv with a
+provenance header, so neither the filenames nor the hashes below are current. It also hashes
+results/summary_all.txt and code/ladder.py as they stood that day. Current hashes:
+results/results_checksums.json.
+
 # three colours k=4 package, 14 December 2026
 # sha256, then the file
 1c0afdd8952c641ff52923fb5b1d4a39b36d0f10745e59b6d2122c28a2aea78f  results/onset_hist_n3_k4_RRL.csv
