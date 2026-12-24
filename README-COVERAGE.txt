@@ -1,5 +1,5 @@
 ONSET REFERENCE DATASET: COVERAGE, SCHEMA AND WHAT IS STILL OUTSTANDING
-19 December 2026. This file states coverage exactly. Where something is not
+19 December 2026, revised 25 December 2026. This file states coverage exactly. Where something is not
 finished it says so and gives the measured number, not an estimate dressed up.
 Every family carries the step cap it was measured at: a family that certifies
 nothing is empty AT THAT CAP, not empty.
@@ -66,9 +66,12 @@ nothing is empty AT THAT CAP, not empty.
   1,000,000-step probe; that probe stands beside the census as a separate,
   labelled observation and is not the cap.
 
-  Records: 80 files, 127,853,860 data rows, 7,200,317,321 bytes uncompressed,
-  1,089,083,185 bytes compressed, largest single compressed file 37,569,200 bytes
-  (data/n3_k4_RRL.c005.csv.gz). Every file's row count, raw bytes, compressed bytes
+  Records: 80 files, 127,853,860 data rows, 7,174,092,959 bytes uncompressed,
+  1,082,082,900 bytes compressed, largest single compressed file 37,569,200 bytes
+  (data/n3_k4_RRL.c005.csv.gz). These are the totals in data/records_index.tsv at
+  this commit. The totals printed in the 19 December version of this file,
+  7,200,317,321 and 1,089,083,185, were taken before the box-null change (c5fd71e)
+  and the cap raise (c9c1531) rewrote sixteen and two record files respectively. Every file's row count, raw bytes, compressed bytes
   and both SHA-256 values are in data/records_index.tsv.
 
   Where the record files are, exactly: they are NOT in git history. A repository
@@ -86,10 +89,12 @@ nothing is empty AT THAT CAP, not empty.
 
 2. WHAT IS NOT DONE YET
 
-  Nothing in the enumeration. All twenty-seven families are enumerated and all
-  of them have their records in data/ and their six histograms rebuilt from
-  those records. The only work left is the sweep of the ten families added at
-  cap 200,000 on 20 December 2026, which section 3 states.
+  Nothing in the enumeration. All twenty-seven families are enumerated, all of
+  them have their records in data/ and their six histograms rebuilt from those
+  records, and the sweep of the ten families added at cap 200,000 on 20 December
+  2026 is finished and stated in section 3: 2,621,440 rows, 0 failed, 0 skipped.
+  The two raised from cap 5,000 to 200,000 are swept too: 524,288 rows, 0 failed,
+  0 skipped.
 
 3. WHAT HAS ACTUALLY BEEN VERIFIED
 
@@ -205,10 +210,14 @@ nothing is empty AT THAT CAP, not empty.
     n4_k3_LRRR    LRRR    n4_k3_RLLL, under the mirror (not tested)
     n4_k3_RLLL    RLLL    n4_k3_LRRR, under the mirror (not tested)
 
-  The five pairs added on 20 December 2026 are listed as pairs only, and are not
-  demonstrated. Their onset histogram is na for every one of the 262,144
-  configurations, so the histogram test below has nothing to compare on them and
-  the mirror is neither shown nor refuted for those five.
+  The five pairs added on 20 December 2026 are listed as pairs only and are not
+  measured, and no onset-based test can measure them: every one of their 262,144
+  configurations has no onset step, so the onset histogram is na throughout and
+  the comparison below has nothing to compare on them. The mirror is neither
+  shown nor refuted for those five. Settling them needs an observable that exists
+  at the cap, the extent of the bounded region or the step at which the ant stops
+  travelling, and that run has not been made. Until it is, read those five as a
+  statement about the definitions and not as a measurement.
 
   Demonstrated, not assumed. For each of the four odd-k pairs the onset,
   completion, displacement onset, period and class histograms are identical, and
