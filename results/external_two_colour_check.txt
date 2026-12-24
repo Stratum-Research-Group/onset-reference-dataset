@@ -1,0 +1,56 @@
+ONSET REFERENCE DATASET: THE TWO-COLOUR HISTOGRAMS AGAINST THE EXTERNAL REPOSITORY
+25 December 2026.
+
+What is claimed, and what is true.
+
+The five two-colour onset histograms here reproduce the numeric content of
+evanmack45/langtons-ant-highway's committed histograms exactly. They are not
+byte-identical files, and this record exists so that the difference can be checked
+rather than argued.
+
+    external source   evanmack45/langtons-ant-highway, research/results/histograms/
+                      exhaustive_k<N>_onset_hist_exact.csv, the five files all last
+                      changed in commit c15b7cb (19 September 2026)
+    our files         results/hist_onset_n2_k<N>.csv
+
+Two differences, both of form and neither of content:
+  1. every file here carries a six-line provenance header (schema, family, rule,
+     period, cap, grid, enumeration bounds, configurations counted, statistic, and the
+     na convention); the external files have no header at all;
+  2. the first column is named `onset` here and `s` there.
+
+    k   configurations  distinct onsets   max onset   numeric rows   this repo (sha256 of the file)
+    --------------------------------------------------------------------------------------------------------
+    1                2                2        9,978      identical   9ad0aef5032e637bce5a8c6a529627ede8968d624c9193a69322653db441d136
+    2               16               16       11,386      identical   bb6235776d337ea54d9a85c1a22811865d83ba6dba876fef5d6c1107da9008be
+    3              512              461       43,264      identical   b9ff2f6382d1480bfbe01f801c7ccdc432d20e689ed565e6d0001039d26d7e8f
+    4           65,536           13,802      119,673      identical   f8085fcf05637a7ddf1ef452a31eedad05391fc2f52bca87aab741c04436cbad
+    5       33,554,432           75,898      233,232      identical   19316143505a959696767597c7dcdc3f4382196a5bf0033951b7cf2386a8a03a
+
+    k   external (sha256 of the file)
+    --------------------------------------------------------------------------------------------------------
+    1   5f834b8a33dca361ff6ac73c1113c76bc7c8f937a1f149e426ccdc48ba1799ba
+    2   f7b7c9f6455795027e4e4d88496b9fe28f6c49bfef9d55ddbf0b0dd7eb1f61b1
+    3   a7add3a8bbf626eb44fa07e2eee57f3354539b913bc4287e70f39db8d03a5f06
+    4   d114d572d098f47152db8509633bd1529562afb2fe817b29cb4cdd959a5ff6e1
+    5   de91bd78e40d7f4985725c74966d4d11a4ed4ee221352a0ce4bf990740998584
+
+'numeric rows identical' is the check that matters: after dropping each file's header line
+(and this repository's comment lines), the remaining bytes hash to the same SHA-256 on both
+sides, for all five k. The two file-level hashes differ on every k, and a claim that they are
+the same is wrong; an earlier version of README.md made that claim, and
+results/results_checksums.json recorded the external file's hashes under our filenames, so the
+comparison had been made against a recorded copy of the external hash rather than against our
+own file. Both are corrected as of this commit.
+
+Reproduce one of them:
+
+    curl -sL https://raw.githubusercontent.com/evanmack45/langtons-ant-highway/HEAD/research/results/histograms/exhaustive_k1_onset_hist_exact.csv -o ext_k1.csv
+    diff <(grep -v '^#' results/hist_onset_n2_k1.csv | tail -n +2) <(tail -n +2 ext_k1.csv)
+    # no output: the numeric rows agree
+    sha256sum ext_k1.csv results/hist_onset_n2_k1.csv
+    # different: the header and the column name
+
+The 5 by 5 maximum of 233,232 at configuration 31,064,692, the certificate step of 235,418 and
+the 216,439,582,470 executed steps are identical to the external repository's figures and are
+not affected by any of this; they are read from the records, not from a file hash.

@@ -2,7 +2,10 @@
 
 Every number in this repository uses the definitions below. They are the conventions of
 `evanmack45/langtons-ant-highway` (`research/CONVENTIONS.md`), generalised from two colours to N,
-so that the two-colour histograms here can be compared byte for byte with that repository's.
+so that the two-colour histograms here can be compared line for line with that repository's. The
+files themselves are not byte-identical: the histograms here carry a six-line provenance header and
+name the first column `onset` where the external files have no header and name it `s`. See
+results/external_two_colour_check.txt.
 
 ## The system
 
@@ -74,7 +77,8 @@ a numeric box on a row with no certificate fails, and a null box on a certified 
   for the multi-colour passes, whose ants travel much further; boundary hits are reported as status 2
   and none occurred.
 - The step cap is 5,000,000 for the two-colour passes, the same as the external work, and is stated
-  per multi-colour pass (20,000 for three colours at k <= 3, 5,000 for four colours at k = 3).
+  per multi-colour pass (20,000 for three colours at k <= 3, 200,000 for four colours at k = 3, and
+  20,000 for five colours at k = 3).
 - The paper's own detector (position-based, six consistent period pairs, 200 further periods) is a
   different and later-declaring convention. Numbers here are on the turn-trace convention above and
   are therefore directly comparable with the external repository, not with the paper's distances.

@@ -2,11 +2,21 @@ ONSET REFERENCE DATASET: WHAT IS BUILT, WHAT IT SHOWS, WHAT IS LEFT
 Built by Instinct for N. Mynhardt, 14 December 2026
 Repository: /downloads/onset-ref (attached as onset-reference-repo.tar.gz)
 
+NOTE, 25 December 2026. This report is dated 14 December and states what was built then. Two things
+in it have been superseded. The four-colour k = 3 figures in section 4 (260,142 certified, 2,002
+capped, maximum onset 3,899) were measured at a 20,000-step cap; all sixteen four-colour rules were
+re-run at cap 200,000 on 20 and 21 December, and RRRL and LLLR now certify 260,177 of 262,144 with a
+maximum onset of 5,472, while RRLR and LLRL certify 104,004 each. And the claim that the two-colour
+histograms are byte-identical to the external repository's is wrong as stated: the numeric rows are
+identical, the files are not, and the three places that say otherwise are corrected in place below.
+The current statement of coverage is README-COVERAGE.txt.
+
 1. THE SHORT VERSION
 --------------------
 The two-colour ladder is finished: every colouring of the box for k = 1 to 5, 33,620,498
 configurations, enumerated from scratch by two independent implementations, with all five histograms
-byte-identical to the September repository's committed histograms. The 5 by 5 maximum of 233,232
+reproducing the September repository's committed histograms row for row (the numeric rows are
+identical; the files differ by our six-line provenance header and the column name). The 5 by 5 maximum of 233,232
 steps, at configuration 31,064,692, is now this repository's own number.
 
 The three- and four-colour passes are new and complete at the sizes that fit in the compute
@@ -22,10 +32,14 @@ only two ever build a highway, and the four-colour family splits the same way.
     4            65,536      65,536     119,673   the nine-cell record in results/summary_all.txt
     5        33,554,432  33,554,432     233,232   configuration 31,064,692, eleven cells
 
-Every one of the four histograms is byte-identical to the external repository's committed
-exhaustive_k*_onset_hist_exact.csv: same SHA-256, listed in results/results_checksums.json. The
-total step count over k = 4 matches as well, 392,952,806 steps, which is a check that the stopping
-rule fires at the same step and not merely that the onsets agree.
+Every one of the four histograms matches the external repository's committed
+exhaustive_k*_onset_hist_exact.csv row for row. The files are not byte-identical, and this report
+said they were: the published histograms here carry a six-line provenance header and name the first
+column `onset` where the external file names it `s`, so stripping both leaves identical bytes and
+hashing the files as they stand does not. Both SHA-256 values for each k are in
+results/external_two_colour_check.txt, and our files' hashes are in results/results_checksums.json.
+The total step count over k = 4 matches as well, 392,952,806 steps, which is a check that the
+stopping rule fires at the same step and not merely that the onsets agree.
 
 Implementation B was written to a different design on purpose (sparse hash grid instead of a dense
 one, full turn bitset instead of a ring, onset and bounding box recomputed from the stored trace at
@@ -43,9 +57,13 @@ the external repository are now confirmed from scratch rather than re-read.
     same certificate step the external repository reports.
     Total steps over the whole box: 216,439,582,470, identical to the external figure.
     Longest run 235,944 steps; largest coordinate reached 227, so the 4096 grid never came near.
-    SHA-256 of the histogram, results/onset_hist_n2_k5.csv:
-    de91bd78e40d7f4985725c74966d4d11a4ed4ee221352a0ce4bf990740998584
-    That is byte-identical to the external repository's committed exhaustive_k5_onset_hist_exact.csv.
+    SHA-256 of the histogram, results/hist_onset_n2_k5.csv:
+    19316143505a959696767597c7dcdc3f4382196a5bf0033951b7cf2386a8a03a
+    Its numeric rows are identical to the external repository's committed
+    exhaustive_k5_onset_hist_exact.csv (33,554,432 configurations, 75,898 distinct onsets, maximum
+    233,232). The files are not byte-identical: ours carries a six-line provenance header and names
+    the first column `onset` where the external file names it `s`. Both hashes are in
+    results/external_two_colour_check.txt.
 
     So the number section 10 leans on is now this repository's own, reproduced from scratch, and the
     external enumeration is a check on us rather than the source.
