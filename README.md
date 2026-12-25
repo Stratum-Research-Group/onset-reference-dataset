@@ -265,10 +265,13 @@ not computable, never zero.
 The files themselves are attached to a release on this repository's
 [releases page](https://github.com/Stratum-Research-Group/onset-reference-dataset/releases),
 not held in git, which keeps a clone small. `data/` carries the index and nothing
-else. `sh code/fetch_records.sh` downloads the newest release into `data/` and
-checks every file twice, the sha256 as published and the sha256 of the
-uncompressed records. `data/records_index.tsv` is the manifest of those files,
-one line per file:
+else. Two files are the exception: `n4_k3_LRLR.c000.csv.gz` and
+`n4_k3_RLRL.c000.csv.gz` were re-cut at the raised cap and ship inside the
+repository at `data/`, because the release asset could not be replaced.
+`sh code/fetch_records.sh` downloads the newest release into `data/`, keeping any
+chunk already there that matches the index, and checks every file twice, the
+sha256 as published and the sha256 of the uncompressed records.
+`data/records_index.tsv` is the manifest of those files, one line per file:
 family, chunk, file, rows (header included), raw bytes, compressed bytes, the
 SHA-256 of the compressed file, and the SHA-256 of the uncompressed records. The
 compressed hash is the transfer check for the file as shipped. The uncompressed
@@ -290,10 +293,10 @@ thirty-six certify nothing at their cap, so they have no certificates to publish
 Three-colour `LLL` and `RRR` are non-travelling on every one of their configurations; the other
 thirty-four are still travelling when the cap stops them, which is a bound and not a result. A
 family with no certificates has nothing to ship, so for those `results/` carries the histograms and
-nothing else. The files are release assets, not files in git, so a fresh clone gets the code, the
-verifier, the histograms and the index, and runs `sh code/fetch_records.sh` when it needs the
-records. The table above and the index say what is published, and nothing in this repository claims
-records it does not hold.
+nothing else. The files are release assets apart from the two chunks that ship in `data/`, so a
+fresh clone gets the code, the verifier, the histograms, the index and those two chunks, and
+runs `sh code/fetch_records.sh` when it needs the rest of the records. The table above and the
+index say what is published, and nothing in this repository claims records it does not hold.
 
 ## Verification: how much of it has actually run
 

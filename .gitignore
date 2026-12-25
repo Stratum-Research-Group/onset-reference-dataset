@@ -5,3 +5,7 @@ __pycache__/
 *.o
 data/*.csv.gz
 data/records_index_release.tsv
+
+# two four-colour chunks re-cut at the raised cap ship in the repository, not as release assets
+!data/n4_k3_LRLR.c000.csv.gz
+!data/n4_k3_RLRL.c000.csv.gz

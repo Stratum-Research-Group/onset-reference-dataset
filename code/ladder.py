@@ -220,8 +220,8 @@ def published_rows(name):
 
     out/ is gitignored, so a fresh clone has no manifest and every family would
     otherwise read "not started" while the census is in fact published as release
-    assets. data/records_index.tsv is committed, so it is the state a reader can
-    see without running anything.
+    assets, apart from the two chunks that ship in data/. data/records_index.tsv is
+    committed, so it is the state a reader can see without running anything.
     """
     if not os.path.isfile(INDEX):
         return 0
