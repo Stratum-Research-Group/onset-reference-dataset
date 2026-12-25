@@ -85,9 +85,14 @@ range and maximum are read from the histograms in `results/`, and every histogra
 the same records by `code/hist_from_records.py`, whose row counts and SHA-256 are in
 `data/records_index.tsv`. There are no exceptions left. The two three-colour k = 4 rows used to be the exception: their
 records were absent and their histograms came from an earlier run. Both are now committed, eight
-chunks each, and rebuilt from those chunks. The four-colour rows carry the cap they
-were measured at, 200,000 steps. RRRL and LLLR read 3,899 in an earlier version of this file, which
-was the 20,000-step run; the 200,000-step rebuild finds onsets to 5,472 and certifies 260,177 of
+chunks each, and rebuilt from those chunks. Every row carries the cap it was measured at, and the
+caps are not all the same: two colours run at 5,000,000 steps, three colours and five colours at
+20,000, and four colours at 200,000 except `n4_k3_LRLR` and `n4_k3_RLRL`, which are 5,000
+(`code/ladder.py`, the `cap` field of each `PLAN` entry). Those two are the only four-colour rows
+measured at 5,000, and 103,424 of their 262,144 configurations hit that cap. A row that certifies
+nothing is empty at its own cap, not empty: RRLR and LLRL certified 0 of 262,144 at a 5,000-step
+cap and 104,004 at 200,000. RRRL and LLLR read 3,899 in an earlier version of this file, which was
+the 20,000-step run; the 200,000-step rebuild finds onsets to 5,472 and certifies 260,177 of
 262,144.
 
 The three- and four-colour screens at k = 1 and 2, all eight and all sixteen rules at cap 20,000,
@@ -96,6 +101,60 @@ reported there as screens.
 
 Where a rule never produces a highway the histogram is empty and the result is a cap: those rows
 say "no highway within the step cap", which is a bound and not a proof.
+
+### What else is in `results/`
+
+The twenty-seven onset histograms in the table above are the census. For every one of those
+families `results/` also holds five auxiliary histograms, 135 files, each with the same provenance
+header and the family as its suffix:
+
+| file | statistic |
+|---|---|
+| `hist_class_<family>.csv` | terminal classification: highway, cap or non-travelling |
+| `hist_completion_<family>.csv` | steps at which the certificate completed |
+| `hist_disp_onset_<family>.csv` | onset under the displacement convention |
+| `hist_drift_<family>.csv` | drift over one period at completion, binned by `dx,dy` |
+| `hist_period_<family>.csv` | the period the displacement detector found |
+
+The twenty-seven suffixes are `n2_k1` to `n2_k5`, `n3_k3_RRL`, `n3_k3_LLR`, `n3_k4_RRL`,
+`n3_k4_LLR`, the sixteen `n4_k3_<rule>` for rule in `LLLL, LLLR, LLRL, LLRR, LRLL, LRLR, LRRL,
+LRRR, RLLL, RLLR, RLRL, RLRR, RRLL, RRLR, RRRL, RRRR`, and `n5_k3_RRRRL`, `n5_k3_LLLLR`.
+
+Six onset histograms are also kept under their pre-rebuild names, `s,count` with no header:
+`n3_k3_LLR_hist.csv` and `n3_k3_RRL_hist.csv`, which carry the same numeric rows as the current
+files, and `n4_k3_LLLR_hist.csv`, `n4_k3_LRLR_hist.csv`, `n4_k3_RLRL_hist.csv` and
+`n4_k3_RRRL_hist.csv`, which are the earlier build and do not. `results/earlier_run/` holds
+`onset_hist_n3_k4_LLR.csv` and `onset_hist_n3_k4_RRL.csv`, the earlier run for the two three-colour
+k = 4 families.
+
+The rest of the directory, by what it records:
+
+- `cap_raise_n4_k3.txt` — the 5,000-step cap raise on four colours: sampled configurations per rule
+  at a 5,000,000-step cap, and the period each rule has to be run at.
+- `certificates.txt`, `certificates.json` — the per-configuration certificate record, human and
+  machine readable, both carrying a note where the two re-run families supersede them.
+- `certificates_sample.csv`, `certificates_sample_rule.txt` — the stated sample of certificates and
+  the rule that draws it.
+- `external_two_colour_check.txt` — the two-colour histograms against the external repository, with
+  the file hashes and the numeric-row hashes side by side.
+- `sweep_n4_k3_cap200000.tsv`, `resweep_n4_k3_cap200000.tsv`, `sweep_n2_k5_progress.txt` — verifier
+  sweep logs, one line per chunk.
+- `five_colour_cap_raise.txt`, `five_colour_screen.txt` — the five-colour screens and the cap raise.
+- `k6_sampled.txt`, `k6_cap_raise_534735.txt`, `k6_paired_window_12k_60k.txt`,
+  `k6_xcheck_board_chunk0j0.txt`, `k6_chunk_hashes.txt`, `k6_onset_hist_pilot.csv` — the k = 6
+  sampled work: the sample, its cap raise, its paired step-window sample, its same-board
+  cross-check, the hashes of the chunks it read, and the pilot histogram.
+- `sampled_n3_k5.txt`, `sampled_n3_k5_1m.txt` — three colours k = 5, sampled.
+- `pca_output.txt` and the eight `tables_*.txt` — the toolkit's analysis of four families: PCA,
+  exact Sobol, Morris, mutual information and k-means. `tables_analysis_n4_k3_RRRL.txt` carries the
+  pre-raise figure, 260,142 certified at cap 20,000.
+- `mirror_pairs.txt`, `symmetry.txt` — whether a rule and its mirror give the same onset histogram,
+  and the symmetry groups of the seventeen original families.
+- `run_figures.txt` — the note behind `figs/runs/`.
+- `summary_all.txt`, `histograms_published.txt`, `dataset_manifest.json`, `dataset_manifest.txt`,
+  `checksums_five_colour.txt`, `checksums_three_colour_k4.txt` — earlier snapshots, each marked at
+  the top with what supersedes it.
+- `results_checksums.json` — the current hashes, described above.
 
 ### The two-colour ladder reproduces an independent enumeration exactly
 
@@ -192,8 +251,10 @@ never reported as a sweep, and a sweep is never reported as complete before it i
 
 ## The experiments: sampled, separate, and a signpost
 
-`results/sweep_table.txt`, `results/sweep_validation.txt`, `out/sweep_quantiles.png`,
-`results/k6_sampled.txt`, `out/sweep/`, `out/k6/`.
+`results/sweep_table.txt`, `results/sweep_validation.txt`, `results/k6_sampled.txt`,
+`results/sampled_n3_k5.txt`, `results/sampled_n3_k5_1m.txt`, and one PNG per run, 58 of them, under
+`figs/runs/`, where `figs/runs/INDEX.txt` names the file each figure was drawn from and
+`results/run_figures.txt` describes the script that draws them.
 
 - **Board-size sweep**, 19 rungs ascending from 1 by 1 to 10,000 by 1,000,000, density 50 per cent,
   budget 200,000 steps. Median onset rises from 2,175 at 5 by 5 to 141,489 at 1024 by 1024 while the
@@ -234,8 +295,11 @@ code/toolkit.py     merges chunks; PCA, exact Sobol 1st and 2nd order, mutual in
 code/compare_ab.py  field-by-field comparison of the two implementations
 CONVENTIONS.md      the definitions, and where they differ from the external work
 results/            histograms as CSV, checksum lists, the summary table, the tables, the reports
-out/                per-chunk raw output; out/manifest.json says what is done
+figs/runs/          one PNG per run, and INDEX.txt naming the file each figure came from
 ```
+
+`out/` is the ladder's working directory. It is gitignored, along with `build/`, so a clone has none
+of it, and the published record of a run is `results/`, not `out/`.
 
 ## Reproduce
 
