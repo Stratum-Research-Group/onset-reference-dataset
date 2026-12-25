@@ -1,0 +1,8 @@
+# schema 2
+# family n3_k3_LLL  ncol 3  k 3  rule LLL  period 1  cap 20000  grid 16384
+# enumeration bounds lo 0 hi 19683 (exhaustive, nothing sampled)
+# configurations counted 19683 of 19683 (complete)
+# statistic class: terminal classification
+# a configuration for which the statistic is not computable is counted under na
+class,count
+nontravel,19683

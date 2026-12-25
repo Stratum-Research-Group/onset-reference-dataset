@@ -1,0 +1,8 @@
+# schema 2
+# family n5_k3_RLRRL  ncol 5  k 3  rule RLRRL  period 104  cap 20000  grid 16384
+# enumeration bounds lo 0 hi 1953125 (exhaustive, nothing sampled)
+# configurations counted 1953125 of 1953125 (complete)
+# statistic completion: steps at which the certificate completed
+# a configuration for which the statistic is not computable is counted under na
+completion,count
+na,1953125

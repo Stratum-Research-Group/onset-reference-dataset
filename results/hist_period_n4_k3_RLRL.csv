@@ -1,9 +1,8 @@
 # schema 2
-# family n4_k3_RLRL  ncol 4  k 3  rule RLRL  period 104  cap 5000  grid 16384
+# family n4_k3_RLRL  ncol 4  k 3  rule RLRL  period 104  cap 200000  grid 16384
 # enumeration bounds lo 0 hi 262144 (exhaustive, nothing sampled)
 # configurations counted 262144 of 262144 (complete)
 # statistic period: period found by the displacement detector
 # a configuration for which the statistic is not computable is counted under na
 period,count
-104,158720
-na,103424
+104,262144

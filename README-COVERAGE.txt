@@ -6,11 +6,10 @@ nothing is empty AT THAT CAP, not empty.
 
 1. WHAT IS EXHAUSTIVE, AND AT WHAT CAP
 
-  Twenty-seven families, every colouring of the k by k box enumerated, no draws.
-  127,853,860 configurations in total.
+  Sixty-three families, every colouring of the k by k box enumerated, no draws.
+  186,565,708 configurations in total.
 
     family       rule  configurations         cap   certified  not cert.  files  onset hist sha256
-
     n2_k1        RL              2     5000000           2           0          1  9ad0aef5032e637b
     n2_k2        RL             16     5000000          16           0          1  bb6235776d337ea5
     n2_k3        RL            512     5000000         512           0          1  b9ff2f6382d1480b
@@ -18,12 +17,18 @@ nothing is empty AT THAT CAP, not empty.
     n2_k5        RL       33554432     5000000    33554432           0         26  19316143505a9596
     n3_k3_RRL    RRL         19683       20000       19683           0          1  587f796ec6153454
     n3_k3_LLR    LLR         19683       20000       19683           0          1  6746331384bd1e3f
+    n3_k3_LLL    LLL         19683       20000           0       19683          0  a86d15051ac8dbb8
+    n3_k3_RRR    RRR         19683       20000           0       19683          0  d350447176bee0c8
+    n3_k3_LRL    LRL         19683       20000           0       19683          0  94e1a76a11140993
+    n3_k3_LRR    LRR         19683       20000           0       19683          0  230f6bd4abc2e7a0
+    n3_k3_RLL    RLL         19683       20000           0       19683          0  1bb9b2ae5e033661
+    n3_k3_RLR    RLR         19683       20000           0       19683          0  4349124a418741e7
     n3_k4_RRL    RRL      43046721       20000    43046721           0          8  1b26b079ff3261f7
     n3_k4_LLR    LLR      43046721       20000    43046721           0          8  e13d0e0fb8f183ce
     n4_k3_RRRL   RRRL       262144      200000      260177        1967          1  012726c5e1e3b9dc
     n4_k3_LLLR   LLLR       262144      200000      260177        1967          1  efd3241f64e17358
-    n4_k3_RLRL   RLRL       262144        5000      158720      103424          1  05aaef012f3e6202
-    n4_k3_LRLR   LRLR       262144        5000      158720      103424          1  4969cd69f58849f0
+    n4_k3_RLRL   RLRL       262144      200000      262144           0          1  1946490129c3ea62
+    n4_k3_LRLR   LRLR       262144      200000      262144           0          1  7b1571af7ecb2edd
     n4_k3_RRLR   RRLR       262144      200000      104004      158140          1  3a404859c02915ec
     n4_k3_LLRL   LLRL       262144      200000      104004      158140          1  9ce28b683de27d1b
     n4_k3_LLLL   LLLL       262144      200000           0      262144          1  614d8049aa9426e0
@@ -38,6 +43,36 @@ nothing is empty AT THAT CAP, not empty.
     n4_k3_RLLL   RLLL       262144      200000           0      262144          1  127d27e1479430a1
     n5_k3_RRRRL  RRRRL     1953125       20000     1953125           0          8  d647e3cafb3ac999
     n5_k3_LLLLR  LLLLR     1953125       20000     1953125           0          8  40ea75046d17893f
+    n5_k3_RRRRR  RRRRR     1953125       20000           0     1953125          0  b21523eaf6d2ab85
+    n5_k3_RRRLR  RRRLR     1953125       20000           0     1953125          0  5971b495750fb80d
+    n5_k3_RRRLL  RRRLL     1953125       20000           0     1953125          0  b30cf8420905bce5
+    n5_k3_RRLRR  RRLRR     1953125       20000           0     1953125          0  462bb847d88b5fb3
+    n5_k3_RRLRL  RRLRL     1953125       20000           0     1953125          0  4500fbdad69dafee
+    n5_k3_RRLLR  RRLLR     1953125       20000           0     1953125          0  c1ace944f5210d74
+    n5_k3_RRLLL  RRLLL     1953125       20000           0     1953125          0  888bd56f9640f0eb
+    n5_k3_RLRRR  RLRRR     1953125       20000           0     1953125          0  7465f5da0bd3af92
+    n5_k3_RLRRL  RLRRL     1953125       20000           0     1953125          0  8b3667b89d3bc657
+    n5_k3_RLRLR  RLRLR     1953125       20000           0     1953125          0  0a497226832b2e02
+    n5_k3_RLRLL  RLRLL     1953125       20000           0     1953125          0  a3f660877021b796
+    n5_k3_RLLRR  RLLRR     1953125       20000           0     1953125          0  729325ecfb8e28e6
+    n5_k3_RLLRL  RLLRL     1953125       20000           0     1953125          0  f4072fc8f4bf5dab
+    n5_k3_RLLLR  RLLLR     1953125       20000           0     1953125          0  51516355c426e84b
+    n5_k3_RLLLL  RLLLL     1953125       20000           0     1953125          0  c8c5ae4b456a1526
+    n5_k3_LRRRR  LRRRR     1953125       20000           0     1953125          0  5f5f70281cc04cf3
+    n5_k3_LRRRL  LRRRL     1953125       20000           0     1953125          0  71a62e485c023147
+    n5_k3_LRRLR  LRRLR     1953125       20000           0     1953125          0  2e5c470c2b5a67ba
+    n5_k3_LRRLL  LRRLL     1953125       20000           0     1953125          0  dfdd5f20ccc26846
+    n5_k3_LRLRR  LRLRR     1953125       20000           0     1953125          0  c36982aad368ed0c
+    n5_k3_LRLRL  LRLRL     1953125       20000           0     1953125          0  e0aabb766384591e
+    n5_k3_LRLLR  LRLLR     1953125       20000           0     1953125          0  2ec1742df005f4bb
+    n5_k3_LRLLL  LRLLL     1953125       20000           0     1953125          0  f22ccb291cc715d8
+    n5_k3_LLRRR  LLRRR     1953125       20000           0     1953125          0  47e8ce1cf55c9402
+    n5_k3_LLRRL  LLRRL     1953125       20000           0     1953125          0  a30c043c99cd41ba
+    n5_k3_LLRLR  LLRLR     1953125       20000           0     1953125          0  f5b203d7c3c4c938
+    n5_k3_LLRLL  LLRLL     1953125       20000           0     1953125          0  fd2790d4801b1a3b
+    n5_k3_LLLRR  LLLRR     1953125       20000           0     1953125          0  adc89358c89a78db
+    n5_k3_LLLRL  LLLRL     1953125       20000           0     1953125          0  e3e3721bdd2325e7
+    n5_k3_LLLLL  LLLLL     1953125       20000           0     1953125          0  61568c88632ad550
 
   Two of them were first measured at a 5,000-step cap, and the sentence they
   carried was about the cap rather than about the rule: n4_k3_RRLR and
@@ -66,8 +101,8 @@ nothing is empty AT THAT CAP, not empty.
   1,000,000-step probe; that probe stands beside the census as a separate,
   labelled observation and is not the cap.
 
-  Records: 80 files, 127,853,860 data rows, 7,174,092,959 bytes uncompressed,
-  1,082,082,900 bytes compressed, largest single compressed file 37,569,200 bytes
+  Records: 80 files, 127,853,860 data rows, 7,178,150,047 bytes uncompressed,
+  1,082,022,650 bytes compressed, largest single compressed file 37,569,200 bytes
   (data/n3_k4_RRL.c005.csv.gz). These are the totals in data/records_index.tsv at
   this commit. The totals printed in the 19 December version of this file,
   7,200,317,321 and 1,089,083,185, were taken before the box-null change (c5fd71e)
@@ -89,10 +124,13 @@ nothing is empty AT THAT CAP, not empty.
 
 2. WHAT IS NOT DONE YET
 
-  Nothing in the enumeration. All twenty-seven families are enumerated, all of
-  them have their records in data/ and their six histograms rebuilt from those
-  records, and the sweep of the ten families added at cap 200,000 on 20 December
-  2026 is finished and stated in section 3: 2,621,440 rows, 0 failed, 0 skipped.
+  Nothing in the enumeration. All sixty-three families are enumerated, and every one
+  of them has its six histograms rebuilt from its own records. The twenty-seven that
+  certify something publish those records in data/; the thirty-six that certify
+  nothing at their cap publish the histograms and no records, because a family with
+  no certificates has nothing to ship. The sweep of the ten families added at cap
+  200,000 on 20 December 2026 is finished and stated in section 3: 2,621,440 rows, 0
+  failed, 0 skipped.
   The two raised from cap 5,000 to 200,000 are swept too: 524,288 rows, 0 failed,
   0 skipped.
 
@@ -103,8 +141,9 @@ nothing is empty AT THAT CAP, not empty.
   the onset, completion, drift, box, period and displacement onset, and it
   enforces na in both directions.
 
-  Every row in the census is swept: 127,853,860 of 127,853,860 rows verified, 0
-  failed, 0 skipped. Measured verifier wall time, summed over the runs as each
+  Every row the census publishes is swept: 127,853,860 of 127,853,860 rows verified, 0
+  failed, 0 skipped. The thirty-six families added in this revision certify nothing,
+  so they publish no records and there is no row of theirs to sweep. Measured verifier wall time, summed over the runs as each
   chunk finished: about 3,121 s on one core for the seventeen original families,
   of which 130 s is the fourteen smaller families, 2,496 s is two colours k = 5
   and 495 s is the two three colour k = 4 families.
@@ -132,7 +171,9 @@ nothing is empty AT THAT CAP, not empty.
   25 December 2026 all 80 files were downloaded from release records-20261221-2017 and
   each was checked twice, the SHA-256 as published against
   data/records_index_release.tsv and the SHA-256 of the decompressed records against
-  data/records_index.tsv. 80 of 80 matched on both, 0 bad, 1,082,082,900 bytes. Two
+  data/records_index.tsv. 80 of 80 matched on both, 0 bad, 1,082,082,900 bytes. The two
+  four-colour chunks repacked in the 25 December revision, n4_k3_LRLR.c000.csv.gz and
+  n4_k3_RLRL.c000.csv.gz, post-date that check and are not covered by it.
   spot checks against the verifier were then run on the files as shipped: n3_k3_RRL,
   19,683 rows, verified 19,683, failed 0, skipped 0; and the first 500 rows of
   n4_k3_RRLR at period 384 and cap 200,000, verified 500, failed 0, skipped 0, which is
@@ -191,8 +232,9 @@ nothing is empty AT THAT CAP, not empty.
 
   Orbits under the mirror: twelve among the seventeen original families, plus
   five pairs among the ten added at cap 200,000 that are listed but not tested.
-  Twenty-seven families, seventeen inequivalent objects if those five pairs
-  hold.
+  Within those twenty-seven families, seventeen inequivalent objects if those five
+  pairs hold. The thirty-six families added in the 25 December revision are not
+  covered by this section.
 
     family        rule    maps to
     n2_k1         RL      itself (mirror gives LR, not enumerated)
@@ -247,8 +289,8 @@ nothing is empty AT THAT CAP, not empty.
   mirror(RL) = LR and k is odd. At k = 4 the mirror is unavailable and complement
   fails on a direct measurement, not only on the argument about the exterior.
 
-  The counts are unchanged by any of this. The census still holds 127,853,860
-  configurations in twenty-seven families; what the symmetry says is that the
+  The counts are unchanged by any of this. The census still holds 186,565,708
+  configurations in sixty-three families; what the symmetry says is that the
   seventeen families examined in this section describe twelve distinct objects,
   and the ten added at cap 200,000 are listed as five pairs that the mirror does
   not yet demonstrate.

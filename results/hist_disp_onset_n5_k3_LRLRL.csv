@@ -1,0 +1,8 @@
+# schema 2
+# family n5_k3_LRLRL  ncol 5  k 3  rule LRLRL  period 104  cap 20000  grid 16384
+# enumeration bounds lo 0 hi 1953125 (exhaustive, nothing sampled)
+# configurations counted 1920619 of 1953125 (PARTIAL: 32506 configurations missing, do not read this histogram as a census)
+# statistic disp_onset: displacement-convention onset
+# a configuration for which the statistic is not computable is counted under na
+disp_onset,count
+na,1920619

@@ -1,49 +1,49 @@
-DATASET four colours, k=3, rule RRRL, exhaustive 262144   configurations 260142   cells 9   colours 4
-mean onset 118.796   variance 42809.495   sd 206.905
+DATASET four colours, k=3, rule RRRL, exhaustive 262144   configurations 260177   cells 9   colours 4
+mean onset 119.382   variance 45379.854   sd 213.025
 
 PCA over the configuration space (features = cell colour, scaled to [0,1])
 component  eigenvalue  share  cumulative   largest loadings (cell:loading)
-        1      0.1392  0.111       0.111   (0,0):+0.579, (0,-1):-0.488, (-1,0):-0.425, (1,-1):+0.326, (-1,-1):-0.245
-        2      0.1392  0.111       0.223   (1,0):+0.652, (1,1):+0.521, (-1,0):-0.336, (1,-1):-0.314, (-1,-1):-0.208
-        3      0.1391  0.111       0.334   (-1,0):-0.467, (1,1):-0.467, (-1,-1):-0.443, (-1,1):+0.371, (0,0):-0.320
-        4      0.1389  0.111       0.445   (1,0):+0.545, (-1,0):+0.533, (0,0):+0.333, (-1,1):+0.321, (1,1):-0.295
-        5      0.1389  0.111       0.557   (1,-1):+0.455, (0,1):-0.443, (-1,-1):+0.440, (1,0):+0.403, (-1,1):-0.350
-        6      0.1386  0.111       0.668   (0,-1):-0.767, (0,1):-0.528, (-1,0):+0.199, (0,0):-0.190, (1,-1):-0.176
-        7      0.1385  0.111       0.779   (-1,1):-0.569, (1,-1):-0.525, (1,1):-0.378, (-1,-1):-0.316, (0,0):+0.237
-        8      0.1383  0.111       0.889   (1,1):-0.527, (-1,-1):+0.524, (0,1):+0.480, (-1,0):-0.268, (1,0):+0.214
+        1      0.1392  0.111       0.111   (0,0):+0.586, (0,-1):-0.478, (1,-1):+0.372, (-1,0):-0.369, (-1,1):-0.213
+        2      0.1392  0.111       0.223   (1,0):+0.621, (1,1):+0.526, (-1,0):-0.390, (1,-1):-0.267, (-1,-1):-0.240
+        3      0.1391  0.111       0.334   (-1,0):-0.483, (1,1):-0.446, (-1,-1):-0.438, (-1,1):+0.373, (0,0):-0.318
+        4      0.1389  0.111       0.445   (1,0):+0.556, (-1,0):+0.521, (0,0):+0.329, (-1,1):+0.317, (1,1):-0.297
+        5      0.1388  0.111       0.557   (1,-1):+0.453, (-1,-1):+0.452, (0,1):-0.435, (1,0):+0.400, (-1,1):-0.352
+        6      0.1387  0.111       0.668   (0,-1):-0.766, (0,1):-0.529, (-1,0):+0.203, (0,0):-0.189, (1,-1):-0.169
+        7      0.1385  0.111       0.779   (-1,1):-0.578, (1,-1):-0.517, (1,1):-0.381, (-1,-1):-0.315, (0,0):+0.229
+        8      0.1384  0.111       0.889   (1,1):-0.526, (-1,-1):+0.526, (0,1):+0.474, (-1,0):-0.281, (1,0):+0.210
 
 Sobol, exact over the whole population (variance of the conditional mean / total)
 first order, top 10 cells:
-  cell (-1,1)  S1 0.01084
-  cell (1,-1)  S1 0.00789
-  cell (1,1)  S1 0.00677
-  cell (0,1)  S1 0.00380
-  cell (-1,-1)  S1 0.00282
-  cell (0,-1)  S1 0.00272
-  cell (1,0)  S1 0.00249
-  cell (0,0)  S1 0.00241
-  cell (-1,0)  S1 0.00185
-  sum of first-order indices 0.0416
+  cell (-1,1)  S1 0.01051
+  cell (1,-1)  S1 0.00760
+  cell (1,1)  S1 0.00648
+  cell (0,1)  S1 0.00377
+  cell (-1,-1)  S1 0.00283
+  cell (0,-1)  S1 0.00271
+  cell (1,0)  S1 0.00243
+  cell (0,0)  S1 0.00235
+  cell (-1,0)  S1 0.00170
+  sum of first-order indices 0.0404
 second order, top 10 pairs by interaction (S_ij - S_i - S_j):
-  cells (1,-1) x (1,0)  S_ij 0.05008  interaction +0.03970
-  cells (-1,0) x (-1,1)  S_ij 0.03638  interaction +0.02369
-  cells (1,-1) x (1,1)  S_ij 0.02315  interaction +0.00849
-  cells (-1,-1) x (-1,0)  S_ij 0.00982  interaction +0.00515
-  cells (-1,-1) x (-1,1)  S_ij 0.01874  interaction +0.00509
-  cells (1,0) x (1,1)  S_ij 0.01370  interaction +0.00444
-  cells (0,-1) x (1,-1)  S_ij 0.01497  interaction +0.00436
-  cells (0,-1) x (0,0)  S_ij 0.00866  interaction +0.00353
-  cells (-1,-1) x (0,-1)  S_ij 0.00860  interaction +0.00307
-  cells (0,1) x (1,1)  S_ij 0.01354  interaction +0.00298
+  cells (1,-1) x (1,0)  S_ij 0.04833  interaction +0.03830
+  cells (-1,0) x (-1,1)  S_ij 0.03489  interaction +0.02268
+  cells (1,-1) x (1,1)  S_ij 0.02217  interaction +0.00809
+  cells (-1,-1) x (-1,0)  S_ij 0.00954  interaction +0.00501
+  cells (-1,-1) x (-1,1)  S_ij 0.01831  interaction +0.00497
+  cells (1,0) x (1,1)  S_ij 0.01321  interaction +0.00430
+  cells (0,-1) x (1,-1)  S_ij 0.01434  interaction +0.00403
+  cells (0,-1) x (0,0)  S_ij 0.00845  interaction +0.00338
+  cells (-1,-1) x (0,-1)  S_ij 0.00857  interaction +0.00302
+  cells (0,1) x (1,1)  S_ij 0.01311  interaction +0.00286
 
 Mutual information with the onset bin (bits), top 10 cells
   cell (1,-1)  MI 0.05125
-  cell (1,0)  MI 0.04449
-  cell (1,1)  MI 0.04301
-  cell (0,1)  MI 0.01805
-  cell (-1,-1)  MI 0.01654
-  cell (-1,1)  MI 0.01637
-  cell (0,0)  MI 0.01324
-  cell (-1,0)  MI 0.01323
-  cell (0,-1)  MI 0.01267
-  onset-bin entropy 22.6935 bits over 9 bins
+  cell (1,0)  MI 0.04450
+  cell (1,1)  MI 0.04303
+  cell (0,1)  MI 0.01806
+  cell (-1,-1)  MI 0.01657
+  cell (-1,1)  MI 0.01640
+  cell (0,0)  MI 0.01328
+  cell (-1,0)  MI 0.01325
+  cell (0,-1)  MI 0.01269
+  onset-bin entropy 22.7068 bits over 9 bins
